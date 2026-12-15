@@ -42,14 +42,16 @@
 <body>
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
-    <div style="text-align:center"><div style="font-size:32px">🔐</div><div style="font-size:19px;font-weight:900;margin-top:4px">Mi Colmado & Hoteles</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Accede con tu cuenta individual</div></div>
+    <div style="text-align:center"><div style="font-size:32px">🔐</div><div style="font-size:19px;font-weight:900;margin-top:4px">Mi Colmado & Hoteles</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Accede con tu PIN</div></div>
     <form class="auth-form" onsubmit="submitCredentials(event)">
-      <label class="field-lbl" for="loginEmail">Correo electrónico</label>
-      <input type="email" id="loginEmail" class="input-box" autocomplete="username" inputmode="email" required>
-      <label class="field-lbl" for="loginPassword">Contraseña</label>
-      <input type="password" id="loginPassword" class="input-box" autocomplete="current-password" required>
+      <div class="role-switch" aria-label="Tipo de acceso">
+        <button class="role-btn active" id="adminLoginRole" type="button" onclick="selectLoginRole('admin')">Administrador</button>
+        <button class="role-btn" id="employeeLoginRole" type="button" onclick="selectLoginRole('empleado')">Operador</button>
+      </div>
+      <label class="field-lbl" for="loginPin">PIN</label>
+      <input type="password" id="loginPin" class="input-box" autocomplete="off" inputmode="numeric" pattern="[0-9]*" required>
       <div id="loginError" role="alert" style="color:var(--red);font-size:12px;font-weight:700;text-align:center;min-height:18px"></div>
-      <button class="action-btn auth-submit" id="loginSubmit" type="submit" style="background:var(--green);color:#04130d">Iniciar sesión</button>
+      <button class="action-btn auth-submit" id="loginSubmit" type="submit" style="background:var(--green);color:#04130d">Entrar</button>
     </form>
   </div>
 </div>
@@ -96,8 +98,9 @@ const DEFAULT_PRODUCTS=[
 function createRooms(count,startNum){const arr=[];for(let i=0;i<count;i++)arr.push({id:startNum+i,num:String(startNum+i),status:"libre",guest:"",rate:1500,units:1,mode:"Noche",paid:0});return arr}
 const SUPABASE_URL="https://ncuecimodcslmwngqirg.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_a_iq4OEtYKzQn9lbqDhsLQ_JFKVzCTe";
+const PIN_LOGIN={admin:{email:"micolmado.admin@example.com",prefix:"PIN-ADMIN-"},empleado:{email:"micolmado.operador@example.com",prefix:"PIN-OPERADOR-"}};
 const DEFAULT_STATE={products:DEFAULT_PRODUCTS,hotels:[{id:1,name:"Hotel 1",rooms:createRooms(8,101)},{id:2,name:"Hotel 2",rooms:createRooms(8,201)},{id:3,name:"Hotel 3",rooms:createRooms(8,301)}],movements:[],history:[]};
-let state=null,currentRole=null,supabaseSession=null,currentView="colmado",selectedCat="Todo",editMode=false,cart=[],cartExpanded=false,activeHotelIdx=0,currentCajaTab="hoy",libreBuffer="";
+let state=null,currentRole=null,supabaseSession=null,selectedLoginRole="admin",currentView="colmado",selectedCat="Todo",editMode=false,cart=[],cartExpanded=false,activeHotelIdx=0,currentCajaTab="hoy",libreBuffer="";
 function clone(value){return JSON.parse(JSON.stringify(value))}
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
 function cleanState(value){const copy=clone(value);delete copy.auth;return{products:copy.products,hotels:copy.hotels,movements:copy.movements||[],history:copy.history||[],...(Number.isInteger(copy.revision)?{revision:copy.revision}:{})}}
@@ -144,20 +147,26 @@ async function loadBusinessState(){
     return saved;
   }
 }
+function selectLoginRole(role){
+  selectedLoginRole=role;
+  document.getElementById("adminLoginRole").classList.toggle("active",role==="admin");
+  document.getElementById("employeeLoginRole").classList.toggle("active",role==="empleado");
+  document.getElementById("loginPin").focus();
+}
 async function submitCredentials(event){
   event.preventDefault();
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
+  const pin=document.getElementById("loginPin").value;
+  const credentials=PIN_LOGIN[selectedLoginRole];
   const button=document.getElementById("loginSubmit");
   const errorEl=document.getElementById("loginError");
   errorEl.textContent="";
   button.disabled=true;
   try{
-    supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password},useAuth:false});
+    supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=password",{method:"POST",body:{email:credentials.email,password:credentials.prefix+pin},useAuth:false});
     currentRole=await appRpc("app_current_role");
-    if(currentRole!=="admin"&&currentRole!=="empleado")throw new Error("La cuenta no tiene un rol asignado. Contacta al administrador.");
+    if(currentRole!==selectedLoginRole)throw new Error("El PIN no corresponde al perfil seleccionado.");
     state=await loadBusinessState();
-    document.getElementById("loginPassword").value="";
+    document.getElementById("loginPin").value="";
     document.getElementById("loginScreen").style.display="none";
     editMode=false;
     switchView("colmado");
@@ -165,8 +174,8 @@ async function submitCredentials(event){
     supabaseSession=null;
     currentRole=null;
     state=null;
-    errorEl.textContent=error.code==="invalid_credentials"?"Correo o contraseña incorrectos.":error.message;
-  }finally{document.getElementById("loginPassword").value="";button.disabled=false}
+    errorEl.textContent=error.code==="invalid_credentials"?"PIN incorrecto.":error.message;
+  }finally{document.getElementById("loginPin").value="";button.disabled=false}
 }
 async function cerrarSesion(){
   if(supabaseSession?.access_token){
