@@ -1,9 +1,7 @@
 package com.micolmado.hoteles;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Message;
 import android.webkit.WebChromeClient;
@@ -30,10 +28,14 @@ public class MainActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setJavaScriptCanOpenWindowsAutomatically(true);
-        settings.setSupportMultipleWindows(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setSupportMultipleWindows(false);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setSafeBrowsingEnabled(true);
 
         webView.setBackgroundColor(Color.rgb(7, 9, 14));
         webView.setWebViewClient(new SiteWebViewClient());
@@ -69,19 +71,11 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    private boolean openExternalUrl(String url) {
-        Uri uri = Uri.parse(url);
-        if ("https".equals(uri.getScheme()) && SITE_HOST.equals(uri.getHost())) {
-            return false;
-        }
-        startActivity(new Intent(Intent.ACTION_VIEW, uri));
-        return true;
-    }
-
     private class SiteWebViewClient extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            return openExternalUrl(request.getUrl().toString());
+            return !"https".equals(request.getUrl().getScheme())
+                    || !SITE_HOST.equals(request.getUrl().getHost());
         }
     }
 
@@ -89,20 +83,7 @@ public class MainActivity extends Activity {
         @Override
         public boolean onCreateWindow(
                 WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
-            WebView popup = new WebView(MainActivity.this);
-            popup.setWebViewClient(new WebViewClient() {
-                @Override
-                public boolean shouldOverrideUrlLoading(
-                        WebView popupView, WebResourceRequest request) {
-                    openExternalUrl(request.getUrl().toString());
-                    popupView.post(popupView::destroy);
-                    return true;
-                }
-            });
-            WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
-            transport.setWebView(popup);
-            resultMsg.sendToTarget();
-            return true;
+            return false;
         }
     }
 }
