@@ -4,6 +4,19 @@ create table if not exists public.app_profiles (
     created_at timestamptz not null default now()
 );
 
+create table if not exists public.app_license (
+    id smallint primary key default 1 check (id = 1),
+    enabled boolean not null default true,
+    updated_at timestamptz not null default now()
+);
+
+insert into public.app_license (id, enabled)
+values (1, true)
+on conflict (id) do nothing;
+
+alter table public.app_license enable row level security;
+revoke all on public.app_license from anon, authenticated;
+
 alter table public.app_profiles enable row level security;
 revoke all on public.app_profiles from anon, authenticated;
 grant select on public.app_profiles to authenticated;
@@ -37,6 +50,11 @@ as $$
     select p.role
     from public.app_profiles as p
     where p.user_id = (select auth.uid())
+    and exists (
+        select 1
+        from public.app_license as l
+        where l.id = 1 and l.enabled
+    )
 $$;
 
 create or replace function public.app_client_state(p_state jsonb)

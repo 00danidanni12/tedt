@@ -2,7 +2,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:label="Mi Colmado &amp; Hoteles"
+        android:icon="@drawable/ic_manager_logo"
+        android:roundIcon="@drawable/ic_manager_logo"
+        android:label="Hotel &amp; Colmado Manager"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
         <activity
