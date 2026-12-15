@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -39,7 +39,7 @@
   .cal-header{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px}
   .cal-month{font-size:14px;font-weight:900;text-transform:capitalize}
   .cal-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow-x:auto;margin-bottom:12px}
-  .cal-table{width:100%;border-collapse:collapse;font-size:11px;min-width:680px}
+  .cal-table{width:100%;border-collapse:collapse;font-size:11px;min-width:420px}
   .cal-table th,.cal-table td{border-bottom:1px solid var(--border);border-right:1px solid rgba(255,255,255,.04);text-align:center;padding:6px 2px;height:38px}
   .cal-table th{background:var(--card-2);color:var(--muted);font-weight:800;position:sticky;top:0;z-index:2}
   .cal-table th.today-col{background:rgba(99,102,241,.22);color:#c7d2fe}
@@ -50,6 +50,7 @@
   .cal-day-cell:active{transform:scale(.94)}
   .cal-cell-occ{background:var(--indigo-bg);color:#a5b4fc}
   .cal-cell-paid{background:rgba(16,185,129,.18);color:var(--green)}
+  .cal-cell-clean{background:var(--amber-bg);color:var(--amber)}
   .cal-cell-free{color:rgba(139,149,169,.35)}
   .cal-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:10px;padding:0 2px}
   .leg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
@@ -103,11 +104,12 @@
     </div>
     <div class="cal-legend">
       <span><i class="leg-dot" style="background:rgba(16,185,129,.35)"></i>Pagado</span>
-      <span><i class="leg-dot" style="background:rgba(99,102,241,.45)"></i>Reservado / Pendiente</span>
+      <span><i class="leg-dot" style="background:rgba(99,102,241,.45)"></i>Ocupado / Reservado</span>
+      <span><i class="leg-dot" style="background:var(--amber-bg)"></i>Limpieza</span>
       <span><i class="leg-dot" style="background:var(--card-2)"></i>Libre (tocar para agendar)</span>
     </div>
     <div class="cal-wrap" id="calTableWrap"></div>
-    <div class="field-lbl">Reservas y Cobros del Mes en este Hotel</div>
+    <div class="field-lbl">Reservas Activas y Próximas en este Hotel</div>
     <div id="calBookingsList"></div>
   </div>
 </div>
@@ -459,6 +461,20 @@ function dateStrFromParts(y,m,d){return`${y}-${String(m+1).padStart(2,"0")}-${St
 function findBookingForCell(hotelId,roomNum,dateStr){
   return(state.bookings||[]).find(b=>String(b.hotelId)===String(hotelId)&&String(b.roomNum)===String(roomNum)&&dateStr>=b.checkIn&&dateStr<b.checkOut);
 }
+function hasBookingOverlap(hotelId,roomNum,checkIn,checkOut,ignoreId=null){
+  return(state.bookings||[]).some(b=>{
+    if(ignoreId&&String(b.id)===String(ignoreId))return false;
+    if(String(b.hotelId)!==String(hotelId)||String(b.roomNum)!==String(roomNum))return false;
+    return checkIn<b.checkOut&&checkOut>b.checkIn;
+  });
+}
+function isRoomOccupiedOnDate(room,dateStr,todayStr){
+  if(!room)return false;
+  if(room.status==="ocupada"){
+    if(dateStr>=todayStr)return true;
+  }
+  return false;
+}
 function renderHotelCalendar(){
   const hotel=state.hotels[activeHotelIdx];
   const monthNames=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -467,44 +483,59 @@ function renderHotelCalendar(){
   const todayStr=todayIso();
   const monthPrefix=`${calYear}-${String(calMonth+1).padStart(2,"0")}`;
 
-  let headerCells=`<th class="cal-room-cell">Habitación</th>`;
+  const activeDays=[];
   for(let d=1;d<=daysInMonth;d++){
     const ds=dateStrFromParts(calYear,calMonth,d);
-    const isToday=ds===todayStr;
-    headerCells+=`<th class="${isToday?"today-col":""}">${d}</th>`;
+    if(ds>=todayStr)activeDays.push({d,ds});
   }
 
+  let headerCells=`<th class="cal-room-cell">Habitación</th>`;
+  activeDays.forEach(({d,ds})=>{
+    const isToday=ds===todayStr;
+    headerCells+=`<th class="${isToday?"today-col":""}">${d}</th>`;
+  });
+
   const rowsHtml=hotel.rooms.map((r,rIdx)=>{
-    const monthBookings=(state.bookings||[]).filter(b=>String(b.hotelId)===String(hotel.id)&&String(b.roomNum)===String(r.num)&&(b.checkIn.startsWith(monthPrefix)||b.checkOut.startsWith(monthPrefix)));
-    const monthRev=monthBookings.reduce((s,b)=>s+Number(b.paid||0),0);
-    let cells=`<td class="cal-room-cell" onclick="openRoomModal(${activeHotelIdx},${rIdx})"><div class="cal-room-title">Hab. ${escapeHtml(r.num)}</div><div class="cal-room-sub">Mes: ${fmt(monthRev)}</div></td>`;
-    for(let d=1;d<=daysInMonth;d++){
-      const ds=dateStrFromParts(calYear,calMonth,d);
+    const futureBookings=(state.bookings||[]).filter(b=>String(b.hotelId)===String(hotel.id)&&String(b.roomNum)===String(r.num)&&(b.checkIn.startsWith(monthPrefix)||b.checkOut.startsWith(monthPrefix))&&b.checkOut>todayStr);
+    const monthRev=futureBookings.reduce((s,b)=>s+Number(b.paid||0),0);
+    let cells=`<td class="cal-room-cell" onclick="openRoomModal(${activeHotelIdx},${rIdx})"><div class="cal-room-title">Hab. ${escapeHtml(r.num)}</div><div class="cal-room-sub">${escapeHtml(r.status)} • ${fmt(monthRev)}</div></td>`;
+
+    activeDays.forEach(({ds})=>{
       const bk=findBookingForCell(hotel.id,r.num,ds);
+      const roomOccupied=isRoomOccupiedOnDate(r,ds,todayStr);
+      const roomCleaning=(r.status==="limpieza"&&ds===todayStr);
+
       if(bk){
         const fullyPaid=(Number(bk.paid||0)>=Number(bk.total||0))&&(Number(bk.total||0)>0);
         const cls=fullyPaid?"cal-cell-paid":"cal-cell-occ";
         const initial=escapeHtml((bk.guest||"O").trim().charAt(0).toUpperCase());
         cells+=`<td class="cal-day-cell ${cls}" onclick="openBookingDetailModal('${escapeHtml(bk.id)}')">${initial}</td>`;
+      }else if(roomOccupied){
+        const initial=escapeHtml((r.guest||"O").trim().charAt(0).toUpperCase());
+        cells+=`<td class="cal-day-cell cal-cell-occ" onclick="openRoomModal(${activeHotelIdx},${rIdx})">${initial}</td>`;
+      }else if(roomCleaning){
+        cells+=`<td class="cal-day-cell cal-cell-clean" onclick="openRoomModal(${activeHotelIdx},${rIdx})">L</td>`;
       }else{
         cells+=`<td class="cal-day-cell cal-cell-free" onclick="openCalendarBookingModal(${activeHotelIdx},${rIdx},'${ds}')">+</td>`;
       }
-    }
+    });
     return`<tr>${cells}</tr>`;
   }).join("");
 
-  document.getElementById("calTableWrap").innerHTML=`<table class="cal-table"><thead><tr>${headerCells}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
+  document.getElementById("calTableWrap").innerHTML=activeDays.length
+    ? `<table class="cal-table"><thead><tr>${headerCells}</tr></thead><tbody>${rowsHtml}</tbody></table>`
+    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:16px">No hay días disponibles en este mes. Usa "Sig. ▶" para ver el próximo mes.</div>`;
 
-  const hotelMonthBookings=(state.bookings||[])
-    .filter(b=>String(b.hotelId)===String(hotel.id)&&(b.checkIn.startsWith(monthPrefix)||b.checkOut.startsWith(monthPrefix)))
+  const hotelBookings=(state.bookings||[])
+    .filter(b=>String(b.hotelId)===String(hotel.id)&&(b.checkIn.startsWith(monthPrefix)||b.checkOut.startsWith(monthPrefix))&&b.checkOut>=todayStr)
     .sort((a,b)=>a.checkIn.localeCompare(b.checkIn));
 
-  document.getElementById("calBookingsList").innerHTML=hotelMonthBookings.length
-    ? hotelMonthBookings.map(b=>{
+  document.getElementById("calBookingsList").innerHTML=hotelBookings.length
+    ? hotelBookings.map(b=>{
         const pending=Math.max(0,Number(b.total||0)-Number(b.paid||0));
         return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openBookingDetailModal('${escapeHtml(b.id)}')"><div><div style="font-size:13px;font-weight:800">Hab. ${escapeHtml(b.roomNum)} • ${escapeHtml(b.guest||"Huésped")}</div><div style="font-size:11px;color:var(--muted)">Entrada: ${escapeHtml(b.checkIn)} → Salida: ${escapeHtml(b.checkOut)}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:900;color:var(--green)">Pagado: ${fmt(b.paid||0)}</div><div style="font-size:11px;color:${pending>0?"var(--amber)":"var(--muted)"}">${pending>0?"Debe: "+fmt(pending):"Saldado"}</div></div></div>`;
       }).join("")
-    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:12px">No hay reservas agendadas en este mes para ${escapeHtml(hotel.name)}.</div>`;
+    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:12px">No hay reservas activas ni próximas en este mes para ${escapeHtml(hotel.name)}.</div>`;
 }
 
 function addDaysIso(dateStr,days){
@@ -514,13 +545,17 @@ function addDaysIso(dateStr,days){
 }
 
 function openCalendarBookingModal(hIdx,rIdx,startDate){
+  const todayStr=todayIso();
+  if(startDate<todayStr){showApiError(new Error("No se pueden agendar fechas pasadas."));return}
   const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
+  if(r.status==="ocupada"&&startDate===todayStr){openRoomModal(hIdx,rIdx);return}
+  if(r.status==="limpieza"&&startDate===todayStr){openRoomModal(hIdx,rIdx);return}
   const defaultOut=addDaysIso(startDate,1);
   openModal(`<div class="modal-head"><div class="modal-title">Agendar • ${escapeHtml(hotel.name)} Hab. ${escapeHtml(r.num)}</div><button class="close-x" onclick="closeModal()">✕</button></div>
   <label class="field-lbl">Nombre del huésped</label><input type="text" id="bkGuest" class="input-box" placeholder="Ej. María Gómez">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-    <div><label class="field-lbl">Fecha Entrada</label><input type="date" id="bkIn" class="input-box" value="${startDate}"></div>
-    <div><label class="field-lbl">Fecha Salida</label><input type="date" id="bkOut" class="input-box" value="${defaultOut}"></div>
+    <div><label class="field-lbl">Fecha Entrada</label><input type="date" id="bkIn" class="input-box" value="${startDate}" min="${todayStr}"></div>
+    <div><label class="field-lbl">Fecha Salida</label><input type="date" id="bkOut" class="input-box" value="${defaultOut}" min="${addDaysIso(todayStr,1)}"></div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
     <div><label class="field-lbl">Tarifa por noche (RD$)</label><input type="number" id="bkRate" class="input-box" value="${r.rate||1500}" min="1"></div>
@@ -532,6 +567,7 @@ function openCalendarBookingModal(hIdx,rIdx,startDate){
 }
 
 async function saveCalendarBooking(hIdx,rIdx){
+  const todayStr=todayIso();
   const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
   const guest=document.getElementById("bkGuest").value.trim()||"Huésped";
   const checkIn=document.getElementById("bkIn").value;
@@ -540,11 +576,24 @@ async function saveCalendarBooking(hIdx,rIdx){
   const paid=Math.max(0,parseFloat(document.getElementById("bkPaid").value)||0);
   const method=document.getElementById("bkMethod").value;
   if(!checkIn||!checkOut||checkOut<=checkIn){showApiError(new Error("La fecha de salida debe ser posterior a la entrada."));return}
+  if(checkIn<todayStr){showApiError(new Error("La fecha de entrada no puede ser un día pasado."));return}
+  if(r.status==="ocupada"&&checkIn<=todayStr){showApiError(new Error("La habitación ya está ocupada en esa fecha."));return}
+  if(hasBookingOverlap(hotel.id,r.num,checkIn,checkOut)){showApiError(new Error("Ya existe una reserva en esas fechas para esta habitación."));return}
+
   const nights=Math.max(1,Math.round((new Date(checkOut)-new Date(checkIn))/86400000));
   const total=nights*rate;
   const bk={id:"bk_"+Date.now(),hotelId:hotel.id,hotelName:hotel.name,roomNum:String(r.num),guest,checkIn,checkOut,nights,rate,total,paid};
   if(!Array.isArray(state.bookings))state.bookings=[];
   state.bookings.push(bk);
+
+  if(checkIn===todayStr&&r.status==="libre"){
+    r.status="ocupada";
+    r.guest=guest;
+    r.mode="Noche";
+    r.units=nights;
+    r.rate=rate;
+    r.paid=paid;
+  }
 
   if(paid>0&&isAdmin()){
     state.movements.unshift({id:Date.now(),area:hotel.name,roomNum:String(r.num),desc:`Hab. ${r.num} (${guest}) • Reserva ${checkIn}`,amount:paid,method,time:nowStr(),user:"Admin"});
