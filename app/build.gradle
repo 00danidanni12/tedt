@@ -1,0 +1,16 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.micolmado.hoteles"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.micolmado.hoteles"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+}
