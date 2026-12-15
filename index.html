@@ -815,8 +815,7 @@ function buildCuadreText(dateLabel,res){
     Object.keys(rMap).forEach(rk=>lines.push(`   - Hab. ${rk}: ${fmt(rMap[rk])}`));
   });
   lines.push(`========================`,`Efectivo: ${fmt(res.efectivo)}`,`Tarj/Transf: ${fmt(res.tarjeta)}`,`*TOTAL GENERAL: ${fmt(res.total)}*`);
-  return lines.join("
-");
+  return lines.join("\n");
 }
 const copiarCuadreHoy=()=>copiarTexto(buildCuadreText(todayDateStr(),calcResumenMovs(state.movements)));
 const copiarResumenHistorial=idx=>copiarTexto(buildCuadreText(state.history[idx].date,calcResumenMovs(state.history[idx].movements||[])));
