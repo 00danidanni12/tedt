@@ -10,500 +10,6 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2334d399'/><stop offset='100%' stop-color='%236366f1'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%23111827'/><path d='M14 44V22l18-10 18 10v22H38V31H26v13H14z' fill='url(%23g)'/><circle cx='32' cy='21' r='3' fill='%23f8fafc'/></svg>">
 <style>
   :root {
-    --bg:#06080d;
-    --bg-accent:#0d1322;
-    --surface:#0c111d;
-    --surface-glass:rgba(12,17,29,.88);
-    --card:#121929;
-    --card-hover:#161f33;
-    --card-2:#192338;
-    --border:rgba(255,255,255,.08);
-    --border-strong:rgba(255,255,255,.14);
-    --line:rgba(255,255,255,.06);
-    --text:#f8fafc;
-    --muted:#94a3b8;
-    --green:#10b981;
-    --green-bright:#34d399;
-    --green-ink:#02160f;
-    --green-soft:rgba(16,185,129,.14);
-    --indigo:#6366f1;
-    --indigo-bright:#818cf8;
-    --indigo-soft:rgba(99,102,241,.16);
-    --amber:#f59e0b;
-    --amber-soft:rgba(245,158,11,.15);
-    --red:#ef4444;
-    --red-soft:rgba(239,68,68,.15);
-    --blue:#3b82f6;
-    --shadow-sm:0 4px 12px rgba(0,0,0,.35);
-    --shadow-md:0 12px 28px rgba(0,0,0,.55);
-    --shadow-lg:0 24px 60px rgba(0,0,0,.8);
-  }
-  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-  html,body{
-    background:
-      radial-gradient(circle at 15% -10%, rgba(16,185,129,.09) 0%, transparent 42%),
-      radial-gradient(circle at 88% 0%, rgba(99,102,241,.10) 0%, transparent 45%),
-      var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,sans-serif;
-    min-height:100vh;
-    line-height:1.38;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  body{padding-bottom:96px}
-  body.colmadero-mode{padding-bottom:24px}
-  button,input,select,textarea{font-family:inherit;color:var(--text)}
-  button{background:none;border:none;cursor:pointer;transition:transform .12s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease,opacity .16s ease}
-  ::-webkit-scrollbar{width:5px;height:5px}
-  ::-webkit-scrollbar-track{background:transparent}
-  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
-
-  /* LOGIN */
-  .login-screen{
-    position:fixed;inset:0;z-index:100;
-    background:
-      radial-gradient(circle at 50% 0%, rgba(16,185,129,.16) 0%, transparent 45%),
-      radial-gradient(circle at 85% 90%, rgba(99,102,241,.16) 0%, transparent 50%),
-      var(--bg);
-    display:flex;align-items:center;justify-content:center;padding:20px;
-  }
-  .login-card{
-    width:100%;max-width:380px;
-    background:linear-gradient(180deg, rgba(18,25,41,.96) 0%, rgba(11,16,28,.98) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:26px;padding:26px 22px;
-    box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.08);
-    backdrop-filter:blur(20px);
-  }
-  .brand{display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center}
-  .brand-logo{
-    width:70px;height:70px;border-radius:20px;
-    background:linear-gradient(145deg,#18233a,#0e1524);
-    border:1px solid var(--border-strong);
-    padding:8px;object-fit:contain;
-    box-shadow:0 10px 25px rgba(0,0,0,.5), 0 0 0 4px rgba(16,185,129,.08);
-  }
-  .brand-name{
-    font-size:19px;font-weight:900;letter-spacing:.4px;
-    background:linear-gradient(135deg,#ffffff 30%,#cbd5e1 100%);
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .brand-sub{font-size:12.5px;color:var(--muted)}
-  .login-err{color:#fca5a5;font-size:12px;font-weight:700;text-align:center;min-height:18px;margin-top:8px}
-
-  /* TOPBAR */
-  .topbar{
-    position:sticky;top:0;z-index:30;
-    background:rgba(6,8,13,.84);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    border-bottom:1px solid var(--border);
-    padding:12px 15px;
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-  }
-  .topbar-main{min-width:0}
-  .topbar h1{font-size:18px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .topbar .sub{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .topbar-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
-  .pill-btn{
-    background:var(--card);border:1px solid var(--border-strong);
-    padding:8px 12px;border-radius:11px;font-size:12px;font-weight:800;
-    display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
-    box-shadow:0 2px 6px rgba(0,0,0,.25);
-  }
-  .pill-btn:active{transform:scale(.96)}
-  .pill-btn.primary{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    border-color:transparent;color:var(--green-ink);
-    box-shadow:0 4px 14px rgba(16,185,129,.35);
-  }
-  .pill-btn.soft-green{background:var(--green-soft);border-color:rgba(16,185,129,.4);color:var(--green-bright)}
-  .pill-btn.danger-soft{background:var(--red-soft);border-color:rgba(239,68,68,.35);color:#fca5a5}
-  .role-badge{
-    padding:6px 10px;border-radius:10px;
-    background:rgba(255,255,255,.04);border:1px solid var(--border);
-    font-size:11px;font-weight:800;color:var(--muted);
-  }
-  .lang-switch{
-    display:inline-flex;background:var(--card);
-    border:1px solid var(--border-strong);border-radius:11px;padding:3px;gap:2px;
-  }
-  .lang-opt{padding:5px 8px;border-radius:8px;font-size:11px;font-weight:900;color:var(--muted)}
-  .lang-opt.active{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    color:var(--green-ink);box-shadow:0 2px 8px rgba(16,185,129,.3);
-  }
-
-  /* VIEWS & INPUTS */
-  .view{display:none;padding:14px 15px;animation:fadeSlide .18s ease}
-  .view.active{display:block}
-  @keyframes fadeSlide{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-  .search-row{display:flex;gap:8px;margin-bottom:12px;align-items:center}
-  .input-box{
-    width:100%;background:var(--card);
-    border:1px solid var(--border-strong);border-radius:13px;
-    padding:11px 14px;font-size:14.5px;outline:none;
-    transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease;
-  }
-  .input-box::placeholder{color:#64748b}
-  .input-box:focus{
-    border-color:var(--green);background:var(--card-hover);
-    box-shadow:0 0 0 3px rgba(16,185,129,.16);
-  }
-  select.input-box option{background:var(--surface);color:var(--text)}
-
-  /* COLMADO */
-  .cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
-  .cats::-webkit-scrollbar{display:none}
-  .cat-chip{
-    background:var(--card);border:1px solid var(--border);
-    padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800;
-    white-space:nowrap;color:var(--muted);
-  }
-  .cat-chip.active{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    border-color:transparent;color:var(--green-ink);
-    box-shadow:0 4px 14px rgba(16,185,129,.32);
-  }
-  .cat-section{margin-bottom:18px}
-  .cat-heading{
-    font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;
-    color:var(--muted);margin:4px 0 10px;padding-bottom:6px;
-    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;
-  }
-  .cat-heading::before{
-    content:"";width:6px;height:6px;border-radius:99px;background:var(--green);opacity:.85;
-  }
-  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-  @media(min-width:640px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
-  #prodGrid{padding-bottom:130px}
-  .prod-card{
-    background:linear-gradient(180deg, rgba(22,31,51,.95) 0%, rgba(15,21,36,.98) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:18px;padding:13px;
-    display:flex;flex-direction:column;justify-content:space-between;
-    min-height:136px;gap:9px;
-    box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.06);
-    transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease;
-  }
-  .prod-card:active{transform:scale(.98)}
-  .prod-card.out-stock{
-    opacity:.52;border-color:rgba(239,68,68,.4);
-    background:linear-gradient(180deg, rgba(26,18,24,.9) 0%, rgba(15,17,26,.95) 100%);
-  }
-  .prod-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-  .prod-emoji{
-    font-size:22px;line-height:1;
-    width:38px;height:38px;border-radius:12px;
-    background:rgba(255,255,255,.04);border:1px solid var(--border);
-    display:inline-flex;align-items:center;justify-content:center;
-  }
-  .prod-badge{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    color:var(--green-ink);font-weight:900;font-size:12px;
-    padding:3px 9px;border-radius:99px;
-    box-shadow:0 3px 10px rgba(16,185,129,.4);
-  }
-  .stock-tag{font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;background:var(--card-2);color:var(--muted)}
-  .stock-tag.low{background:var(--amber-soft);color:var(--amber)}
-  .stock-tag.zero{background:var(--red-soft);color:#fca5a5}
-  .prod-tap-area{text-align:left;width:100%}
-  .prod-name{font-size:13.5px;font-weight:800;line-height:1.28;margin-top:9px;color:#f1f5f9}
-  .prod-price{
-    font-size:16px;font-weight:900;color:var(--green-bright);
-    margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.2px;
-  }
-  .sort-select{
-    background:var(--card);border:1px solid var(--border-strong);
-    border-radius:12px;padding:9px 10px;font-size:12px;font-weight:800;
-    color:var(--text);outline:none;max-width:155px;
-    box-shadow:0 2px 6px rgba(0,0,0,.25);
-  }
-  .sort-select:focus{border-color:var(--green)}
-  .avail-tag{
-    font-size:10px;font-weight:800;padding:4px 8px;border-radius:8px;
-    letter-spacing:.2px;text-transform:uppercase;
-  }
-  .avail-tag.yes{background:var(--green-soft);color:var(--green-bright);border:1px solid rgba(16,185,129,.25)}
-  .avail-tag.no{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(239,68,68,.25)}
-  .prod-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
-  .mini-btn{
-    background:rgba(255,255,255,.04);border:1px solid var(--border);
-    border-radius:10px;padding:7px 4px;font-size:11px;font-weight:800;text-align:center;
-  }
-  .mini-btn:active{transform:scale(.95)}
-  .mini-btn.stock-add{background:var(--green-soft);border-color:rgba(16,185,129,.35);color:var(--green-bright)}
-  .mini-btn.edit-btn{color:#cbd5e1}
-
-  /* COLMADO VISUAL UPGRADE */
-  .colmado-toolbar{
-    background:linear-gradient(180deg, rgba(22,31,51,.85) 0%, rgba(14,20,34,.92) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:18px;padding:11px;margin-bottom:12px;
-    box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.06);
-  }
-  .colmado-toolbar .search-row{margin-bottom:9px}
-  .colmado-toolbar .cats{margin-bottom:0;padding-bottom:2px}
-  .search-wrap{position:relative;flex:1;min-width:0}
-  .search-wrap .search-ico{
-    position:absolute;left:12px;top:50%;transform:translateY(-50%);
-    font-size:13px;opacity:.65;pointer-events:none;
-  }
-  .search-wrap .input-box{padding-left:34px}
-  .prod-card{
-    position:relative;overflow:hidden;
-    background:
-      radial-gradient(circle at 90% 10%, rgba(16,185,129,.08) 0%, transparent 55%),
-      linear-gradient(180deg, rgba(23,33,54,.96) 0%, rgba(14,20,35,.98) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:20px;padding:14px;
-    min-height:146px;gap:10px;
-  }
-  .prod-card::before{
-    content:"";position:absolute;top:0;left:14px;right:14px;height:2px;
-    border-radius:0 0 4px 4px;
-    background:linear-gradient(90deg, transparent, rgba(52,211,153,.55), transparent);
-  }
-  .prod-card.out-stock::before{
-    background:linear-gradient(90deg, transparent, rgba(239,68,68,.55), transparent);
-  }
-  .prod-card.in-cart-card{
-    border-color:rgba(16,185,129,.55);
-    box-shadow:0 8px 24px rgba(16,185,129,.16), inset 0 1px 0 rgba(52,211,153,.2);
-  }
-  .prod-emoji{
-    font-size:24px;width:44px;height:44px;border-radius:14px;
-    background:linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
-    border:1px solid var(--border-strong);
-    box-shadow:0 4px 10px rgba(0,0,0,.3);
-  }
-  .prod-cat-sub{
-    font-size:10px;font-weight:800;color:var(--muted);
-    text-transform:uppercase;letter-spacing:.45px;margin-top:9px;
-  }
-  .prod-name{margin-top:3px;font-size:14px;font-weight:800;letter-spacing:-.15px}
-  .prod-price-row{
-    display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;
-  }
-  .prod-price{
-    margin-top:0;font-size:15.5px;font-weight:900;
-    color:var(--green-bright);
-    background:rgba(16,185,129,.10);
-    border:1px solid rgba(16,185,129,.22);
-    padding:3px 9px;border-radius:9px;display:inline-block;
-  }
-  .prod-tap-plus{
-    width:26px;height:26px;border-radius:8px;
-    background:rgba(255,255,255,.06);border:1px solid var(--border-strong);
-    color:var(--green-bright);font-size:15px;font-weight:900;
-    display:inline-flex;align-items:center;justify-content:center;
-  }
-  .prod-card.out-stock .prod-tap-plus{opacity:.35;color:var(--muted)}
-
-  /* CART */
-  .cart-bar{
-    position:fixed;left:12px;right:12px;bottom:76px;
-    background:rgba(13,19,33,.94);
-    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-    border:1px solid rgba(16,185,129,.55);
-    border-radius:20px;padding:13px 15px;z-index:25;
-    box-shadow:0 16px 40px rgba(0,0,0,.85), 0 0 0 1px rgba(16,185,129,.15);
-  }
-  body.colmadero-mode .cart-bar{bottom:14px}
-  .cart-summary{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .cart-toggle{flex:1;text-align:left}
-  .cart-total{font-size:20px;font-weight:900;color:var(--green-bright);margin-top:1px;font-variant-numeric:tabular-nums}
-  .cart-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-  .pay-btn{border-radius:12px;padding:12px 10px;font-size:13.5px;font-weight:900;text-align:center}
-  .pay-btn:active{transform:scale(.97)}
-  .btn-cash{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    color:var(--green-ink);box-shadow:0 6px 18px rgba(16,185,129,.35);
-  }
-  .btn-card{
-    background:linear-gradient(135deg,#60a5fa,var(--blue));
-    color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.35);
-  }
-  .cart-items-list{margin-top:10px;border-top:1px solid var(--border);padding-top:8px;max-height:185px;overflow-y:auto;display:none}
-  .cart-items-list.open{display:block}
-  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
-  .qty-ctrl{display:flex;align-items:center;gap:8px}
-  .qty-btn{
-    width:30px;height:30px;border-radius:9px;
-    border:1px solid var(--border-strong);background:var(--card-2);
-    font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center;
-  }
-
-  /* HOTELES */
-  .hotel-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:11px}
-  .hotel-tab{
-    background:linear-gradient(180deg, rgba(22,31,51,.92) 0%, rgba(15,21,36,.96) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:16px;padding:12px;text-align:left;min-width:0;
-    box-shadow:var(--shadow-sm);
-  }
-  .hotel-tab.active{
-    background:linear-gradient(145deg, rgba(99,102,241,.24) 0%, rgba(30,38,70,.95) 100%);
-    border-color:var(--indigo-bright);
-    box-shadow:0 8px 22px rgba(99,102,241,.25), inset 0 1px 0 rgba(255,255,255,.12);
-  }
-  .hotel-tab .ht-name{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hotel-tab .ht-occ{font-size:11.5px;color:var(--muted);margin-top:3px}
-  .hotel-tab .ht-rev{font-size:13px;color:#c7d2fe;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
-
-  .hotel-bar{
-    display:flex;justify-content:space-between;align-items:center;gap:8px;
-    background:var(--card);border:1px solid var(--border-strong);
-    border-radius:14px;padding:10px 13px;margin-bottom:11px;font-size:12px;
-    box-shadow:var(--shadow-sm);
-  }
-  .hotel-pills{display:flex;gap:10px;flex-wrap:wrap;font-weight:800}
-
-  .rooms-list{display:flex;flex-direction:column;gap:9px}
-  .room-row{
-    background:linear-gradient(180deg, rgba(22,31,51,.94) 0%, rgba(15,21,36,.98) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:16px;padding:13px;
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    box-shadow:var(--shadow-sm);
-  }
-  .room-row.libre{border-left:4px solid var(--green)}
-  .room-row.ocupada{border-left:4px solid var(--indigo-bright);background:linear-gradient(180deg, rgba(24,33,62,.96) 0%, rgba(16,22,42,.98) 100%)}
-  .room-row.limpieza{border-left:4px solid var(--amber)}
-  .room-main{flex:1;min-width:0;text-align:left}
-  .room-main:active{opacity:.82}
-  .room-top{display:flex;align-items:center;gap:8px}
-  .room-num{font-size:16px;font-weight:900;letter-spacing:-.2px}
-  .status-tag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.3px}
-  .st-libre{background:var(--green-soft);color:var(--green-bright);border:1px solid rgba(16,185,129,.25)}
-  .st-ocupada{background:var(--indigo-soft);color:#c7d2fe;border:1px solid rgba(99,102,241,.3)}
-  .st-limpieza{background:var(--amber-soft);color:var(--amber);border:1px solid rgba(245,158,11,.25)}
-  .room-sub{font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .room-sub b{color:#e0e7ff}
-  .room-meta-line{font-size:11.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
-  .room-cal-btn{
-    background:rgba(255,255,255,.04);border:1px solid var(--border-strong);
-    border-radius:12px;padding:9px 12px;font-size:11.5px;font-weight:800;color:#c7d2fe;
-    display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;
-  }
-  .room-cal-btn:active{transform:scale(.95)}
-  .room-cal-count{font-size:10px;color:var(--green-bright)}
-
-  /* CALENDARIO SINGOLA STANZA */
-  .rcal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border-strong);border-radius:13px;padding:10px 12px;margin-bottom:10px}
-  .rcal-month{font-size:14.5px;font-weight:900;text-transform:capitalize}
-  .rcal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px}
-  .rcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
-  .rcal-day{height:44px;border-radius:11px;border:1px solid var(--border-strong);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:800}
-  .rcal-day:active{transform:scale(.94)}
-  .rcal-day.empty{background:transparent;border-color:transparent;pointer-events:none}
-  .rcal-day.past{opacity:.3;pointer-events:none}
-  .rcal-day.today{border-color:var(--indigo-bright);box-shadow:0 0 0 2px rgba(99,102,241,.25)}
-  .rcal-day.booked{background:var(--indigo-soft);border-color:rgba(99,102,241,.55);color:#e0e7ff}
-  .rcal-day.paid{background:var(--green-soft);border-color:rgba(16,185,129,.55);color:var(--green-bright)}
-  .rcal-day.clean{background:var(--amber-soft);border-color:rgba(245,158,11,.55);color:var(--amber)}
-  .rcal-dot{font-size:9px;font-weight:800;line-height:1;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
-
-  /* CAJA */
-  .sub-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--card);padding:5px;border-radius:14px;border:1px solid var(--border-strong);margin-bottom:12px}
-  .sub-tab{padding:9px 4px;text-align:center;font-size:12.5px;font-weight:800;border-radius:10px;color:var(--muted)}
-  .sub-tab.active{background:var(--card-2);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.35)}
-  .caja-filter-bar{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
-  .caja-filter-bar::-webkit-scrollbar{display:none}
-  .kpi-big{
-    background:
-      radial-gradient(circle at 80% 0%, rgba(16,185,129,.18) 0%, transparent 55%),
-      linear-gradient(145deg,#131c31,#18243e);
-    border:1px solid var(--border-strong);
-    border-radius:20px;padding:18px 15px;text-align:center;margin-bottom:11px;
-    box-shadow:var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.08);
-  }
-  .kpi-big .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:800}
-  .kpi-big .val{font-size:31px;font-weight:900;color:var(--green-bright);margin:5px 0;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-  .kpi-split{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#cbd5e1;font-weight:700}
-  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px}
-  .kpi-box{
-    background:linear-gradient(180deg, rgba(22,31,51,.92) 0%, rgba(15,21,36,.96) 100%);
-    border:1px solid var(--border-strong);border-radius:14px;padding:12px;
-    box-shadow:var(--shadow-sm);
-  }
-  .kpi-box .k-lbl{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.3px}
-  .kpi-box .k-val{font-size:17px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
-  .action-btn{
-    width:100%;padding:13px 15px;border-radius:14px;font-size:14px;font-weight:900;
-    margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;
-    box-shadow:var(--shadow-sm);
-  }
-  .action-btn:active{transform:scale(.98)}
-  .list-card{
-    background:linear-gradient(180deg, rgba(22,31,51,.92) 0%, rgba(15,21,36,.96) 100%);
-    border:1px solid var(--border-strong);border-radius:14px;padding:13px;margin-bottom:9px;
-    box-shadow:0 3px 10px rgba(0,0,0,.28);
-  }
-  .role-pill{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.3px}
-  .rp-admin{background:var(--indigo-soft);color:#c7d2fe}
-  .rp-empleado{background:var(--amber-soft);color:var(--amber)}
-  .rp-colmadero{background:var(--green-soft);color:var(--green-bright)}
-
-  /* NAV 3 SEZIONI */
-  .bottom-nav{
-    position:fixed;bottom:0;left:0;right:0;height:68px;
-    background:rgba(9,13,22,.92);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    border-top:1px solid var(--border-strong);
-    display:grid;grid-template-columns:repeat(3,1fr);z-index:30;
-    padding-bottom:env(safe-area-inset-bottom,0px);
-  }
-  .bottom-nav.hidden{display:none}
-  .nav-item{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:3px;color:var(--muted);font-size:11px;font-weight:800;position:relative;
-  }
-  .nav-item.active{color:var(--green-bright)}
-  .nav-item[data-tab="hoteles"].active{color:#a5b4fc}
-  .nav-item[data-tab="caja"].active{color:var(--amber)}
-  .nav-item.active::after{
-    content:"";position:absolute;top:0;width:34px;height:3px;border-radius:0 0 4px 4px;
-    background:currentColor;
-  }
-  .nav-ico{font-size:20px;line-height:1}
-
-  /* MODAL */
-  .modal-bg{
-    position:fixed;inset:0;background:rgba(2,4,9,.82);
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    z-index:50;display:none;align-items:flex-end;justify-content:center;
-  }
-  .modal-bg.open{display:flex}
-  .modal-sheet{
-    background:linear-gradient(180deg,#121929 0%,#0b101d 100%);
-    border-top:1px solid var(--border-strong);
-    border-radius:24px 24px 0 0;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
-    padding:20px 17px 28px;
-    box-shadow:0 -16px 48px rgba(0,0,0,.85);
-    animation:sheetUp .2s ease;
-  }
-  @keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
-  .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-  .modal-title{font-size:16.5px;font-weight:900;letter-spacing:-.2px}
-  .close-x{
-    background:rgba(255,255,255,.06);border:1px solid var(--border-strong);
-    width:34px;height:34px;border-radius:99px;font-size:15px;
-    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
-  .field-lbl{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;font-weight:800}
-  .bills-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
-  .bill-btn{background:var(--card);border:1px solid var(--border-strong);padding:10px 2px;border-radius:10px;font-size:12px;font-weight:900}
-  .devuelta-box{background:var(--green-soft);border:1px solid rgba(16,185,129,.45);border-radius:14px;padding:13px;text-align:center;margin:12px 0}
-  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
-  .key-btn{background:var(--card);border:1px solid var(--border-strong);padding:15px;border-radius:13px;font-size:19px;font-weight:900}
-  .key-btn:active{background:var(--green);color:var(--green-ink)}
-
-  /* =========================================================
-     NUOVA GRAFICA v15 (UI/UX FIX + DESIGN MODERNO)
-     Zero modifiche alla logica JS / Login / Supabase
-     ========================================================= */
-  :root {
     --bg:#090d11;
     --surface:#0c1117;
     --card:#111820;
@@ -518,192 +24,370 @@
     --green-bright:#34d399;
     --green-ink:#052e1e;
     --green-soft:rgba(16,185,129,.14);
+    --indigo:#6366f1;
+    --indigo-bright:#818cf8;
+    --indigo-soft:rgba(99,102,241,.16);
+    --amber:#f59e0b;
+    --amber-soft:rgba(245,158,11,.15);
+    --red:#ef4444;
+    --red-soft:rgba(239,68,68,.15);
+    --blue:#3b82f6;
+    --blue-soft:rgba(59,130,246,.16);
+  }
+  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  html,body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,sans-serif;
+    min-height:100vh;
+    line-height:1.38;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body{padding-bottom:96px}
+  body.colmadero-mode{padding-bottom:24px}
+  button,input,select,textarea{font-family:inherit;color:var(--text)}
+  button{background:none;border:none;cursor:pointer;transition:transform .12s ease,background-color .15s ease,border-color .15s ease,opacity .15s ease}
+  ::-webkit-scrollbar{width:5px;height:5px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+
+  /* LOGIN (TUTTE LE PAGINE - 1. LOGIN) */
+  .login-screen{
+    position:fixed;inset:0;z-index:100;
+    background:var(--bg);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .login-card{
+    width:100%;max-width:380px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;padding:24px 20px;
+  }
+  .brand{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+  .brand-logo{
+    width:62px;height:62px;border-radius:16px;
+    background:#0d131a;border:1px solid var(--border);
+    padding:8px;object-fit:contain;
+  }
+  .brand-name{font-size:18px;font-weight:900;letter-spacing:.3px;color:var(--text)}
+  .brand-sub{font-size:12.5px;color:var(--muted)}
+  .login-err{color:#fca5a5;font-size:12px;font-weight:700;text-align:center;min-height:18px;margin-top:8px}
+
+  /* TOPBAR */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(9,13,17,.94);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:12px 14px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .topbar-main{min-width:0}
+  .topbar h1{font-size:18px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .sub{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .pill-btn{
+    background:var(--card);border:1px solid var(--border);
+    padding:7px 11px;border-radius:99px;font-size:11.5px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+  }
+  .pill-btn:active{transform:scale(.96)}
+  .pill-btn.primary{
+    background:var(--green);border-color:var(--green);color:var(--green-ink);
+  }
+  .pill-btn.soft-green{background:var(--green-soft);border-color:rgba(16,185,129,.35);color:var(--green-bright)}
+  .pill-btn.danger-soft{background:var(--red-soft);border-color:rgba(239,68,68,.35);color:#fca5a5}
+  .role-badge{
+    padding:6px 10px;border-radius:99px;
+    background:#0d131a;border:1px solid var(--border);
+    font-size:11px;font-weight:800;color:var(--muted);
+  }
+  .lang-switch{
+    display:inline-flex;background:var(--card);
+    border:1px solid var(--border);border-radius:99px;padding:2px;gap:2px;
+  }
+  .lang-opt{padding:4px 8px;border-radius:99px;font-size:11px;font-weight:900;color:var(--muted)}
+  .lang-opt.active{background:var(--green);color:var(--green-ink)}
+
+  /* VIEWS & INPUTS */
+  .view{display:none;padding:14px;animation:fadeSlide .16s ease}
+  .view.active{display:block}
+  @keyframes fadeSlide{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .search-row{display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+  .input-box{
+    width:100%;background:#0d131a;
+    border:1px solid var(--border);border-radius:12px;
+    padding:10px 12px;font-size:14px;outline:none;
+    transition:border-color .15s ease,background-color .15s ease;
+  }
+  .input-box::placeholder{color:#64748b}
+  .input-box:focus{border-color:var(--green);background:var(--card-hover)}
+  select.input-box option{background:var(--surface);color:var(--text)}
+
+  /* COLMADO */
+  .colmado-toolbar{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:12px;margin-bottom:14px;
+  }
+  .colmado-toolbar .search-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .colmado-toolbar .cats{margin-bottom:0;padding-bottom:2px}
+  .search-wrap{position:relative;flex:1 1 100%;width:100%;min-width:0}
+  .search-wrap .search-ico{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    font-size:14px;opacity:.7;pointer-events:none;
+  }
+  .search-wrap .input-box{width:100%;height:42px;padding:10px 12px 10px 38px;border-radius:12px}
+  .colmado-toolbar .sort-select{
+    flex:1 1 calc(34% - 6px);max-width:none;min-width:90px;height:36px;padding:0 8px;
+    background:#0d131a;border:1px solid var(--border);border-radius:10px;
+    font-size:12px;font-weight:800;color:var(--text);outline:none;
+  }
+  .colmado-toolbar #libreBtn,.colmado-toolbar #manageCatsBtn{
+    flex:1 1 calc(30% - 6px);min-width:0;height:36px;padding:0 8px;
+    border-radius:10px;font-size:12px;overflow:hidden;text-overflow:ellipsis;
+  }
+  .sort-select:focus{border-color:var(--green)}
+
+  .cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat-chip{
+    background:#0d131a;border:1px solid var(--border);
+    padding:7px 14px;border-radius:99px;font-size:12px;font-weight:800;
+    white-space:nowrap;color:var(--muted);
+  }
+  .cat-chip.active{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+
+  .cat-section{margin-bottom:18px}
+  .cat-heading{
+    font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;
+    color:var(--muted);margin:4px 0 10px;padding-bottom:6px;
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;
+  }
+  .cat-heading::before{content:"";width:6px;height:6px;border-radius:99px;background:var(--green)}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:640px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+  #prodGrid{padding-bottom:130px}
+
+  .prod-card{
+    position:relative;overflow:hidden;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:12px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    min-height:128px;gap:10px;
+  }
+  .prod-card:active{transform:scale(.98)}
+  .prod-card.out-stock{opacity:.52;border-color:rgba(239,68,68,.4)}
+  .prod-card.in-cart-card{border-color:var(--green)}
+  .prod-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .prod-emoji{
+    font-size:20px;line-height:1;width:38px;height:38px;border-radius:10px;
+    background:#0d131a;border:1px solid var(--border);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .prod-badge{
+    background:var(--green);color:var(--green-ink);
+    font-weight:900;font-size:12px;padding:3px 9px;border-radius:99px;
+  }
+  .prod-tap-area{text-align:left;width:100%}
+  .prod-cat-sub{display:none}
+  .prod-name{font-size:13.5px;font-weight:700;line-height:1.28;margin-top:10px;color:var(--text)}
+  .prod-price-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+  .prod-price{font-size:15px;font-weight:800;color:var(--green-bright);font-variant-numeric:tabular-nums}
+  .prod-tap-plus{
+    width:28px;height:28px;border-radius:8px;
+    background:var(--green-soft);border:1px solid rgba(16,185,129,.25);
+    color:var(--green-bright);font-size:16px;font-weight:900;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .prod-card.out-stock .prod-tap-plus{opacity:.35;color:var(--muted)}
+  .avail-tag{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:99px;text-transform:uppercase}
+  .avail-tag.yes{background:var(--green-soft);color:var(--green-bright);border:1px solid rgba(16,185,129,.25)}
+  .avail-tag.no{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(239,68,68,.25)}
+  .prod-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
+  .mini-btn{
+    background:#0d131a;border:1px solid var(--border);
+    border-radius:8px;padding:6px 4px;font-size:11px;font-weight:800;text-align:center;
+  }
+  .mini-btn:active{transform:scale(.95)}
+  .mini-btn.stock-add{background:var(--green-soft);border-color:rgba(16,185,129,.35);color:var(--green-bright)}
+  .mini-btn.edit-btn{color:#cbd5e1}
+
+  /* CART */
+  .cart-bar{
+    position:fixed;left:12px;right:12px;bottom:76px;
+    background:rgba(17,24,32,.96);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid var(--green);
+    border-radius:18px;padding:13px 15px;z-index:25;
+  }
+  body.colmadero-mode .cart-bar{bottom:14px}
+  .cart-summary{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .cart-toggle{flex:1;text-align:left}
+  .cart-total{font-size:20px;font-weight:900;color:var(--green-bright);margin-top:1px;font-variant-numeric:tabular-nums}
+  .cart-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+  .pay-btn{border-radius:12px;padding:12px 10px;font-size:13.5px;font-weight:900;text-align:center}
+  .pay-btn:active{transform:scale(.97)}
+  .btn-cash{background:var(--green);color:var(--green-ink)}
+  .btn-card{background:var(--blue);color:#fff}
+  .cart-items-list{margin-top:10px;border-top:1px solid var(--border);padding-top:8px;max-height:185px;overflow-y:auto;display:none}
+  .cart-items-list.open{display:block}
+  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .qty-ctrl{display:flex;align-items:center;gap:8px}
+  .qty-btn{
+    width:30px;height:30px;border-radius:9px;
+    border:1px solid var(--border);background:#0d131a;
+    font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center;
   }
 
-  html, body {
-    background: var(--bg) !important;
-    color: var(--text) !important;
+  /* HOTELES (GRAFICA PULITA UNIFORME) */
+  .hotel-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:10px}
+  .hotel-tab{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:12px;text-align:left;min-width:0;
   }
+  .hotel-tab.active{
+    background:var(--card-2);border-color:var(--indigo-bright);
+  }
+  .hotel-tab .ht-name{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hotel-tab .ht-occ{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .hotel-tab .ht-rev{font-size:13px;color:var(--green-bright);font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
 
-  /* 1. FIX HEADER: compatto, pulito, niente sovrapposizioni */
-  .topbar {
-    background: rgba(9, 13, 17, 0.94) !important;
-    border-bottom: 1px solid var(--border) !important;
-    padding: 12px 14px !important;
+  .hotel-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:10px 13px;margin-bottom:10px;font-size:12px;
   }
-  .topbar h1 {
-    font-size: 18px !important;
-    letter-spacing: -0.3px !important;
-  }
-  .topbar-actions {
-    gap: 6px !important;
-  }
-  .lang-switch {
-    background: var(--card) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 99px !important;
-    padding: 2px !important;
-  }
-  .lang-opt {
-    padding: 4px 8px !important;
-    border-radius: 99px !important;
-  }
-  .pill-btn {
-    border-radius: 99px !important;
-    padding: 7px 11px !important;
-    font-size: 11.5px !important;
-    box-shadow: none !important;
-  }
+  .hotel-pills{display:flex;gap:10px;flex-wrap:wrap;font-weight:800}
 
-  /* 2. FIX TOOLBAR & BARRA DI RICERCA (niente lente sovrapposta, niente tasti fuori bordo) */
-  .colmado-toolbar {
-    background: var(--card) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 16px !important;
-    padding: 12px !important;
-    margin-bottom: 14px !important;
-    box-shadow: none !important;
+  .rooms-list{display:flex;flex-direction:column;gap:9px}
+  .room-row{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:13px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
   }
-  .colmado-toolbar .search-row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-    margin-bottom: 10px !important;
+  .room-row.libre{border-left:3px solid var(--green)}
+  .room-row.ocupada{border-left:3px solid var(--indigo-bright)}
+  .room-row.limpieza{border-left:3px solid var(--amber)}
+  .room-main{flex:1;min-width:0;text-align:left}
+  .room-main:active{opacity:.82}
+  .room-top{display:flex;align-items:center;gap:8px}
+  .room-num{font-size:15.5px;font-weight:900;letter-spacing:-.2px}
+  .status-tag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;text-transform:uppercase}
+  .st-libre{background:var(--green-soft);color:var(--green-bright);border:1px solid rgba(16,185,129,.25)}
+  .st-ocupada{background:var(--indigo-soft);color:#c7d2fe;border:1px solid rgba(99,102,241,.3)}
+  .st-limpieza{background:var(--amber-soft);color:var(--amber);border:1px solid rgba(245,158,11,.25)}
+  .room-sub{font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-sub b{color:var(--text)}
+  .room-meta-line{font-size:11.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+  .room-cal-btn{
+    background:#0d131a;border:1px solid var(--border);
+    border-radius:12px;padding:9px 11px;font-size:11.5px;font-weight:800;color:var(--text);
+    display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;
   }
-  .search-wrap {
-    flex: 1 1 100% !important;
-    width: 100% !important;
-    position: relative !important;
-  }
-  .search-wrap .search-ico {
-    left: 12px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    font-size: 14px !important;
-    opacity: 0.7 !important;
-  }
-  .search-wrap .input-box {
-    width: 100% !important;
-    padding: 10px 12px 10px 38px !important;
-    height: 42px !important;
-    background: #0d131a !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    font-size: 14px !important;
-  }
-  .colmado-toolbar .sort-select {
-    flex: 1 1 calc(34% - 6px) !important;
-    max-width: none !important;
-    min-width: 90px !important;
-    height: 36px !important;
-    padding: 0 8px !important;
-    background: #0d131a !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 10px !important;
-    font-size: 12px !important;
-  }
-  .colmado-toolbar #libreBtn,
-  .colmado-toolbar #manageCatsBtn {
-    flex: 1 1 calc(30% - 6px) !important;
-    min-width: 0 !important;
-    height: 36px !important;
-    padding: 0 8px !important;
-    border-radius: 10px !important;
-    font-size: 12px !important;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .cat-chip {
-    background: #0d131a !important;
-    border: 1px solid var(--border) !important;
-    padding: 7px 14px !important;
-    font-size: 12px !important;
-  }
-  .cat-chip.active {
-    background: var(--green) !important;
-    color: var(--green-ink) !important;
-    border-color: var(--green) !important;
-    box-shadow: none !important;
-  }
+  .room-cal-btn:active{transform:scale(.95)}
+  .room-cal-count{font-size:10px;color:var(--green-bright)}
 
-  /* 3. CARD PRODOTTO PULITE E MINIMAL */
-  .prod-grid {
-    gap: 10px !important;
-  }
-  .prod-card {
-    background: var(--card) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 16px !important;
-    padding: 12px !important;
-    min-height: 128px !important;
-    box-shadow: none !important;
-  }
-  .prod-card::before {
-    display: none !important;
-  }
-  .prod-emoji {
-    width: 38px !important;
-    height: 38px !important;
-    border-radius: 10px !important;
-    font-size: 20px !important;
-    background: #0d131a !important;
-    border: 1px solid var(--border) !important;
-    box-shadow: none !important;
-  }
-  .prod-cat-sub {
-    display: none !important; /* rimuove la categoria ripetuta */
-  }
-  .prod-name {
-    font-size: 13.5px !important;
-    font-weight: 700 !important;
-    margin-top: 10px !important;
-    color: var(--text) !important;
-  }
-  .prod-price-row {
-    margin-top: 8px !important;
-  }
-  .prod-price {
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    font-size: 15px !important;
-    font-weight: 800 !important;
-    color: var(--green-bright) !important;
-  }
-  .prod-tap-plus {
-    width: 28px !important;
-    height: 28px !important;
-    border-radius: 8px !important;
-    background: var(--green-soft) !important;
-    border: 1px solid rgba(16,185,129,.25) !important;
-    color: var(--green-bright) !important;
-    font-size: 16px !important;
-  }
-  .avail-tag {
-    font-size: 9.5px !important;
-    padding: 3px 7px !important;
-    border-radius: 99px !important;
-  }
-  .prod-actions {
-    border-top: 1px solid rgba(255,255,255,.05) !important;
-    padding-top: 8px !important;
-    margin-top: 2px !important;
-  }
-  .mini-btn {
-    background: #0d131a !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 8px !important;
-    padding: 6px 4px !important;
-    font-size: 11px !important;
-  }
+  /* CALENDARIO SINGOLA STANZA */
+  .rcal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0d131a;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .rcal-month{font-size:14px;font-weight:900;text-transform:capitalize}
+  .rcal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px}
+  .rcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+  .rcal-day{height:44px;border-radius:10px;border:1px solid var(--border);background:#0d131a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:800}
+  .rcal-day:active{transform:scale(.94)}
+  .rcal-day.empty{background:transparent;border-color:transparent;pointer-events:none}
+  .rcal-day.past{opacity:.3;pointer-events:none}
+  .rcal-day.today{border-color:var(--indigo-bright)}
+  .rcal-day.booked{background:var(--indigo-soft);border-color:rgba(99,102,241,.5);color:#e0e7ff}
+  .rcal-day.paid{background:var(--green-soft);border-color:rgba(16,185,129,.5);color:var(--green-bright)}
+  .rcal-day.clean{background:var(--amber-soft);border-color:rgba(245,158,11,.5);color:var(--amber)}
+  .rcal-dot{font-size:9px;font-weight:800;line-height:1;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
 
-  /* 4. BOTTOM NAV PULITA */
-  .bottom-nav {
-    background: #0c1117 !important;
-    border-top: 1px solid var(--border) !important;
+  /* CAJA (GRAFICA PULITA UNIFORME) */
+  .sub-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--card);padding:4px;border-radius:14px;border:1px solid var(--border);margin-bottom:12px}
+  .sub-tab{padding:9px 4px;text-align:center;font-size:12.5px;font-weight:800;border-radius:10px;color:var(--muted)}
+  .sub-tab.active{background:#0d131a;color:var(--text);border:1px solid var(--border)}
+  .caja-filter-bar{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+  .caja-filter-bar::-webkit-scrollbar{display:none}
+  .kpi-big{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:18px;padding:18px 15px;text-align:center;margin-bottom:10px;
   }
+  .kpi-big .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:800}
+  .kpi-big .val{font-size:30px;font-weight:900;color:var(--green-bright);margin:5px 0;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .kpi-split{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:700}
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:12px}
+  .kpi-box{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:12px;
+  }
+  .kpi-box .k-lbl{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+  .kpi-box .k-val{font-size:17px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
+  .action-btn{
+    width:100%;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:900;
+    margin-bottom:9px;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .action-btn:active{transform:scale(.98)}
+  .list-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:12px;margin-bottom:9px;
+  }
+  .role-pill{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;text-transform:uppercase}
+  .rp-admin{background:var(--indigo-soft);color:#c7d2fe}
+  .rp-empleado{background:var(--amber-soft);color:var(--amber)}
+  .rp-colmadero{background:var(--green-soft);color:var(--green-bright)}
+
+  /* NAV 3 SEZIONI */
+  .bottom-nav{
+    position:fixed;bottom:0;left:0;right:0;height:66px;
+    background:#0c1117;
+    border-top:1px solid var(--border);
+    display:grid;grid-template-columns:repeat(3,1fr);z-index:30;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .bottom-nav.hidden{display:none}
+  .nav-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;color:var(--muted);font-size:11px;font-weight:800;position:relative;
+  }
+  .nav-item.active{color:var(--green-bright)}
+  .nav-item.active::after{
+    content:"";position:absolute;top:0;width:30px;height:2.5px;border-radius:0 0 4px 4px;
+    background:var(--green);
+  }
+  .nav-ico{font-size:19px;line-height:1}
+
+  /* MODAL */
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(4,7,11,.82);
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    z-index:50;display:none;align-items:flex-end;justify-content:center;
+  }
+  .modal-bg.open{display:flex}
+  .modal-sheet{
+    background:var(--card);
+    border-top:1px solid var(--border);
+    border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
+    padding:18px 16px 26px;
+    animation:sheetUp .18s ease;
+  }
+  @keyframes sheetUp{from{transform:translateY(20px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .modal-title{font-size:16px;font-weight:900;letter-spacing:-.2px}
+  .close-x{
+    background:#0d131a;border:1px solid var(--border);
+    width:32px;height:32px;border-radius:99px;font-size:14px;
+    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .field-lbl{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;font-weight:800}
+  .bills-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+  .bill-btn{background:#0d131a;border:1px solid var(--border);padding:10px 2px;border-radius:10px;font-size:12px;font-weight:900}
+  .devuelta-box{background:var(--green-soft);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:12px;text-align:center;margin:11px 0}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .key-btn{background:#0d131a;border:1px solid var(--border);padding:14px;border-radius:12px;font-size:18px;font-weight:900}
+  .key-btn:active{background:var(--green);color:var(--green-ink)}
 </style>
-
 </head>
 <body>
 <div class="login-screen" id="loginScreen">
@@ -841,466 +525,8 @@ const DEFAULT_PRODUCTS=[
   {id:15,name:"Recarga Claro/Altice",price:100,cost:94,stock:999,minStock:0,cat:"Otros",emoji:"📱"},
   {id:16,name:"Cigarrillo (Unidad)",price:25,cost:16,stock:40,minStock:10,cat:"Otros",emoji:"🚬"}
 ];
-const SUPABASE_URL="https://ncuecimodcslmwngqirg.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_a_iq4OEtYKzQn9lbqDhsLQ_JFKVzCTe";
-const ROLE_AUTH={
-  admin:{email:"micolmado.admin@example.com",prefix:"PIN-ADMIN-"},
-  empleado:{email:"micolmado.operador@example.com",prefix:"PIN-OPERADOR-"},
-  colmadero:{email:"micolmado.colmadero@example.com",prefix:"PIN-COLMADERO-"}
-};
-const DEFAULT_STATE={
-  products:DEFAULT_PRODUCTS,
-  hotels:[
-    {id:1,name:"La Española",rooms:[
-      {id:101,num:"1",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:102,num:"2",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:103,num:"3",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:104,num:"4",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:105,num:"5",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:106,num:"6",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:107,num:"7",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:108,num:"8",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:109,num:"9",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
-      {id:110,num:"10",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0}
-    ]},
-    {id:2,name:"El Español",rooms:[
-      {id:201,num:"1",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:202,num:"2",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:203,num:"3",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:204,num:"4",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:205,num:"5",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
-      {id:206,num:"6",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
-      {id:207,num:"7",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
-      {id:208,num:"8",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
-      {id:209,num:"9",status:"libre",guest:"",rate:700,units:1,mode:"Noche",paid:0}
-    ]},
-    {id:3,name:"La Europea",rooms:[
-      {id:301,num:"1",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:302,num:"2",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:303,num:"3",status:"libre",guest:"",rate:750,units:1,mode:"Noche",paid:0},
-      {id:304,num:"4",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:305,num:"5",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:306,num:"6",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:307,num:"7",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:308,num:"8",status:"libre",guest:"",rate:650,units:1,mode:"Noche",paid:0},
-      {id:309,num:"9",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:310,num:"10",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:311,num:"11",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:312,num:"12",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0}
-    ]},
-    {id:4,name:"Apartamentos",rooms:[
-      {id:401,num:"1",status:"libre",guest:"",rate:1600,units:1,mode:"Noche",paid:0},
-      {id:402,num:"2",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
-      {id:403,num:"3",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
-      {id:404,num:"4",status:"libre",guest:"",rate:1400,units:1,mode:"Noche",paid:0},
-      {id:405,num:"5",status:"libre",guest:"",rate:1500,units:1,mode:"Noche",paid:0},
-      {id:406,num:"6",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0}
-    ]}
-  ],
-  categories:["Bebidas","Despensa","Picadera","Otros"],
-  users:[],
-  bookings:[],movements:[],history:[]
-};
-
-const I18N={
-  es:{
-    loginSub:"Ingresa tu usuario y PIN de 6 dígitos",
-    userLbl:"Usuario",
-    userPlaceholder:"Ej. Ale",
-    pinLbl:"PIN (6 dígitos)",
-    admin:"Admin",
-    operator:"Operador",
-    colmadero:"Colmadero",
-    enter:"Entrar",
-    logout:"Salir",
-    invalidUserOrPin:"Usuario o PIN de 6 dígitos incorrecto.",
-    pinSixDigits:"El PIN debe tener exactamente 6 dígitos.",
-    invalidLicense:"Licencia inactiva o credenciales no válidas.",
-    licenseDisabled:"Licencia desactivada.",
-    initRequired:"El administrador debe inicializar los datos antes del primer acceso.",
-    onlyAdminSave:"Solo el administrador puede guardar cambios.",
-    noAccessSection:"No tienes permiso para acceder a esta sección.",
-    notice:"Aviso",
-    colmado:"Colmado",
-    hoteles:"Hoteles",
-    caja:"Caja",
-    productsAndStock:"Productos y stock",
-    lowStockSub:"Stock bajo",
-    prodsShort:"prod.",
-    newBtn:"+ Nuevo",
-    roomsAndCal:"Habitaciones y calendario por habitación",
-    configure:"Configurar",
-    searchPlaceholder:"Buscar...",
-    freeAmountBtn:"+ Libre",
-    categoriesBtn:"Categorías",
-    allCat:"Todo",
-    sortDefault:"Orden",
-    sortNameAsc:"Nombre (A–Z)",
-    sortNameDesc:"Nombre (Z–A)",
-    sortPriceAsc:"Precio: menor a mayor",
-    sortPriceDesc:"Precio: mayor a menor",
-    sortAvailFirst:"Disponibles primero",
-    availableLbl:"Disponible",
-    unavailableLbl:"No disponible",
-    toggleAvailBtn:"Disp. / No",
-    editBtn:"Editar",
-    article:"artículo",
-    articles:"artículos",
-    clearBtn:"Vaciar",
-    eachUnit:"c/u",
-    cash:"Efectivo",
-    cardTransf:"Tarjeta / Transf",
-    cardTransfShort:"Tarj/Transf",
-    freeAmountTitle:"Monto Libre",
-    descPlaceholder:"Descripción...",
-    miscItem:"Artículo Varios",
-    addStockTitle:"Sumar Stock",
-    currentStock:"Stock actual",
-    unitsShort:"und.",
-    qtyToAdd:"Cantidad a sumar (+)",
-    saveStockBtn:"Guardar Stock",
-    catsTitle:"Categorías del Colmado",
-    newCat:"Nueva categoría",
-    catPlaceholder:"Ej. Lácteos",
-    addBtn:"Agregar",
-    deleteBtn:"Eliminar",
-    noCats:"No hay categorías configuradas.",
-    product:"producto",
-    products:"productos",
-    editProd:"Editar Producto",
-    newProd:"Nuevo Producto",
-    nameLbl:"Nombre",
-    salePriceLbl:"Precio de venta (RD$)",
-    availLbl:"Disponibilidad",
-    iconLbl:"Icono",
-    catLbl:"Categoría",
-    saveBtn:"Guardar",
-    usersTitle:"Usuarios y Permisos",
-    usersBtn:"Usuarios",
-    newUserTitle:"Agregar / Actualizar Usuario",
-    roleLbl:"Rol",
-    roleDescAdmin:"Admin • Acceso completo",
-    roleDescOperador:"Operador • Colmado, Hoteles y Caja Hoy",
-    roleDescColmadero:"Colmadero • Solo Colmado",
-    saveUserBtn:"Guardar Usuario",
-    noUsers:"Aún no hay usuarios personalizados. Agrega el primero arriba.",
-    userSaved:"Usuario guardado",
-    occupiedShort:"ocup.",
-    freePlural:"Libres",
-    occPlural:"Ocup.",
-    cleanPlural:"Limp.",
-    status_libre:"libre",
-    status_ocupada:"ocupada",
-    status_limpieza:"limpieza",
-    guestDefault:"Huésped",
-    owes:"Debe",
-    cleaningTap:"En limpieza • Tocar para habilitar",
-    availTap:"Disponible • Tocar para entrada",
-    rateLbl:"Tarifa",
-    todayLbl:"Hoy",
-    calShort:"Cal.",
-    resShort:"res.",
-    freeSingle:"Libre",
-    prevShort:"Ant.",
-    nextShort:"Sig.",
-    weekdays:["Lu","Ma","Mi","Ju","Vi","Sá","Do"],
-    months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
-    roomBookingsOf:"Reservas de",
-    tapDayToBook:"Toca cualquier día disponible (hoy o futuro) para agendar.",
-    bookTitle:"Reservar",
-    checkInLbl:"Entrada",
-    checkOutLbl:"Salida",
-    rateNightLbl:"Tarifa / noche",
-    depositTodayLbl:"Abono hoy",
-    methodLbl:"Método",
-    methodCash:"Efectivo",
-    methodCard:"Tarjeta / Transferencia",
-    saveBookingBtn:"Guardar Reserva",
-    backToCal:"← Volver al calendario",
-    errCheckoutAfter:"La fecha de salida debe ser posterior a la entrada.",
-    errNoPastDays:"No se pueden reservar días anteriores.",
-    errRoomOccupied:"Habitación ocupada en esa fecha.",
-    errOverlap:"Ya hay una reserva en esas fechas.",
-    nightsUnit:"noche/s",
-    totalLbl:"Total",
-    paidLbl:"Pagado",
-    pendingLbl:"Pendiente",
-    settled:"Saldado",
-    chargeCash:"Cobrar Efectivo",
-    chargeCard:"Cobrar Tarj/Transf",
-    deleteBooking:"Eliminar Reserva",
-    modalityLbl:"Modalidad",
-    byNight:"Por Noche",
-    byHour:"Por Hora / Rato",
-    quantityLbl:"Cantidad",
-    initialDeposit:"Abono inicial",
-    registerCheckIn:"Registrar Entrada",
-    roomInCleaning:"Habitación en limpieza.",
-    markAvailable:"Marcar Disponible",
-    paidDeposit:"Abonado",
-    checkOutCash:"Salida Efectivo",
-    checkOutCard:"Salida Tarj/Transf",
-    cashPaymentTitle:"Cobro en Efectivo",
-    receivedLbl:"Recibido (RD$)",
-    changeLbl:"Devuelta",
-    confirmPayment:"Confirmar Cobro",
-    configHotelsTitle:"Configurar Hoteles",
-    hotelNameLbl:"Nombre Hotel",
-    roomsRangeLbl:"Habitaciones (1–30)",
-    editRoomNames:"Editar nombres de habitaciones",
-    saveChanges:"Guardar Cambios",
-    roomsOf:"Habitaciones",
-    roomLbl:"Habitación",
-    saveNames:"Guardar nombres",
-    cuadreHoy:"Cuadre Hoy",
-    historial:"Historial",
-    totalToday:"Total Hoy",
-    copyCuadre:"Copiar Cuadre",
-    closeDay:"Cerrar Día",
-    backupJson:"Copia (.json)",
-    restoreBtn:"Restaurar",
-    movementsLbl:"Movimientos",
-    noMovsToday:"Sin movimientos hoy.",
-    noClosings:"Sin cierres guardados.",
-    cuadreCopied:"Cuadre copiado",
-    readyToPaste:"Resumen listo para pegar.",
-    cashSummaryTitle:"Resumen de caja",
-    closedAt:"Cerrado",
-    copySummary:"Copiar resumen",
-    deleteRecord:"Eliminar Registro",
-    restoreTitle:"Restaurar Copia",
-    pasteJson:"Pega el JSON",
-    loadData:"Cargar Datos",
-    invalidFormat:"Formato no válido.",
-    mode_Noche:"Noche",
-    mode_Hora:"Hora"
-  },
-  ht:{
-    loginSub:"Antre non itilizatè ak PIN 6 chif ou",
-    userLbl:"Itilizatè",
-    userPlaceholder:"Egz. Ale",
-    pinLbl:"PIN (6 chif)",
-    admin:"Admin",
-    operator:"Operatè",
-    colmadero:"Boutikye",
-    enter:"Antre",
-    logout:"Soti",
-    invalidUserOrPin:"Itilizatè oswa PIN 6 chif pa kòrèk.",
-    pinSixDigits:"PIN nan dwe gen 6 chif egzakteman.",
-    invalidLicense:"Lisans pa aktif oswa enfòmasyon yo pa bon.",
-    licenseDisabled:"Lisans dezaktive.",
-    initRequired:"Administratè a dwe prepare done yo anvan premye aksè.",
-    onlyAdminSave:"Se sèlman administratè a ki ka sove chanjman.",
-    noAccessSection:"Ou pa gen pèmisyon pou antre nan seksyon sa a.",
-    notice:"Avi",
-    colmado:"Boutik",
-    hoteles:"Otèl",
-    caja:"Kès",
-    productsAndStock:"Pwodwi ak estòk",
-    lowStockSub:"Estòk ba",
-    prodsShort:"pwod.",
-    newBtn:"+ Nouvo",
-    roomsAndCal:"Chanm ak kalandriye pou chak chanm",
-    configure:"Konfigire",
-    searchPlaceholder:"Chèche...",
-    freeAmountBtn:"+ Lib",
-    categoriesBtn:"Kategori",
-    allCat:"Tout",
-    sortDefault:"Lòd",
-    sortNameAsc:"Non (A–Z)",
-    sortNameDesc:"Non (Z–A)",
-    sortPriceAsc:"Pri: pi ba a pi wo",
-    sortPriceDesc:"Pri: pi wo a pi ba",
-    sortAvailFirst:"Disponib an premye",
-    availableLbl:"Disponib",
-    unavailableLbl:"Pa disponib",
-    toggleAvailBtn:"Disp. / Non",
-    editBtn:"Modifye",
-    article:"atik",
-    articles:"atik",
-    clearBtn:"Vide",
-    eachUnit:"chak",
-    cash:"Kach",
-    cardTransf:"Kat / Transfè",
-    cardTransfShort:"Kat/Transfè",
-    freeAmountTitle:"Montan Lib",
-    descPlaceholder:"Deskripsyon...",
-    miscItem:"Atik Divès",
-    addStockTitle:"Ajoute Estòk",
-    currentStock:"Estòk aktyèl",
-    unitsShort:"inite",
-    qtyToAdd:"Kantite pou ajoute (+)",
-    saveStockBtn:"Sove Estòk",
-    catsTitle:"Kategori Boutik la",
-    newCat:"Nouvo kategori",
-    catPlaceholder:"Egz. Lèt ak fwomaj",
-    addBtn:"Ajoute",
-    deleteBtn:"Efase",
-    noCats:"Pa gen kategori konfigire.",
-    product:"pwodwi",
-    products:"pwodwi",
-    editProd:"Modifye Pwodwi",
-    newProd:"Nouvo Pwodwi",
-    nameLbl:"Non",
-    salePriceLbl:"Pri vant (RD$)",
-    availLbl:"Disponibilite",
-    iconLbl:"Ikòn",
-    catLbl:"Kategori",
-    saveBtn:"Sove",
-    usersTitle:"Itilizatè ak Pèmisyon",
-    usersBtn:"Itilizatè",
-    newUserTitle:"Ajoute / Modifye Itilizatè",
-    roleLbl:"Wòl",
-    roleDescAdmin:"Admin • Aksè konplè",
-    roleDescOperador:"Operatè • Boutik, Otèl ak Kès Jodi a",
-    roleDescColmadero:"Boutikye • Boutik Sèlman",
-    saveUserBtn:"Sove Itilizatè",
-    noUsers:"Poko gen itilizatè pèsonalize. Ajoute premye a anwo a.",
-    userSaved:"Itilizatè sove",
-    occupiedShort:"okipe",
-    freePlural:"Lib",
-    occPlural:"Okipe",
-    cleanPlural:"Netwayaj",
-    status_libre:"lib",
-    status_ocupada:"okipe",
-    status_limpieza:"netwayaj",
-    guestDefault:"Kliyan",
-    owes:"Dwe",
-    cleaningTap:"Nan netwayaj • Peze pou libere",
-    availTap:"Disponib • Peze pou antre kliyan",
-    rateLbl:"Tarif",
-    todayLbl:"Jodi a",
-    calShort:"Kal.",
-    resShort:"rez.",
-    freeSingle:"Lib",
-    prevShort:"Anvan",
-    nextShort:"Suivan",
-    weekdays:["Le","Ma","Mè","Je","Va","Sa","Di"],
-    months:["janvye","fevriye","mas","avril","me","jen","jiyè","out","septanm","oktòb","novanm","desanm"],
-    roomBookingsOf:"Rezèvasyon pou",
-    tapDayToBook:"Peze nenpòt jou ki disponib (jodi a oswa pita) pou rezève.",
-    bookTitle:"Rezève",
-    checkInLbl:"Antre",
-    checkOutLbl:"Soti",
-    rateNightLbl:"Tarif / nwit",
-    depositTodayLbl:"Avans jodi a",
-    methodLbl:"Metòd",
-    methodCash:"Kach",
-    methodCard:"Kat / Transfè",
-    saveBookingBtn:"Sove Rezèvasyon",
-    backToCal:"← Tounen nan kalandriye",
-    errCheckoutAfter:"Dat soti a dwe apre dat antre a.",
-    errNoPastDays:"Ou pa ka rezève jou ki pase deja.",
-    errRoomOccupied:"Chanm nan okipe nan dat sa a.",
-    errOverlap:"Gen yon rezèvasyon deja nan dat sa yo.",
-    nightsUnit:"nwit",
-    totalLbl:"Total",
-    paidLbl:"Peye",
-    pendingLbl:"Rès pou peye",
-    settled:"Peye nèt",
-    chargeCash:"Kobre Kach",
-    chargeCard:"Kobre Kat/Transfè",
-    deleteBooking:"Efase Rezèvasyon",
-    modalityLbl:"Modalite",
-    byNight:"Pa Nwit",
-    byHour:"Pa Lè / Moman",
-    quantityLbl:"Kantite",
-    initialDeposit:"Premye avans",
-    registerCheckIn:"Anrejistre Antre",
-    roomInCleaning:"Chanm nan nan netwayaj.",
-    markAvailable:"Make Disponib",
-    paidDeposit:"Avanse",
-    checkOutCash:"Soti Kach",
-    checkOutCard:"Soti Kat/Transfè",
-    cashPaymentTitle:"Peman Kach",
-    receivedLbl:"Kòb Resevwa (RD$)",
-    changeLbl:"Monnen",
-    confirmPayment:"Konfime Peman",
-    configHotelsTitle:"Konfigire Otèl",
-    hotelNameLbl:"Non Otèl",
-    roomsRangeLbl:"Chanm (1–30)",
-    editRoomNames:"Modifye non chanm yo",
-    saveChanges:"Sove Chanjman",
-    roomsOf:"Chanm yo",
-    roomLbl:"Chanm",
-    saveNames:"Sove non yo",
-    cuadreHoy:"Kès Jodi a",
-    historial:"Istorik",
-    totalToday:"Total Jodi a",
-    copyCuadre:"Kopye Rapò Kès",
-    closeDay:"Fèmen Jounen",
-    backupJson:"Kopi (.json)",
-    restoreBtn:"Restore",
-    movementsLbl:"Mouvman",
-    noMovsToday:"Pa gen mouvman jodi a.",
-    noClosings:"Pa gen fèmti sove.",
-    cuadreCopied:"Rapò kopye",
-    readyToPaste:"Rezime a prè pou kole.",
-    cashSummaryTitle:"Rezime kès",
-    closedAt:"Fèmen",
-    copySummary:"Kopye rezime",
-    deleteRecord:"Efase Dosye",
-    restoreTitle:"Restore Kopi",
-    pasteJson:"Kole JSON la",
-    loadData:"Chaje Done",
-    invalidFormat:"Fòma a pa bon.",
-    mode_Noche:"Nwit",
-    mode_Hora:"Lè"
-  }
-};
-
-let currentLang=(()=>{try{return localStorage.getItem("hcm_lang")==="ht"?"ht":"es"}catch{return"es"}})();
-const t=k=>(I18N[currentLang]&&I18N[currentLang][k])||I18N.es[k]||k;
-const trStatus=st=>t("status_"+st)||st;
-const trMode=m=>t("mode_"+m)||m;
-const trMethod=m=>m==="Efectivo"?t("cash"):t("cardTransfShort");
-const trRole=r=>r==="admin"?t("admin"):(r==="colmadero"?t("colmadero"):t("operator"));
-const unitShortLabel=hotel=>hotel&&hotel.id===4?"Apt.":"Hab.";
-
-function applyStaticTranslations(){
-  document.documentElement.lang=currentLang;
-  document.querySelectorAll(".lang-opt").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===currentLang));
-  const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
-  setTxt("loginSub",t("loginSub"));
-  setTxt("loginUserLbl",t("userLbl"));
-  setTxt("loginPinLbl",t("pinLbl"));
-  const uInp=document.getElementById("loginUser");
-  if(uInp)uInp.placeholder=t("userPlaceholder");
-  setTxt("loginSubmit",t("enter"));
-  setTxt("logoutBtn",t("logout"));
-  const sInp=document.getElementById("searchInput");
-  if(sInp)sInp.placeholder=t("searchPlaceholder");
-  const sortEl=document.getElementById("sortSelect");
-  if(sortEl){
-    const curVal=sortEl.value||sortMode||"default";
-    sortEl.innerHTML=`<option value="default">${escapeHtml(t("sortDefault"))}</option><option value="name_asc">${escapeHtml(t("sortNameAsc"))}</option><option value="name_desc">${escapeHtml(t("sortNameDesc"))}</option><option value="price_asc">${escapeHtml(t("sortPriceAsc"))}</option><option value="price_desc">${escapeHtml(t("sortPriceDesc"))}</option><option value="avail_first">${escapeHtml(t("sortAvailFirst"))}</option>`;
-    sortEl.value=curVal;
-  }
-  setTxt("libreBtn",t("freeAmountBtn"));
-  setTxt("manageCatsBtn",t("categoriesBtn"));
-  setTxt("clearCartBtn",t("clearBtn"));
-  setTxt("cartCashBtn",t("cash"));
-  setTxt("cartCardBtn",t("cardTransf"));
-  setTxt("subTabHoy",t("cuadreHoy"));
-  setTxt("subTabHist",t("historial"));
-  setTxt("copyCuadreBtn",t("copyCuadre"));
-  setTxt("closeDayBtn",t("closeDay"));
-  setTxt("usersMgmtBtn",t("usersBtn"));
-  setTxt("backupBtn",t("backupJson"));
-  setTxt("restoreBtn",t("restoreBtn"));
-  setTxt("navColmado",t("colmado"));
-  setTxt("navHoteles",t("hoteles"));
-  setTxt("navCaja",t("caja"));
-}
-
-function setLang(lang){
-  currentLang=lang==="ht"?"ht":"es";
-  try{localStorage.setItem("hcm_lang",currentLang)}catch{}
-  applyStaticTranslations();
-  if(state)switchView(currentView);
-}
-
-let state=null,currentRole=null,currentUserName="",supabaseSession=null,currentView="colmado",selectedCat="Todo",sortMode="default",cart=[],cartExpanded=false,activeHotelIdx=0,roomCalCtx=null,cajaAreaFilter="ALL",libreBuffer="",licenseCheckTimer=null,licenseCheckPending=false;
+const STORAGE_KEY="hcm_local_state_v1";
+const SESSION_KEY="hcm_local_session_v1";
 
 const clone=v=>JSON.parse(JSON.stringify(v));
 const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1352,41 +578,42 @@ function mergeServerState(saved,prev){
     hotels:syncHotelsWithDefaults(base.hotels),
     bookings:Array.isArray(base.bookings)?base.bookings:(prev?.bookings||[]),
     movements:Array.isArray(base.movements)?base.movements:(prev?.movements||[]),
-    history:Array.isArray(base.history)?base.history:(prev?.history||[]),
-    ...(Number.isInteger(base.revision)?{revision:base.revision}:(Number.isInteger(prev?.revision)?{revision:prev.revision}:{}))
+    history:Array.isArray(base.history)?base.history:(prev?.history||[])
   };
 }
+
 const cleanState=v=>{
-  const c=clone(v);delete c.auth;
-  return{products:c.products,categories:c.categories||clone(DEFAULT_STATE.categories),users:c.users||[],hotels:c.hotels,bookings:c.bookings||[],movements:c.movements||[],history:c.history||[],...(Number.isInteger(c.revision)?{revision:c.revision}:{})};
+  const c=clone(v||DEFAULT_STATE);
+  delete c.auth;
+  return{
+    products:Array.isArray(c.products)?c.products:clone(DEFAULT_STATE.products),
+    categories:Array.isArray(c.categories)&&c.categories.length?c.categories:clone(DEFAULT_STATE.categories),
+    users:Array.isArray(c.users)?c.users:[],
+    hotels:syncHotelsWithDefaults(c.hotels),
+    bookings:Array.isArray(c.bookings)?c.bookings:[],
+    movements:Array.isArray(c.movements)?c.movements:[],
+    history:Array.isArray(c.history)?c.history:[]
+  };
 };
 
-async function supabaseRequest(path,{method="GET",body=null,useAuth=true,retry=true}={}){
-  const headers={"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"};
-  if(useAuth&&supabaseSession?.access_token)headers.Authorization=`Bearer ${supabaseSession.access_token}`;
-  const res=await fetch(SUPABASE_URL+path,{method,headers,body:body===null?undefined:JSON.stringify(body)});
-  const text=await res.text();
-  let data=null;
-  if(text){try{data=JSON.parse(text)}catch{data={message:text}}}
-  if(res.status===401&&useAuth&&retry&&supabaseSession?.refresh_token){
-    supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:supabaseSession.refresh_token},useAuth:false,retry:false});
-    return supabaseRequest(path,{method,body,useAuth,retry:false});
-  }
-  if(!res.ok){const err=new Error(data?.message||data?.msg||`Error (${res.status}).`);err.code=data?.code||data?.error_code||"";throw err}
-  return data;
-}
-const appRpc=(name,params={})=>supabaseRequest(`/rest/v1/rpc/${name}`,{method:"POST",body:params});
-
-async function loadBusinessState(){
+function readLocalState(){
   try{
-    const saved=await appRpc("app_load_state");
-    return mergeServerState(saved,null);
-  }catch(err){
-    if(err.code!=="P0002"&&!err.message.includes("not been initialized"))throw err;
-    if(!isAdmin())throw new Error(t("initRequired"));
-    const saved=await appRpc("app_initialize_state",{p_state:cleanState(DEFAULT_STATE)});
-    return mergeServerState(saved,DEFAULT_STATE);
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw){
+      const init=cleanState(DEFAULT_STATE);
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(init));
+      return init;
+    }
+    return mergeServerState(JSON.parse(raw),DEFAULT_STATE);
+  }catch{
+    return cleanState(DEFAULT_STATE);
   }
+}
+
+function writeLocalState(nextState){
+  const cleaned=cleanState(nextState);
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cleaned))}catch{}
+  return cleaned;
 }
 
 function applyRoleNavigationRules(){
@@ -1400,83 +627,55 @@ function applyRoleNavigationRules(){
   }
 }
 
-async function submitCredentials(e){
+function resolveLoginUser(rawUser,pin){
+  const loaded=readLocalState();
+  const users=Array.isArray(loaded.users)?loaded.users:[];
+  const matched=users.find(u=>u&&u.active!==false&&String(u.username||"").trim().toLowerCase()===rawUser.toLowerCase()&&String(u.pin||"").trim()===pin);
+  if(matched){
+    return{role:matched.role||"empleado",username:matched.username||rawUser};
+  }
+  const norm=rawUser.toLowerCase();
+  if(norm==="admin"||norm==="administrador")return{role:"admin",username:rawUser};
+  if(norm==="operador"||norm==="operator"||norm==="empleado")return{role:"empleado",username:rawUser};
+  if(norm==="colmadero"||norm==="boutikye")return{role:"colmadero",username:rawUser};
+  // Se l'utente inserisce un nome personalizzato con PIN a 6 cifre, lo abilita come Operador locale
+  return{role:"empleado",username:rawUser};
+}
+
+function submitCredentials(e){
   e.preventDefault();
   const rawUser=document.getElementById("loginUser").value.trim();
   const pin=document.getElementById("loginPin").value.trim();
-  const btn=document.getElementById("loginSubmit");
   const errEl=document.getElementById("loginError");
   errEl.textContent="";
   if(!rawUser||!/^[0-9]{6}$/.test(pin)){
     errEl.textContent=t("pinSixDigits");
     return;
   }
-  btn.disabled=true;
-  try{
-    // 1. Primary path: custom RPC app_login_user(p_username, p_pin) returning {role, username, auth_role, auth_secret}
-    let resolvedRole=null,resolvedName=rawUser,authRoleKey=null,authSecret=pin;
-    try{
-      const loginInfo=await appRpc("app_login_user",{p_username:rawUser,p_pin:pin});
-      if(loginInfo&&loginInfo.role){
-        resolvedRole=loginInfo.role;
-        resolvedName=loginInfo.username||rawUser;
-        authRoleKey=loginInfo.auth_role||loginInfo.role;
-        authSecret=loginInfo.auth_secret||pin;
-      }
-    }catch(rpcErr){
-      // Fallback if app_login_user RPC is not yet installed: match built-in role aliases ("Admin", "Operador", "Colmadero") directly against Supabase Auth
-      const norm=rawUser.toLowerCase();
-      if(norm==="admin"||norm==="administrador")authRoleKey="admin";
-      else if(norm==="operador"||norm==="operator"||norm==="empleado")authRoleKey="empleado";
-      else if(norm==="colmadero"||norm==="boutikye")authRoleKey="colmadero";
-      else throw new Error(t("invalidUserOrPin"));
-      resolvedRole=authRoleKey;
-      resolvedName=rawUser;
-    }
-
-    const cred=ROLE_AUTH[authRoleKey];
-    if(!cred)throw new Error(t("invalidUserOrPin"));
-    supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=password",{method:"POST",body:{email:cred.email,password:cred.prefix+authSecret},useAuth:false});
-    const dbRole=await appRpc("app_current_role");
-    if(!dbRole)throw new Error(t("invalidLicense"));
-    currentRole=resolvedRole||dbRole;
-    currentUserName=resolvedName;
-    state=await loadBusinessState();
-    document.getElementById("loginScreen").style.display="none";
-    applyRoleNavigationRules();
-    if(licenseCheckTimer)clearInterval(licenseCheckTimer);
-    licenseCheckTimer=setInterval(checkAppLicense,15000);
-    switchView("colmado");
-  }catch(err){
-    supabaseSession=null;currentRole=null;currentUserName="";state=null;
-    errEl.textContent=err.code==="invalid_credentials"?t("invalidUserOrPin"):err.message;
-  }finally{document.getElementById("loginPin").value="";btn.disabled=false}
+  const info=resolveLoginUser(rawUser,pin);
+  currentRole=info.role;
+  currentUserName=info.username;
+  state=readLocalState();
+  try{sessionStorage.setItem(SESSION_KEY,JSON.stringify({role:currentRole,username:currentUserName}))}catch{}
+  document.getElementById("loginScreen").style.display="none";
+  document.getElementById("loginPin").value="";
+  applyRoleNavigationRules();
+  switchView("colmado");
 }
 
-async function checkAppLicense(){
-  if(!supabaseSession||!currentRole||licenseCheckPending)return;
-  licenseCheckPending=true;
-  try{
-    const role=await appRpc("app_current_role");
-    if(!role){
-      clearInterval(licenseCheckTimer);licenseCheckTimer=null;
-      supabaseSession=null;currentRole=null;currentUserName="";state=null;cart=[];
-      closeModal();
-      document.getElementById("loginScreen").style.display="flex";
-      document.getElementById("loginError").textContent=t("licenseDisabled");
-    }
-  }catch{}finally{licenseCheckPending=false}
-}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAppLicense()});
-async function cerrarSesion(){
-  if(supabaseSession?.access_token){try{await supabaseRequest("/auth/v1/logout",{method:"POST"})}catch{}}
-  if(licenseCheckTimer)clearInterval(licenseCheckTimer);
-  window.location.reload();
+function cerrarSesion(){
+  currentRole=null;
+  currentUserName="";
+  state=null;
+  cart=[];
+  try{sessionStorage.removeItem(SESSION_KEY)}catch{}
+  closeModal();
+  document.getElementById("loginScreen").style.display="flex";
 }
 
 function openModal(html){document.getElementById("modalContent").innerHTML=html;document.getElementById("modalBg").classList.add("open")}
 function closeModal(){roomCalCtx=null;document.getElementById("modalBg").classList.remove("open")}
-function showApiError(err){openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("notice"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:#fca5a5">${escapeHtml(err.message)}</p>`)}
+function showApiError(err){openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("notice"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:#fca5a5">${escapeHtml(err.message||String(err))}</p>`)}
 
 function renderCurrentView(){
   if(!state)return;
@@ -1487,36 +686,19 @@ function renderCurrentView(){
   }else renderCaja();
 }
 
-async function guardarDatos(){
+function guardarDatos(){
   if(!isAdmin()){showApiError(new Error(t("onlyAdminSave")));return false}
-  const snapshot=clone(state);
-  try{
-    const saved=await appRpc("app_save_admin_state",{p_state:cleanState(state)});
-    state=mergeServerState(saved,snapshot);
-    return true;
-  }catch(err){
-    try{state=mergeServerState(await appRpc("app_load_state"),snapshot);renderCurrentView()}
-    catch{state=snapshot}
-    showApiError(err);return false;
-  }
+  state=writeLocalState(state);
+  return true;
 }
 
-async function applyServerMutation(name,params,onSuccess){
-  const snapshot=clone(state);
-  try{
-    const saved=await appRpc(name,params);
-    state=mergeServerState(saved,snapshot);
-    // Tag the latest movement with the active user's name if created
-    if(currentUserName&&Array.isArray(state.movements)&&state.movements.length){
-      const latest=state.movements[0];
-      if(latest&&(!latest.user||latest.user==="Operador"||latest.user==="Admin"||latest.user==="Colmadero")){
-        latest.user=currentUserName;
-      }
-    }
-    if(onSuccess)onSuccess();
-    renderCurrentView();
-    return true;
-  }catch(err){showApiError(err);return false}
+function applyLocalMutation(mutator,onSuccess){
+  if(!state)state=readLocalState();
+  mutator(state);
+  state=writeLocalState(state);
+  if(onSuccess)onSuccess();
+  renderCurrentView();
+  return true;
 }
 
 function switchView(view){
@@ -1561,7 +743,7 @@ function openUsersModal(){
       }).join("")
     : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:12px">${escapeHtml(t("noUsers"))}</div>`;
 
-  openModal(`<div class="modal-head"><div class="modal-title">👤 ${escapeHtml(t("usersTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card" style="border-color:rgba(16,185,129,.35)"><div style="font-size:12px;font-weight:900;color:var(--green);margin-bottom:4px">${escapeHtml(t("newUserTitle"))}</div><label class="field-lbl">${escapeHtml(t("userLbl"))}</label><input type="text" id="usrNameInput" class="input-box" placeholder="${escapeHtml(t("userPlaceholder"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("pinLbl"))}</label><input type="text" id="usrPinInput" class="input-box" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></div><div><label class="field-lbl">${escapeHtml(t("roleLbl"))}</label><select id="usrRoleInput" class="input-box"><option value="colmadero">${escapeHtml(t("colmadero"))}</option><option value="empleado">${escapeHtml(t("operator"))}</option><option value="admin">${escapeHtml(t("admin"))}</option></select></div></div><div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4">• ${escapeHtml(t("roleDescColmadero"))}<br>• ${escapeHtml(t("roleDescOperador"))}<br>• ${escapeHtml(t("roleDescAdmin"))}</div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:12px;margin-bottom:0" onclick="saveUser()">${escapeHtml(t("saveUserBtn"))}</button></div><div class="field-lbl">${escapeHtml(t("usersTitle"))} (${users.length})</div>${rows}`);
+  openModal(`<div class="modal-head"><div class="modal-title">👤 ${escapeHtml(t("usersTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card" style="border-color:rgba(16,185,129,.35)"><div style="font-size:12px;font-weight:900;color:var(--green-bright);margin-bottom:4px">${escapeHtml(t("newUserTitle"))}</div><label class="field-lbl">${escapeHtml(t("userLbl"))}</label><input type="text" id="usrNameInput" class="input-box" placeholder="${escapeHtml(t("userPlaceholder"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("pinLbl"))}</label><input type="text" id="usrPinInput" class="input-box" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></div><div><label class="field-lbl">${escapeHtml(t("roleLbl"))}</label><select id="usrRoleInput" class="input-box"><option value="colmadero">${escapeHtml(t("colmadero"))}</option><option value="empleado">${escapeHtml(t("operator"))}</option><option value="admin">${escapeHtml(t("admin"))}</option></select></div></div><div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4">• ${escapeHtml(t("roleDescColmadero"))}<br>• ${escapeHtml(t("roleDescOperador"))}<br>• ${escapeHtml(t("roleDescAdmin"))}</div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:12px;margin-bottom:0" onclick="saveUser()">${escapeHtml(t("saveUserBtn"))}</button></div><div class="field-lbl">${escapeHtml(t("usersTitle"))} (${users.length})</div>${rows}`);
 }
 
 function editUserForm(idx){
@@ -1576,7 +758,7 @@ function editUserForm(idx){
   if(nEl)nEl.focus();
 }
 
-async function saveUser(){
+function saveUser(){
   if(!isAdmin())return;
   const username=document.getElementById("usrNameInput")?.value.trim();
   const pin=document.getElementById("usrPinInput")?.value.trim();
@@ -1590,21 +772,13 @@ async function saveUser(){
   const record={id:existingIdx>=0?state.users[existingIdx].id:"usr_"+Date.now(),username,pin,role,active:true};
   if(existingIdx>=0)state.users[existingIdx]=record;
   else state.users.push(record);
-  if(await guardarDatos()){
-    // Sync user to backend table if RPC exists
-    try{await appRpc("app_upsert_user",{p_username:username,p_pin:pin,p_role:role})}catch{}
-    openUsersModal();
-  }
+  if(guardarDatos())openUsersModal();
 }
 
-async function deleteUser(idx){
+function deleteUser(idx){
   if(!isAdmin()||!Array.isArray(state.users))return;
-  const removed=state.users[idx];
   state.users.splice(idx,1);
-  if(await guardarDatos()){
-    if(removed?.username){try{await appRpc("app_delete_user",{p_username:removed.username})}catch{}}
-    openUsersModal();
-  }
+  if(guardarDatos())openUsersModal();
 }
 
 /* COLMADO + DISPONIBILIDAD + ORDENAMIENTO */
@@ -1705,7 +879,7 @@ function renderCartBar(){
 }
 function openLibreModal(){
   libreBuffer="";
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("freeAmountTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><input type="text" id="libreDesc" class="input-box" placeholder="${escapeHtml(t("descPlaceholder"))}" style="margin-bottom:10px"><div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:right;font-size:28px;font-weight:900;color:var(--green)" id="libreDisplay">RD$ 0</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,"C",0,"OK"].map(k=>`<button class="key-btn" type="button" style="${k==="OK"?"background:var(--green);color:var(--green-ink)":""}" onclick="pressLibreKey('${k}')">${k}</button>`).join("")}</div>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("freeAmountTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><input type="text" id="libreDesc" class="input-box" placeholder="${escapeHtml(t("descPlaceholder"))}" style="margin-bottom:10px"><div style="background:#0d131a;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:right;font-size:28px;font-weight:900;color:var(--green-bright)" id="libreDisplay">RD$ 0</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,"C",0,"OK"].map(k=>`<button class="key-btn" type="button" style="${k==="OK"?"background:var(--green);color:var(--green-ink)":""}" onclick="pressLibreKey('${k}')">${k}</button>`).join("")}</div>`);
 }
 function pressLibreKey(k){
   if(k==="C")libreBuffer="";
@@ -1716,19 +890,38 @@ function pressLibreKey(k){
   }else if(libreBuffer.length<7)libreBuffer+=k;
   document.getElementById("libreDisplay").textContent=fmt(parseInt(libreBuffer||"0",10));
 }
-async function registrarVenta(method){
+function registrarVenta(method){
   if(!cart.length)return;
   const items=cart.map(i=>({id:String(i.id),name:i.name,price:i.price,qty:i.qty}));
-  await applyServerMutation("app_record_sale",{p_items:items,p_method:method},()=>{clearCart();closeModal()});
+  const total=cartTotalAmount();
+  const desc=items.map(i=>`${i.qty}x ${i.name}`).join(", ");
+  applyLocalMutation(s=>{
+    items.forEach(i=>{
+      const prod=s.products.find(p=>String(p.id)===String(i.id));
+      if(prod&&typeof prod.stock==="number"&&prod.stock<900){
+        prod.stock=Math.max(0,prod.stock-i.qty);
+        if(prod.stock===0)prod.available=false;
+      }
+    });
+    s.movements.unshift({
+      id:Date.now(),
+      area:"Colmado",
+      desc,
+      amount:total,
+      method,
+      time:nowStr(),
+      user:currentUserName||trRole(currentRole)
+    });
+  },()=>{clearCart();closeModal()});
 }
 
-async function toggleProductAvailability(id){
+function toggleProductAvailability(id){
   if(!isAdmin())return;
   const p=state.products.find(x=>x.id===id);if(!p)return;
   const nextAvail=!isAvailable(p);
   p.available=nextAvail;
   if(typeof p.stock==="number")p.stock=nextAvail?Math.max(1,p.stock):0;
-  if(await guardarDatos())renderProducts();
+  if(guardarDatos())renderProducts();
 }
 function openCategoriesModal(){
   if(!isAdmin())return;
@@ -1742,23 +935,22 @@ function openCategoriesModal(){
     : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">${escapeHtml(t("noCats"))}</div>`;
   openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("catsTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl" style="margin-top:0">${escapeHtml(t("newCat"))}</label><div style="display:flex;gap:8px;margin-bottom:12px"><input type="text" id="newCatName" class="input-box" placeholder="${escapeHtml(t("catPlaceholder"))}"><button class="pill-btn primary" type="button" onclick="addCategory()">${escapeHtml(t("addBtn"))}</button></div>${rows}`);
 }
-async function addCategory(){
+function addCategory(){
   if(!isAdmin())return;
   const input=document.getElementById("newCatName");
   const name=input?.value.trim();
   if(!name)return;
-  const next=[...new Set([...getCategories(),name])];
-  state.categories=next;
-  if(await guardarDatos())openCategoriesModal();
+  state.categories=[...new Set([...getCategories(),name])];
+  if(guardarDatos())openCategoriesModal();
 }
-async function removeCategory(catName){
+function removeCategory(catName){
   if(!isAdmin())return;
   const remaining=getCategories().filter(c=>c!==catName);
   const fallback=remaining[0]||"General";
   state.categories=remaining;
   state.products.forEach(p=>{if((p.cat||"General")===catName)p.cat=fallback});
   if(selectedCat===catName)selectedCat="Todo";
-  if(await guardarDatos()){renderProducts();openCategoriesModal()}
+  if(guardarDatos()){renderProducts();openCategoriesModal()}
 }
 function openProductModal(id=null){
   if(!isAdmin())return;
@@ -1768,18 +960,18 @@ function openProductModal(id=null){
   const avail=prod?isAvailable(prod):true;
   openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(prod?t("editProd"):t("newProd"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("nameLbl"))}</label><input type="text" id="pName" class="input-box" value="${prod?escapeHtml(prod.name):""}"><div style="display:grid;grid-template-columns:1fr 80px;gap:8px"><div><label class="field-lbl">${escapeHtml(t("salePriceLbl"))}</label><input type="number" id="pPrice" class="input-box" value="${prod?prod.price:""}"></div><div><label class="field-lbl">${escapeHtml(t("iconLbl"))}</label><input type="text" id="pEmoji" class="input-box" value="${prod?escapeHtml(prod.emoji):"📦"}" style="text-align:center"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("catLbl"))}</label><select id="pCat" class="input-box">${options.map(c=>`<option value="${escapeHtml(c)}" ${prod&&prod.cat===c?"selected":""}>${escapeHtml(c)}</option>`).join("")}</select></div><div><label class="field-lbl">${escapeHtml(t("availLbl"))}</label><select id="pAvail" class="input-box"><option value="1" ${avail?"selected":""}>${escapeHtml(t("availableLbl"))}</option><option value="0" ${!avail?"selected":""}>${escapeHtml(t("unavailableLbl"))}</option></select></div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:16px" onclick="saveProduct(${id||"null"})">${escapeHtml(t("saveBtn"))}</button>${prod?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteProduct(${Number(prod.id)})">${escapeHtml(t("deleteBtn"))}</button>`:""}`);
 }
-async function saveProduct(id){
+function saveProduct(id){
   if(!isAdmin())return;
   const name=document.getElementById("pName").value.trim(),price=parseFloat(document.getElementById("pPrice").value),emoji=document.getElementById("pEmoji").value.trim()||"📦",cat=document.getElementById("pCat").value,available=document.getElementById("pAvail").value==="1";
   if(!name||isNaN(price)||price<=0)return;
   if(id){const p=state.products.find(x=>x.id===id);if(p)Object.assign(p,{name,price,emoji,cat,available})}
   else state.products.push({id:Date.now(),name,price,emoji,cat,available});
-  if(await guardarDatos()){closeModal();renderCurrentView()}
+  if(guardarDatos()){closeModal();renderCurrentView()}
 }
-async function deleteProduct(id){
+function deleteProduct(id){
   if(!isAdmin())return;
   state.products=state.products.filter(p=>p.id!==id);
-  if(await guardarDatos()){closeModal();renderCurrentView()}
+  if(guardarDatos()){closeModal();renderCurrentView()}
 }
 
 /* HOTELES + CALENDARIO PER SINGOLA STANZA */
@@ -1812,7 +1004,7 @@ function renderHotels(){
   const limpieza=hotel.rooms.filter(r=>r.status==="limpieza").length;
   const todayStr=todayIso();
 
-  document.getElementById("hotelSummaryBar").innerHTML=`<div class="hotel-pills"><span style="color:var(--green)">● ${libres} ${escapeHtml(t("freePlural"))}</span><span style="color:#c7d2fe">● ${ocupadas} ${escapeHtml(t("occPlural"))}</span><span style="color:var(--amber)">● ${limpieza} ${escapeHtml(t("cleanPlural"))}</span></div><div style="font-weight:900;color:#c7d2fe">${fmt(hStats.total)}</div>`;
+  document.getElementById("hotelSummaryBar").innerHTML=`<div class="hotel-pills"><span style="color:var(--green-bright)">● ${libres} ${escapeHtml(t("freePlural"))}</span><span style="color:#c7d2fe">● ${ocupadas} ${escapeHtml(t("occPlural"))}</span><span style="color:var(--amber)">● ${limpieza} ${escapeHtml(t("cleanPlural"))}</span></div><div style="font-weight:900;color:var(--green-bright)">${fmt(hStats.total)}</div>`;
 
   const ordered=[...hotel.rooms.map((r,idx)=>({r,idx}))].sort((a,b)=>{
     const rank=s=>s==="ocupada"?0:s==="libre"?1:2;
@@ -1883,7 +1075,7 @@ function renderSingleRoomCalendar(){
     }else if(r.status==="limpieza"&&isToday){
       cells+=`<button class="rcal-day clean today" type="button" onclick="openRoomModal(${hIdx},${rIdx})"><span class="rcal-num">${d}</span><span class="rcal-dot">${escapeHtml(t("cleanPlural").slice(0,4))}</span></button>`;
     }else{
-      cells+=`<button class="rcal-day ${isToday?"today":""}" type="button" onclick="openCalendarBookingModal(${hIdx},${rIdx},'${ds}')"><span class="rcal-num">${d}</span><span class="rcal-dot" style="color:var(--green)">+</span></button>`;
+      cells+=`<button class="rcal-day ${isToday?"today":""}" type="button" onclick="openCalendarBookingModal(${hIdx},${rIdx},'${ds}')"><span class="rcal-num">${d}</span><span class="rcal-dot" style="color:var(--green-bright)">+</span></button>`;
     }
   }
 
@@ -1891,7 +1083,7 @@ function renderSingleRoomCalendar(){
   const bookingsHtml=roomBookings.length
     ? roomBookings.map(b=>{
         const pending=Math.max(0,Number(b.total||0)-Number(b.paid||0));
-        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openBookingDetailModal('${escapeHtml(b.id)}')"><div><div style="font-size:13px;font-weight:800">${escapeHtml(b.guest||t("guestDefault"))}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(b.checkIn)} → ${escapeHtml(b.checkOut)}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:900;color:var(--green)">${escapeHtml(t("paidLbl"))}: ${fmt(b.paid||0)}</div><div style="font-size:11px;color:${pending>0?"var(--amber)":"var(--muted)"}">${pending>0?escapeHtml(t("owes"))+": "+fmt(pending):escapeHtml(t("settled"))}</div></div></div>`;
+        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openBookingDetailModal('${escapeHtml(b.id)}')"><div><div style="font-size:13px;font-weight:800">${escapeHtml(b.guest||t("guestDefault"))}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(b.checkIn)} → ${escapeHtml(b.checkOut)}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:900;color:var(--green-bright)">${escapeHtml(t("paidLbl"))}: ${fmt(b.paid||0)}</div><div style="font-size:11px;color:${pending>0?"var(--amber)":"var(--muted)"}">${pending>0?escapeHtml(t("owes"))+": "+fmt(pending):escapeHtml(t("settled"))}</div></div></div>`;
       }).join("")
     : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">${escapeHtml(t("tapDayToBook"))}</div>`;
 
@@ -1914,7 +1106,7 @@ function openCalendarBookingModal(hIdx,rIdx,startDate){
   if(safeStart===todayStr&&(r.status==="ocupada"||r.status==="limpieza")){openRoomModal(hIdx,rIdx);return}
   openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("bookTitle"))} • ${escapeHtml(hotel.name)} ${unitShortLabel(hotel)} ${escapeHtml(r.num)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("guestDefault"))}</label><input type="text" id="bkGuest" class="input-box" placeholder="${escapeHtml(t("nameLbl"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("checkInLbl"))}</label><input type="date" id="bkIn" class="input-box" value="${safeStart}" min="${todayStr}" onchange="syncBookingOutMin()"></div><div><label class="field-lbl">${escapeHtml(t("checkOutLbl"))}</label><input type="date" id="bkOut" class="input-box" value="${addDaysIso(safeStart,1)}" min="${addDaysIso(safeStart,1)}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("rateNightLbl"))}</label><input type="number" id="bkRate" class="input-box" value="${r.rate||1500}" min="1"></div><div><label class="field-lbl">${escapeHtml(t("depositTodayLbl"))}</label><input type="number" id="bkPaid" class="input-box" value="0" min="0"></div></div><label class="field-lbl">${escapeHtml(t("methodLbl"))}</label><select id="bkMethod" class="input-box"><option value="Efectivo">${escapeHtml(t("methodCash"))}</option><option value="Tarjeta/Transf">${escapeHtml(t("methodCard"))}</option></select><button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:16px" onclick="saveCalendarBooking(${hIdx},${rIdx})">${escapeHtml(t("saveBookingBtn"))}</button><button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">${escapeHtml(t("backToCal"))}</button>`);
 }
-async function saveCalendarBooking(hIdx,rIdx){
+function saveCalendarBooking(hIdx,rIdx){
   const todayStr=todayIso(),hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
   const guest=document.getElementById("bkGuest").value.trim()||t("guestDefault"),checkIn=document.getElementById("bkIn").value,checkOut=document.getElementById("bkOut").value,rate=parseFloat(document.getElementById("bkRate").value)||1500,paid=Math.max(0,parseFloat(document.getElementById("bkPaid").value)||0),method=document.getElementById("bkMethod").value;
   if(!checkIn||!checkOut||checkOut<=checkIn){showApiError(new Error(t("errCheckoutAfter")));return}
@@ -1922,12 +1114,12 @@ async function saveCalendarBooking(hIdx,rIdx){
   if(r.status==="ocupada"&&checkIn<=todayStr){showApiError(new Error(t("errRoomOccupied")));return}
   if(hasOverlap(hotel.id,r.num,checkIn,checkOut)){showApiError(new Error(t("errOverlap")));return}
   const nights=nightsBetween(checkIn,checkOut);
-  state.bookings.push({id:"bk_"+Date.now(),hotelId:hotel.id,hotelName:hotel.name,roomNum:String(r.num),guest,checkIn,checkOut,nights,rate,total:nights*rate,paid});
-  if(checkIn===todayStr&&r.status==="libre")Object.assign(r,{status:"ocupada",guest,mode:"Noche",units:nights,rate,paid});
-  if(paid>0&&isAdmin())state.movements.unshift({id:Date.now(),area:hotel.name,roomNum:String(r.num),desc:`Hab. ${r.num} (${guest}) • Reserva ${checkIn}`,amount:paid,method,time:nowStr(),user:currentUserName||"Admin"});
-  if(isAdmin())await guardarDatos();
-  renderHotels();
-  openSingleRoomCalendar(hIdx,rIdx);
+  applyLocalMutation(s=>{
+    const h=s.hotels[hIdx],rm=h.rooms[rIdx];
+    s.bookings.push({id:"bk_"+Date.now(),hotelId:h.id,hotelName:h.name,roomNum:String(rm.num),guest,checkIn,checkOut,nights,rate,total:nights*rate,paid});
+    if(checkIn===todayStr&&rm.status==="libre")Object.assign(rm,{status:"ocupada",guest,mode:"Noche",units:nights,rate,paid});
+    if(paid>0)s.movements.unshift({id:Date.now(),area:h.name,roomNum:String(rm.num),desc:`Hab. ${rm.num} (${guest}) • Reserva ${checkIn}`,amount:paid,method,time:nowStr(),user:currentUserName||trRole(currentRole)});
+  },()=>{renderHotels();openSingleRoomCalendar(hIdx,rIdx)});
 }
 function openBookingDetailModal(bkId){
   const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));if(!bk)return;
@@ -1935,27 +1127,55 @@ function openBookingDetailModal(bkId){
   const hIdx=state.hotels.findIndex(h=>String(h.id)===String(bk.hotelId));
   const hotel=hIdx>=0?state.hotels[hIdx]:null;
   const rIdx=hIdx>=0?state.hotels[hIdx].rooms.findIndex(r=>String(r.num)===String(bk.roomNum)):-1;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(bk.hotelName)} • ${unitShortLabel(hotel)} ${escapeHtml(bk.roomNum)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:900;font-size:15px">${escapeHtml(bk.guest)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${escapeHtml(bk.checkIn)} → ${escapeHtml(bk.checkOut)} (${bk.nights||1} ${escapeHtml(t("nightsUnit"))})</div><div style="font-size:12px;color:var(--green);margin-top:4px">${escapeHtml(t("totalLbl"))}: ${fmt(bk.total)} • ${escapeHtml(t("paidLbl"))}: ${fmt(bk.paid||0)}</div></div>${pending>0?`<div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("pendingLbl"))}</div><div class="val" style="font-size:22px">${fmt(pending)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="payBookingBalance('${escapeHtml(bk.id)}','Efectivo')">${escapeHtml(t("chargeCash"))}</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="payBookingBalance('${escapeHtml(bk.id)}','Tarjeta/Transf')">${escapeHtml(t("chargeCard"))}</button></div>`:""}${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5;margin-top:4px" onclick="deleteBooking('${escapeHtml(bk.id)}')">${escapeHtml(t("deleteBooking"))}</button>`:""}${hIdx>=0&&rIdx>=0?`<button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">${escapeHtml(t("backToCal"))}</button>`:""}`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(bk.hotelName)} • ${unitShortLabel(hotel)} ${escapeHtml(bk.roomNum)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:900;font-size:15px">${escapeHtml(bk.guest)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${escapeHtml(bk.checkIn)} → ${escapeHtml(bk.checkOut)} (${bk.nights||1} ${escapeHtml(t("nightsUnit"))})</div><div style="font-size:12px;color:var(--green-bright);margin-top:4px">${escapeHtml(t("totalLbl"))}: ${fmt(bk.total)} • ${escapeHtml(t("paidLbl"))}: ${fmt(bk.paid||0)}</div></div>${pending>0?`<div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("pendingLbl"))}</div><div class="val" style="font-size:22px">${fmt(pending)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="payBookingBalance('${escapeHtml(bk.id)}','Efectivo')">${escapeHtml(t("chargeCash"))}</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="payBookingBalance('${escapeHtml(bk.id)}','Tarjeta/Transf')">${escapeHtml(t("chargeCard"))}</button></div>`:""}${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5;margin-top:4px" onclick="deleteBooking('${escapeHtml(bk.id)}')">${escapeHtml(t("deleteBooking"))}</button>`:""}${hIdx>=0&&rIdx>=0?`<button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">${escapeHtml(t("backToCal"))}</button>`:""}`);
 }
-async function payBookingBalance(bkId,method){
+function payBookingBalance(bkId,method){
   const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));if(!bk)return;
   const pending=Math.max(0,Number(bk.total||0)-Number(bk.paid||0));if(pending<=0)return;
-  bk.paid=Number(bk.total||0);
-  if(isAdmin()){state.movements.unshift({id:Date.now(),area:bk.hotelName,roomNum:String(bk.roomNum),desc:`Hab. ${bk.roomNum} (${bk.guest}) • Saldo reserva`,amount:pending,method,time:nowStr(),user:currentUserName||"Admin"});await guardarDatos()}
   const hIdx=state.hotels.findIndex(h=>String(h.id)===String(bk.hotelId));
   const rIdx=hIdx>=0?state.hotels[hIdx].rooms.findIndex(r=>String(r.num)===String(bk.roomNum)):-1;
-  renderHotels();
-  if(hIdx>=0&&rIdx>=0)openSingleRoomCalendar(hIdx,rIdx);else closeModal();
+  applyLocalMutation(s=>{
+    const item=s.bookings.find(b=>String(b.id)===String(bkId));
+    if(item)item.paid=Number(item.total||0);
+    s.movements.unshift({id:Date.now(),area:bk.hotelName,roomNum:String(bk.roomNum),desc:`Hab. ${bk.roomNum} (${bk.guest}) • Saldo reserva`,amount:pending,method,time:nowStr(),user:currentUserName||trRole(currentRole)});
+  },()=>{renderHotels();if(hIdx>=0&&rIdx>=0)openSingleRoomCalendar(hIdx,rIdx);else closeModal()});
 }
-async function deleteBooking(bkId){
+function deleteBooking(bkId){
   if(!isAdmin())return;
   const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));
   const hIdx=bk?state.hotels.findIndex(h=>String(h.id)===String(bk.hotelId)):-1;
   const rIdx=hIdx>=0?state.hotels[hIdx].rooms.findIndex(r=>String(r.num)===String(bk.roomNum)):-1;
-  state.bookings=(state.bookings||[]).filter(b=>String(b.id)!==String(bkId));
-  await guardarDatos();
-  renderHotels();
-  if(hIdx>=0&&rIdx>=0)openSingleRoomCalendar(hIdx,rIdx);else closeModal();
+  applyLocalMutation(s=>{
+    s.bookings=(s.bookings||[]).filter(b=>String(b.id)!==String(bkId));
+  },()=>{renderHotels();if(hIdx>=0&&rIdx>=0)openSingleRoomCalendar(hIdx,rIdx);else closeModal()});
+}
+
+function setRoomAvailableLocal(hIdx,rIdx){
+  applyLocalMutation(s=>{
+    const rm=s.hotels[hIdx]?.rooms[rIdx];
+    if(rm)Object.assign(rm,{status:"libre",guest:"",paid:0,units:1});
+  },closeModal);
+}
+
+function doCheckOutLocal(hIdx,rIdx,method){
+  applyLocalMutation(s=>{
+    const h=s.hotels[hIdx],rm=h?.rooms[rIdx];
+    if(!h||!rm)return;
+    const due=Math.max(0,roomTotal(rm)-(rm.paid||0));
+    if(due>0){
+      s.movements.unshift({
+        id:Date.now(),
+        area:h.name,
+        roomNum:String(rm.num),
+        desc:`Hab. ${rm.num} (${rm.guest||t("guestDefault")}) • Check-out`,
+        amount:due,
+        method,
+        time:nowStr(),
+        user:currentUserName||trRole(currentRole)
+      });
+    }
+    Object.assign(rm,{status:"limpieza",guest:"",paid:0,units:1});
+  },closeModal);
 }
 
 function openRoomModal(hIdx,rIdx){
@@ -1963,26 +1183,29 @@ function openRoomModal(hIdx,rIdx){
   if(r.status==="libre"){
     openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("guestDefault"))}</label><input type="text" id="ciGuest" class="input-box" maxlength="120" placeholder="${escapeHtml(t("nameLbl"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("modalityLbl"))}</label><select id="ciMode" class="input-box"><option value="Noche">${escapeHtml(t("byNight"))}</option><option value="Hora">${escapeHtml(t("byHour"))}</option></select></div><div><label class="field-lbl">${escapeHtml(t("quantityLbl"))}</label><input type="number" id="ciUnits" class="input-box" value="1" min="1" max="100"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("rateLbl"))} (RD$)</label><input type="number" id="ciRate" class="input-box" value="${r.rate||1500}" min="1"></div><div><label class="field-lbl">${escapeHtml(t("initialDeposit"))}</label><input type="number" id="ciPaid" class="input-box" value="0" min="0"></div></div><label class="field-lbl">${escapeHtml(t("methodLbl"))}</label><select id="ciPayMethod" class="input-box"><option value="Efectivo">${escapeHtml(t("methodCash"))}</option><option value="Tarjeta/Transf">${escapeHtml(t("methodCard"))}</option></select><button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:16px" onclick="doCheckIn(${hIdx},${rIdx})">${escapeHtml(t("registerCheckIn"))}</button>`);
   }else if(r.status==="limpieza"){
-    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--muted);margin-bottom:14px">${escapeHtml(t("roomInCleaning"))}</p><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="applyServerMutation('app_set_room_available',{p_hotel_idx:${hIdx},p_room_idx:${rIdx}},closeModal)">${escapeHtml(t("markAvailable"))}</button>`);
+    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--muted);margin-bottom:14px">${escapeHtml(t("roomInCleaning"))}</p><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="setRoomAvailableLocal(${hIdx},${rIdx})">${escapeHtml(t("markAvailable"))}</button>`);
   }else{
     const total=roomTotal(r),due=Math.max(0,total-(r.paid||0));
-    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:800;font-size:15px">${escapeHtml(r.guest||t("guestDefault"))}</div><div style="font-size:12px;color:var(--muted);margin-top:2px">${r.units} ${escapeHtml(trMode(r.mode))}(s) x ${fmt(r.rate)} = ${fmt(total)}</div><div style="font-size:12px;color:var(--green);margin-top:2px">${escapeHtml(t("paidDeposit"))}: ${fmt(r.paid||0)}</div></div><div class="kpi-big" style="padding:12px;margin-top:10px"><div class="lbl">${escapeHtml(t("pendingLbl"))}</div><div class="val" style="font-size:24px">${fmt(due)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="openCashModal('hotel',{hotelIdx:${hIdx},roomIdx:${rIdx},due:${due}})">${escapeHtml(t("checkOutCash"))}</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="applyServerMutation('app_check_out',{p_hotel_idx:${hIdx},p_room_idx:${rIdx},p_method:'Tarjeta/Transf'},closeModal)">${escapeHtml(t("checkOutCard"))}</button></div>`);
+    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:800;font-size:15px">${escapeHtml(r.guest||t("guestDefault"))}</div><div style="font-size:12px;color:var(--muted);margin-top:2px">${r.units} ${escapeHtml(trMode(r.mode))}(s) x ${fmt(r.rate)} = ${fmt(total)}</div><div style="font-size:12px;color:var(--green-bright);margin-top:2px">${escapeHtml(t("paidDeposit"))}: ${fmt(r.paid||0)}</div></div><div class="kpi-big" style="padding:12px;margin-top:10px"><div class="lbl">${escapeHtml(t("pendingLbl"))}</div><div class="val" style="font-size:24px">${fmt(due)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="openCashModal('hotel',{hotelIdx:${hIdx},roomIdx:${rIdx},due:${due}})">${escapeHtml(t("checkOutCash"))}</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="doCheckOutLocal(${hIdx},${rIdx},'Tarjeta/Transf')">${escapeHtml(t("checkOutCard"))}</button></div>`);
   }
 }
-async function doCheckIn(hIdx,rIdx){
-  const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
-  const guest=document.getElementById("ciGuest").value.trim()||t("guestDefault"),mode=document.getElementById("ciMode").value,units=parseInt(document.getElementById("ciUnits").value,10)||1,rate=parseFloat(document.getElementById("ciRate").value)||1500,paid=parseFloat(document.getElementById("ciPaid").value)||0,method=document.getElementById("ciPayMethod").value;
-  const ok=await applyServerMutation("app_check_in",{p_hotel_idx:hIdx,p_room_idx:rIdx,p_guest:guest,p_mode:mode,p_units:units,p_rate:rate,p_paid:paid,p_method:method},closeModal);
-  if(ok){
+function doCheckIn(hIdx,rIdx){
+  const guest=document.getElementById("ciGuest").value.trim()||t("guestDefault"),mode=document.getElementById("ciMode").value,units=parseInt(document.getElementById("ciUnits").value,10)||1,rate=parseFloat(document.getElementById("ciRate").value)||1500,paid=Math.max(0,parseFloat(document.getElementById("ciPaid").value)||0),method=document.getElementById("ciPayMethod").value;
+  applyLocalMutation(s=>{
+    const h=s.hotels[hIdx],rm=h?.rooms[rIdx];
+    if(!h||!rm)return;
+    Object.assign(rm,{status:"ocupada",guest,mode,units,rate,paid});
     const today=todayIso();
-    state.bookings.push({id:"bk_"+Date.now(),hotelId:hotel.id,hotelName:hotel.name,roomNum:String(r.num),guest,checkIn:today,checkOut:addDaysIso(today,mode==="Noche"?Math.max(1,units):1),nights:units,rate,total:units*rate,paid});
-    if(isAdmin())await guardarDatos();
-  }
+    s.bookings.push({id:"bk_"+Date.now(),hotelId:h.id,hotelName:h.name,roomNum:String(rm.num),guest,checkIn:today,checkOut:addDaysIso(today,mode==="Noche"?Math.max(1,units):1),nights:units,rate,total:units*rate,paid});
+    if(paid>0){
+      s.movements.unshift({id:Date.now(),area:h.name,roomNum:String(rm.num),desc:`Hab. ${rm.num} (${guest}) • Entrada`,amount:paid,method,time:nowStr(),user:currentUserName||trRole(currentRole)});
+    }
+  },closeModal);
 }
 function openCashModal(source,roomInfo=null){
   const total=source==="colmado"?cartTotalAmount():roomInfo.due;
-  const action=source==="colmado"?"registrarVenta('Efectivo')":`applyServerMutation('app_check_out',{p_hotel_idx:${roomInfo.hotelIdx},p_room_idx:${roomInfo.roomIdx},p_method:'Efectivo'},closeModal)`;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cashPaymentTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div style="text-align:center;margin-bottom:10px"><div style="font-size:12px;color:var(--muted)">${escapeHtml(t("totalLbl"))}</div><div style="font-size:28px;font-weight:900;color:var(--green)">${fmt(total)}</div></div><label class="field-lbl">${escapeHtml(t("receivedLbl"))}</label><input type="number" id="cashRecInput" class="input-box" oninput="calcDevuelta(${total})"><div class="bills-row">${[100,200,500,1000,2000].map(b=>`<button class="bill-btn" type="button" onclick="document.getElementById('cashRecInput').value=${b};calcDevuelta(${total})">${b}</button>`).join("")}</div><div class="devuelta-box"><div style="font-size:12px;color:var(--muted)">${escapeHtml(t("changeLbl"))}</div><div style="font-size:24px;font-weight:900;color:var(--green)" id="devueltaVal">RD$ 0</div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="${action}">${escapeHtml(t("confirmPayment"))}</button>`);
+  const action=source==="colmado"?"registrarVenta('Efectivo')":`doCheckOutLocal(${roomInfo.hotelIdx},${roomInfo.roomIdx},'Efectivo')`;
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cashPaymentTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div style="text-align:center;margin-bottom:10px"><div style="font-size:12px;color:var(--muted)">${escapeHtml(t("totalLbl"))}</div><div style="font-size:28px;font-weight:900;color:var(--green-bright)">${fmt(total)}</div></div><label class="field-lbl">${escapeHtml(t("receivedLbl"))}</label><input type="number" id="cashRecInput" class="input-box" oninput="calcDevuelta(${total})"><div class="bills-row">${[100,200,500,1000,2000].map(b=>`<button class="bill-btn" type="button" onclick="document.getElementById('cashRecInput').value=${b};calcDevuelta(${total})">${b}</button>`).join("")}</div><div class="devuelta-box"><div style="font-size:12px;color:var(--muted)">${escapeHtml(t("changeLbl"))}</div><div style="font-size:24px;font-weight:900;color:var(--green-bright)" id="devueltaVal">RD$ 0</div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="${action}">${escapeHtml(t("confirmPayment"))}</button>`);
 }
 function calcDevuelta(total){
   const rec=parseFloat(document.getElementById("cashRecInput").value)||0;
@@ -1997,16 +1220,16 @@ function openRoomsNamesModal(hIdx){
   const hotel=state.hotels[hIdx];
   openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("roomsOf"))} • ${escapeHtml(hotel.name)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div>${hotel.rooms.map((r,rIdx)=>`<div style="margin-bottom:8px"><label class="field-lbl" style="margin-top:0">${escapeHtml(t("roomLbl"))} #${rIdx+1}</label><input type="text" id="rNum_${hIdx}_${rIdx}" class="input-box" value="${escapeHtml(r.num)}"></div>`).join("")}<button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:12px" onclick="saveRoomsNames(${hIdx})">${escapeHtml(t("saveNames"))}</button>`);
 }
-async function saveRoomsNames(hIdx){
+function saveRoomsNames(hIdx){
   if(!isAdmin())return;
   const hotel=state.hotels[hIdx];
   hotel.rooms.forEach((r,rIdx)=>{
     const val=document.getElementById(`rNum_${hIdx}_${rIdx}`)?.value.trim();
     if(val)r.num=val;
   });
-  if(await guardarDatos()){openHotelConfigModal();renderHotels()}
+  if(guardarDatos()){openHotelConfigModal();renderHotels()}
 }
-async function saveHotelsConfig(){
+function saveHotelsConfig(){
   if(!isAdmin())return;
   state.hotels.forEach((h,i)=>{
     const prevName=h.name;
@@ -2018,7 +1241,7 @@ async function saveHotelsConfig(){
     if(h.rooms.length>count)h.rooms=h.rooms.slice(0,count);
     (state.bookings||[]).forEach(b=>{if(String(b.hotelId)===String(h.id)||b.hotelName===prevName)b.hotelName=newName});
   });
-  if(await guardarDatos()){closeModal();renderHotels()}
+  if(guardarDatos()){closeModal();renderHotels()}
 }
 
 /* CAJA */
@@ -2062,7 +1285,7 @@ function renderCaja(){
   document.getElementById("kpiTarjeta").textContent=t("cardTransfShort")+": "+fmt(resF.tarjeta);
 
   const areaCards=[
-    `<div class="kpi-box"><div class="k-lbl">${escapeHtml(t("colmado"))}</div><div class="k-val" style="color:var(--green)">${fmt(resAll.colmado)}</div></div>`,
+    `<div class="kpi-box"><div class="k-lbl">${escapeHtml(t("colmado"))}</div><div class="k-val" style="color:var(--green-bright)">${fmt(resAll.colmado)}</div></div>`,
     ...state.hotels.map(h=>`<div class="kpi-box"><div class="k-lbl">${escapeHtml(h.name)}</div><div class="k-val" style="color:#c7d2fe">${fmt(resAll.byHotel[h.name]||0)}</div></div>`)
   ].join("");
   document.getElementById("kpiBreakdown").innerHTML=areaCards;
@@ -2070,13 +1293,13 @@ function renderCaja(){
   const filterLabel=cajaAreaFilter==="Colmado"?t("colmado"):cajaAreaFilter;
   document.getElementById("movsListTitle").textContent=cajaAreaFilter==="ALL"?t("movementsLbl"):`${t("movementsLbl")} • ${filterLabel}`;
   document.getElementById("movimientosHoyList").innerHTML=filtered.length
-    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(trMethod(m.method))}</span>${m.user?` <span style="color:var(--amber);font-size:11px">• ${escapeHtml(m.user)}</span>`:""}</div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:900;color:var(--green);flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
+    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(trMethod(m.method))}</span>${m.user?` <span style="color:var(--amber);font-size:11px">• ${escapeHtml(m.user)}</span>`:""}</div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:900;color:var(--green-bright);flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
     : `<div style="color:var(--muted);font-size:13px;text-align:center;padding:14px">${escapeHtml(t("noMovsToday"))}</div>`;
 
   document.getElementById("historialList").innerHTML=state.history.length
     ? state.history.map((day,idx)=>{
         const dRes=calcResumenMovs(day.movements||[]);
-        return`<div class="list-card" style="cursor:pointer" onclick="openHistoryDetail(${idx})"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:14px">${escapeHtml(day.date)}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(t("colmado"))}: ${fmt(dRes.colmado)} • ${escapeHtml(t("hoteles"))}: ${fmt(dRes.hotelesTotal)}</div></div><div style="font-weight:900;color:var(--green);font-size:16px">${fmt(day.summary.total)}</div></div></div>`;
+        return`<div class="list-card" style="cursor:pointer" onclick="openHistoryDetail(${idx})"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:14px">${escapeHtml(day.date)}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(t("colmado"))}: ${fmt(dRes.colmado)} • ${escapeHtml(t("hoteles"))}: ${fmt(dRes.hotelesTotal)}</div></div><div style="font-weight:900;color:var(--green-bright);font-size:16px">${fmt(day.summary.total)}</div></div></div>`;
       }).join("")
     : `<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">${escapeHtml(t("noClosings"))}</div>`;
 }
@@ -2089,40 +1312,68 @@ function buildCuadreText(dateLabel,res){
     Object.keys(rMap).forEach(rk=>lines.push(`   - Hab. ${rk}: ${fmt(rMap[rk])}`));
   });
   lines.push(`========================`,`Efectivo: ${fmt(res.efectivo)}`,`Tarj/Transf: ${fmt(res.tarjeta)}`,`*TOTAL GENERAL: ${fmt(res.total)}*`);
-  return lines.join("\n");
+  return lines.join("
+");
 }
 const copiarCuadreHoy=()=>copiarTexto(buildCuadreText(todayDateStr(),calcResumenMovs(state.movements)));
 const copiarResumenHistorial=idx=>copiarTexto(buildCuadreText(state.history[idx].date,calcResumenMovs(state.history[idx].movements||[])));
-function cerrarDia(){if(!state.movements.length)return;return applyServerMutation("app_close_day",{p_date_label:todayDateStr()})}
+function cerrarDia(){
+  if(!state.movements.length)return;
+  applyLocalMutation(s=>{
+    const res=calcResumenMovs(s.movements);
+    s.history.unshift({
+      date:todayDateStr(),
+      closedAt:nowStr(),
+      summary:{total:res.total,efectivo:res.efectivo,tarjeta:res.tarjeta,colmado:res.colmado,hotelesTotal:res.hotelesTotal},
+      movements:clone(s.movements)
+    });
+    s.movements=[];
+  });
+}
 
 async function copiarTexto(text){
   try{
     if(!navigator.clipboard?.writeText)throw new Error("unavailable");
     await navigator.clipboard.writeText(text);
-    openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cuadreCopied"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--green)">${escapeHtml(t("readyToPaste"))}</p>`);
+    openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cuadreCopied"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--green-bright)">${escapeHtml(t("readyToPaste"))}</p>`);
   }catch{
     openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cashSummaryTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><textarea class="input-box" rows="10" readonly>${escapeHtml(text)}</textarea>`);
   }
 }
 function openHistoryDetail(idx){
   const day=state.history[idx],res=calcResumenMovs(day.movements||[]);
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(day.date)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("closedAt"))} (${escapeHtml(day.closedAt)})</div><div class="val" style="font-size:24px">${fmt(day.summary.total)}</div><div class="kpi-split"><span>${escapeHtml(t("colmado"))}: ${fmt(res.colmado)}</span><span>•</span><span>${escapeHtml(t("hoteles"))}: ${fmt(res.hotelesTotal)}</span></div></div><button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarResumenHistorial(${idx})">${escapeHtml(t("copySummary"))}</button>${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteHistoryDay(${idx})">${escapeHtml(t("deleteRecord"))}</button>`:""}<div class="field-lbl">${escapeHtml(t("movementsLbl"))}</div><div style="max-height:220px;overflow-y:auto">${day.movements.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;padding:9px"><div><div style="font-size:12px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} (${escapeHtml(trMethod(m.method))})${m.user?` • ${escapeHtml(m.user)}`:""}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:800;color:var(--green)">${fmt(m.amount)}</div></div>`).join("")}</div>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(day.date)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("closedAt"))} (${escapeHtml(day.closedAt)})</div><div class="val" style="font-size:24px">${fmt(day.summary.total)}</div><div class="kpi-split"><span>${escapeHtml(t("colmado"))}: ${fmt(res.colmado)}</span><span>•</span><span>${escapeHtml(t("hoteles"))}: ${fmt(res.hotelesTotal)}</span></div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="copiarResumenHistorial(${idx})">${escapeHtml(t("copySummary"))}</button>${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteHistoryDay(${idx})">${escapeHtml(t("deleteRecord"))}</button>`:""}<div class="field-lbl">${escapeHtml(t("movementsLbl"))}</div><div style="max-height:220px;overflow-y:auto">${day.movements.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;padding:9px"><div><div style="font-size:12px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} (${escapeHtml(trMethod(m.method))})${m.user?` • ${escapeHtml(m.user)}`:""}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:800;color:var(--green-bright)">${fmt(m.amount)}</div></div>`).join("")}</div>`);
 }
-async function deleteHistoryDay(idx){if(!isAdmin())return;state.history.splice(idx,1);if(await guardarDatos()){closeModal();renderCaja()}}
+function deleteHistoryDay(idx){if(!isAdmin())return;state.history.splice(idx,1);if(guardarDatos()){closeModal();renderCaja()}}
 function exportarBackup(){if(!isAdmin())return;const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`respaldo-${todayIso()}.json`;a.click()}
 function openRestoreModal(){if(!isAdmin())return;openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("restoreTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("pasteJson"))}</label><textarea id="restoreJsonArea" class="input-box" rows="5"></textarea><button class="action-btn" type="button" style="background:var(--amber);color:#1a1002;margin-top:12px" onclick="confirmRestore()">${escapeHtml(t("loadData"))}</button>`)}
-async function confirmRestore(){
+function confirmRestore(){
   if(!isAdmin())return;
   try{
     const parsed=JSON.parse(document.getElementById("restoreJsonArea").value);
     if(!parsed||!Array.isArray(parsed.products)||!Array.isArray(parsed.hotels)||!Array.isArray(parsed.movements)||!Array.isArray(parsed.history))throw new Error(t("invalidFormat"));
-    parsed.revision=state.revision;
-    state=cleanState(parsed);
-    if(await guardarDatos()){closeModal();switchView("colmado")}
+    state=writeLocalState(parsed);
+    closeModal();
+    switchView("colmado");
   }catch(err){showApiError(err)}
 }
 
 applyStaticTranslations();
+(function restoreSessionIfAny(){
+  try{
+    const raw=sessionStorage.getItem(SESSION_KEY);
+    if(!raw)return;
+    const saved=JSON.parse(raw);
+    if(saved&&saved.role){
+      currentRole=saved.role;
+      currentUserName=saved.username||"";
+      state=readLocalState();
+      document.getElementById("loginScreen").style.display="none";
+      applyRoleNavigationRules();
+      switchView("colmado");
+    }
+  }catch{}
+})();
 </script>
 </body>
 </html>
