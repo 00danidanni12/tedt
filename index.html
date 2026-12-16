@@ -32,6 +32,7 @@
   *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
   html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;line-height:1.35;overflow-x:hidden}
   body{padding-bottom:92px}
+  body.colmadero-mode{padding-bottom:24px}
   button,input,select,textarea{font-family:inherit;color:var(--text)}
   button{background:none;border:none;cursor:pointer}
 
@@ -42,10 +43,7 @@
   .brand-logo{width:64px;height:64px;border-radius:16px;background:var(--card);border:1px solid var(--border);padding:6px;object-fit:contain}
   .brand-name{font-size:18px;font-weight:900;letter-spacing:.3px}
   .brand-sub{font-size:12px;color:var(--muted)}
-  .role-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 12px}
-  .role-btn{background:var(--card);border:1px solid var(--border);padding:11px 8px;border-radius:12px;font-weight:800;font-size:13px;color:var(--muted)}
-  .role-btn.active{background:var(--green-soft);border-color:var(--green);color:var(--green)}
-  .login-err{color:#fca5a5;font-size:12px;font-weight:700;text-align:center;min-height:18px;margin-top:6px}
+  .login-err{color:#fca5a5;font-size:12px;font-weight:700;text-align:center;min-height:18px;margin-top:8px}
 
   /* TOPBAR */
   .topbar{position:sticky;top:0;z-index:30;background:rgba(5,7,11,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -92,7 +90,6 @@
   .prod-tap-area:active{opacity:.84}
   .prod-name{font-size:13.5px;font-weight:800;line-height:1.25;margin-top:8px}
   .prod-price{font-size:15px;font-weight:900;color:var(--green);margin-top:4px}
-  .prod-meta{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .prod-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:7px;border-top:1px solid var(--line)}
   .mini-btn{background:var(--card-2);border:1px solid var(--border);border-radius:9px;padding:6px 4px;font-size:11px;font-weight:800;text-align:center}
   .mini-btn:active{transform:scale(.96)}
@@ -101,6 +98,7 @@
 
   /* CART */
   .cart-bar{position:fixed;left:12px;right:12px;bottom:74px;background:var(--surface);border:1px solid var(--green);border-radius:18px;padding:12px 14px;z-index:25;box-shadow:0 14px 34px rgba(0,0,0,.8)}
+  body.colmadero-mode .cart-bar{bottom:14px}
   .cart-summary{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .cart-toggle{flex:1;text-align:left}
   .cart-total{font-size:18px;font-weight:900;color:var(--green);margin-top:1px}
@@ -115,7 +113,7 @@
   .qty-ctrl{display:flex;align-items:center;gap:7px}
   .qty-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--card-2);font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
 
-  /* HOTELES - PULITO E SEMPLICE */
+  /* HOTELES */
   .hotel-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
   .hotel-tab{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:10px;text-align:left;min-width:0}
   .hotel-tab.active{background:var(--indigo-soft);border-color:var(--indigo)}
@@ -162,7 +160,7 @@
   .rcal-dot{font-size:9px;font-weight:800;line-height:1;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
 
   /* CAJA */
-  .sub-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);padding:5px;border-radius:12px;border:1px solid var(--border);margin-bottom:12px}
+  .sub-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--surface);padding:5px;border-radius:12px;border:1px solid var(--border);margin-bottom:12px}
   .sub-tab{padding:9px 4px;text-align:center;font-size:12px;font-weight:800;border-radius:8px;color:var(--muted)}
   .sub-tab.active{background:var(--card-2);color:var(--text)}
   .caja-filter-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
@@ -178,11 +176,14 @@
   .action-btn{width:100%;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:800;margin-bottom:9px;display:flex;align-items:center;justify-content:center;gap:8px}
   .action-btn:active{transform:scale(.98)}
   .list-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px}
-  .section-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px}
-  .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  .role-pill{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;text-transform:uppercase}
+  .rp-admin{background:var(--indigo-soft);color:#c7d2fe}
+  .rp-empleado{background:var(--amber-soft);color:var(--amber)}
+  .rp-colmadero{background:var(--green-soft);color:var(--green)}
 
   /* NAV 3 SEZIONI */
   .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);z-index:30}
+  .bottom-nav.hidden{display:none}
   .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11px;font-weight:800}
   .nav-item.active{color:var(--green)}
   .nav-item[data-tab="hoteles"].active{color:#a5b4fc}
@@ -217,15 +218,13 @@
     <div class="brand">
       <img class="brand-logo" src="assets/manager-logo.svg" alt="Logo">
       <div class="brand-name">HOTEL &amp; COLMADO<br>MANAGER</div>
-      <div class="brand-sub" id="loginSub">Accede con tu PIN</div>
+      <div class="brand-sub" id="loginSub">Ingresa tu usuario y PIN de 6 dígitos</div>
     </div>
-    <form onsubmit="submitCredentials(event)">
-      <div class="role-switch">
-        <button class="role-btn active" id="adminLoginRole" type="button" onclick="selectLoginRole('admin')">Administrador</button>
-        <button class="role-btn" id="employeeLoginRole" type="button" onclick="selectLoginRole('empleado')">Operador</button>
-      </div>
-      <label class="field-lbl" for="loginPin">PIN</label>
-      <input type="password" id="loginPin" class="input-box" autocomplete="off" inputmode="numeric" pattern="[0-9]*" required>
+    <form onsubmit="submitCredentials(event)" style="margin-top:12px">
+      <label class="field-lbl" for="loginUser" id="loginUserLbl">Usuario</label>
+      <input type="text" id="loginUser" class="input-box" autocomplete="username" autocapitalize="words" placeholder="Ej. Ale" required>
+      <label class="field-lbl" for="loginPin" id="loginPinLbl">PIN (6 dígitos)</label>
+      <input type="password" id="loginPin" class="input-box" autocomplete="off" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required>
       <div id="loginError" class="login-err" role="alert"></div>
       <button class="action-btn" id="loginSubmit" type="submit" style="background:var(--green);color:var(--green-ink);margin-top:6px">Entrar</button>
     </form>
@@ -278,7 +277,7 @@
 </div>
 
 <div id="view-caja" class="view">
-  <div class="sub-tabs" id="cajaSubTabs" style="grid-template-columns:repeat(2,1fr)">
+  <div class="sub-tabs" id="cajaSubTabs">
     <button class="sub-tab active" data-sub="hoy" id="subTabHoy" type="button" onclick="switchCajaTab('hoy')">Cuadre Hoy</button>
     <button class="sub-tab" data-sub="historial" id="subTabHist" type="button" onclick="switchCajaTab('historial')">Historial</button>
   </div>
@@ -292,7 +291,8 @@
     <div class="kpi-grid" id="kpiBreakdown"></div>
     <button class="action-btn" id="copyCuadreBtn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarCuadreHoy()">Copiar Cuadre</button>
     <button class="action-btn" id="closeDayBtn" type="button" style="background:var(--indigo);color:#fff" onclick="cerrarDia()">Cerrar Día</button>
-    <div id="adminBackupRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+    <div id="adminToolsRow" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px">
+      <button class="pill-btn" id="usersMgmtBtn" type="button" style="padding:11px" onclick="openUsersModal()">Usuarios</button>
       <button class="pill-btn" id="backupBtn" type="button" style="padding:11px" onclick="exportarBackup()">Copia (.json)</button>
       <button class="pill-btn" id="restoreBtn" type="button" style="padding:11px" onclick="openRestoreModal()">Restaurar</button>
     </div>
@@ -302,7 +302,7 @@
   <div id="caja-historial" style="display:none"><div id="historialList"></div></div>
 </div>
 
-<div class="bottom-nav">
+<div class="bottom-nav" id="bottomNav">
   <button class="nav-item active" data-tab="colmado" type="button" onclick="switchView('colmado')"><div class="nav-ico">🏪</div><div id="navColmado">Colmado</div></button>
   <button class="nav-item" data-tab="hoteles" type="button" onclick="switchView('hoteles')"><div class="nav-ico">🏨</div><div id="navHoteles">Hoteles</div></button>
   <button class="nav-item" data-tab="caja" type="button" onclick="switchView('caja')"><div class="nav-ico">💵</div><div id="navCaja">Caja</div></button>
@@ -329,14 +329,12 @@ const DEFAULT_PRODUCTS=[
   {id:15,name:"Recarga Claro/Altice",price:100,cost:94,stock:999,minStock:0,cat:"Otros",emoji:"📱"},
   {id:16,name:"Cigarrillo (Unidad)",price:25,cost:16,stock:40,minStock:10,cat:"Otros",emoji:"🚬"}
 ];
-function createRooms(count,startNum){
-  return Array.from({length:count},(_,i)=>({id:startNum+i,num:String(startNum+i),status:"libre",guest:"",rate:1500,units:1,mode:"Noche",paid:0}));
-}
 const SUPABASE_URL="https://ncuecimodcslmwngqirg.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_a_iq4OEtYKzQn9lbqDhsLQ_JFKVzCTe";
-const PIN_LOGIN={
+const ROLE_AUTH={
   admin:{email:"micolmado.admin@example.com",prefix:"PIN-ADMIN-"},
-  empleado:{email:"micolmado.operador@example.com",prefix:"PIN-OPERADOR-"}
+  empleado:{email:"micolmado.operador@example.com",prefix:"PIN-OPERADOR-"},
+  colmadero:{email:"micolmado.colmadero@example.com",prefix:"PIN-COLMADERO-"}
 };
 const DEFAULT_STATE={
   products:DEFAULT_PRODUCTS,
@@ -387,21 +385,29 @@ const DEFAULT_STATE={
       {id:406,num:"6",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0}
     ]}
   ],
-  categories:["Bebidas","Despensa","Picadera","Otros"],bookings:[],movements:[],history:[]
+  categories:["Bebidas","Despensa","Picadera","Otros"],
+  users:[],
+  bookings:[],movements:[],history:[]
 };
 
 const I18N={
   es:{
-    loginSub:"Accede con tu PIN",
-    admin:"Administrador",
+    loginSub:"Ingresa tu usuario y PIN de 6 dígitos",
+    userLbl:"Usuario",
+    userPlaceholder:"Ej. Ale",
+    pinLbl:"PIN (6 dígitos)",
+    admin:"Admin",
     operator:"Operador",
+    colmadero:"Colmadero",
     enter:"Entrar",
     logout:"Salir",
-    invalidLicense:"Licencia inactiva o PIN no válido.",
-    wrongPin:"PIN incorrecto.",
+    invalidUserOrPin:"Usuario o PIN de 6 dígitos incorrecto.",
+    pinSixDigits:"El PIN debe tener exactamente 6 dígitos.",
+    invalidLicense:"Licencia inactiva o credenciales no válidas.",
     licenseDisabled:"Licencia desactivada.",
     initRequired:"El administrador debe inicializar los datos antes del primer acceso.",
     onlyAdminSave:"Solo el administrador puede guardar cambios.",
+    noAccessSection:"No tienes permiso para acceder a esta sección.",
     notice:"Aviso",
     colmado:"Colmado",
     hoteles:"Hoteles",
@@ -452,6 +458,16 @@ const I18N={
     iconLbl:"Icono",
     catLbl:"Categoría",
     saveBtn:"Guardar",
+    usersTitle:"Usuarios y Permisos",
+    usersBtn:"Usuarios",
+    newUserTitle:"Agregar / Actualizar Usuario",
+    roleLbl:"Rol",
+    roleDescAdmin:"Admin • Acceso completo",
+    roleDescOperador:"Operador • Colmado, Hoteles y Caja Hoy",
+    roleDescColmadero:"Colmadero • Solo Colmado",
+    saveUserBtn:"Guardar Usuario",
+    noUsers:"Aún no hay usuarios personalizados. Agrega el primero arriba.",
+    userSaved:"Usuario guardado",
     occupiedShort:"ocup.",
     freePlural:"Libres",
     occPlural:"Ocup.",
@@ -543,16 +559,22 @@ const I18N={
     mode_Hora:"Hora"
   },
   ht:{
-    loginSub:"Antre ak PIN ou",
-    admin:"Administratè",
+    loginSub:"Antre non itilizatè ak PIN 6 chif ou",
+    userLbl:"Itilizatè",
+    userPlaceholder:"Egz. Ale",
+    pinLbl:"PIN (6 chif)",
+    admin:"Admin",
     operator:"Operatè",
+    colmadero:"Boutikye",
     enter:"Antre",
     logout:"Soti",
-    invalidLicense:"Lisans pa aktif oswa PIN pa bon.",
-    wrongPin:"PIN pa kòrèk.",
+    invalidUserOrPin:"Itilizatè oswa PIN 6 chif pa kòrèk.",
+    pinSixDigits:"PIN nan dwe gen 6 chif egzakteman.",
+    invalidLicense:"Lisans pa aktif oswa enfòmasyon yo pa bon.",
     licenseDisabled:"Lisans dezaktive.",
     initRequired:"Administratè a dwe prepare done yo anvan premye aksè.",
     onlyAdminSave:"Se sèlman administratè a ki ka sove chanjman.",
+    noAccessSection:"Ou pa gen pèmisyon pou antre nan seksyon sa a.",
     notice:"Avi",
     colmado:"Boutik",
     hoteles:"Otèl",
@@ -603,6 +625,16 @@ const I18N={
     iconLbl:"Ikòn",
     catLbl:"Kategori",
     saveBtn:"Sove",
+    usersTitle:"Itilizatè ak Pèmisyon",
+    usersBtn:"Itilizatè",
+    newUserTitle:"Ajoute / Modifye Itilizatè",
+    roleLbl:"Wòl",
+    roleDescAdmin:"Admin • Aksè konplè",
+    roleDescOperador:"Operatè • Boutik, Otèl ak Kès Jodi a",
+    roleDescColmadero:"Boutikye • Boutik Sèlman",
+    saveUserBtn:"Sove Itilizatè",
+    noUsers:"Poko gen itilizatè pèsonalize. Ajoute premye a anwo a.",
+    userSaved:"Itilizatè sove",
     occupiedShort:"okipe",
     freePlural:"Lib",
     occPlural:"Okipe",
@@ -700,6 +732,7 @@ const t=k=>(I18N[currentLang]&&I18N[currentLang][k])||I18N.es[k]||k;
 const trStatus=st=>t("status_"+st)||st;
 const trMode=m=>t("mode_"+m)||m;
 const trMethod=m=>m==="Efectivo"?t("cash"):t("cardTransfShort");
+const trRole=r=>r==="admin"?t("admin"):(r==="colmadero"?t("colmadero"):t("operator"));
 const unitShortLabel=hotel=>hotel&&hotel.id===4?"Apt.":"Hab.";
 
 function applyStaticTranslations(){
@@ -707,8 +740,10 @@ function applyStaticTranslations(){
   document.querySelectorAll(".lang-opt").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===currentLang));
   const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
   setTxt("loginSub",t("loginSub"));
-  setTxt("adminLoginRole",t("admin"));
-  setTxt("employeeLoginRole",t("operator"));
+  setTxt("loginUserLbl",t("userLbl"));
+  setTxt("loginPinLbl",t("pinLbl"));
+  const uInp=document.getElementById("loginUser");
+  if(uInp)uInp.placeholder=t("userPlaceholder");
   setTxt("loginSubmit",t("enter"));
   setTxt("logoutBtn",t("logout"));
   const sInp=document.getElementById("searchInput");
@@ -722,6 +757,7 @@ function applyStaticTranslations(){
   setTxt("subTabHist",t("historial"));
   setTxt("copyCuadreBtn",t("copyCuadre"));
   setTxt("closeDayBtn",t("closeDay"));
+  setTxt("usersMgmtBtn",t("usersBtn"));
   setTxt("backupBtn",t("backupJson"));
   setTxt("restoreBtn",t("restoreBtn"));
   setTxt("navColmado",t("colmado"));
@@ -736,11 +772,12 @@ function setLang(lang){
   if(state)switchView(currentView);
 }
 
-let state=null,currentRole=null,supabaseSession=null,selectedLoginRole="admin",currentView="colmado",selectedCat="Todo",cart=[],cartExpanded=false,activeHotelIdx=0,roomCalCtx=null,cajaAreaFilter="ALL",libreBuffer="",licenseCheckTimer=null,licenseCheckPending=false;
+let state=null,currentRole=null,currentUserName="",supabaseSession=null,currentView="colmado",selectedCat="Todo",cart=[],cartExpanded=false,activeHotelIdx=0,roomCalCtx=null,cajaAreaFilter="ALL",libreBuffer="",licenseCheckTimer=null,licenseCheckPending=false;
 
 const clone=v=>JSON.parse(JSON.stringify(v));
 const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isAdmin=()=>currentRole==="admin";
+const isColmadero=()=>currentRole==="colmadero";
 const fmt=n=>"RD$ "+Number(n||0).toLocaleString("es-DO");
 const nowStr=()=>new Date().toLocaleTimeString("es-DO",{hour:"2-digit",minute:"2-digit"});
 const todayDateStr=()=>new Date().toLocaleDateString(currentLang==="ht"?"fr-HT":"es-DO",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
@@ -783,6 +820,7 @@ function mergeServerState(saved,prev){
   return{
     products:Array.isArray(base.products)?base.products:(prev?.products||clone(DEFAULT_STATE.products)),
     categories:mergedCats,
+    users:Array.isArray(base.users)?base.users:(prev?.users||[]),
     hotels:syncHotelsWithDefaults(base.hotels),
     bookings:Array.isArray(base.bookings)?base.bookings:(prev?.bookings||[]),
     movements:Array.isArray(base.movements)?base.movements:(prev?.movements||[]),
@@ -792,7 +830,7 @@ function mergeServerState(saved,prev){
 }
 const cleanState=v=>{
   const c=clone(v);delete c.auth;
-  return{products:c.products,categories:c.categories||clone(DEFAULT_STATE.categories),hotels:c.hotels,bookings:c.bookings||[],movements:c.movements||[],history:c.history||[],...(Number.isInteger(c.revision)?{revision:c.revision}:{})};
+  return{products:c.products,categories:c.categories||clone(DEFAULT_STATE.categories),users:c.users||[],hotels:c.hotels,bookings:c.bookings||[],movements:c.movements||[],history:c.history||[],...(Number.isInteger(c.revision)?{revision:c.revision}:{})};
 };
 
 async function supabaseRequest(path,{method="GET",body=null,useAuth=true,retry=true}={}){
@@ -823,41 +861,78 @@ async function loadBusinessState(){
   }
 }
 
-function selectLoginRole(role){
-  selectedLoginRole=role;
-  document.getElementById("adminLoginRole").classList.toggle("active",role==="admin");
-  document.getElementById("employeeLoginRole").classList.toggle("active",role==="empleado");
-  document.getElementById("loginPin").focus();
+function applyRoleNavigationRules(){
+  const nav=document.getElementById("bottomNav");
+  if(isColmadero()){
+    document.body.classList.add("colmadero-mode");
+    if(nav)nav.classList.add("hidden");
+  }else{
+    document.body.classList.remove("colmadero-mode");
+    if(nav)nav.classList.remove("hidden");
+  }
 }
+
 async function submitCredentials(e){
   e.preventDefault();
-  const pin=document.getElementById("loginPin").value;
-  const cred=PIN_LOGIN[selectedLoginRole];
+  const rawUser=document.getElementById("loginUser").value.trim();
+  const pin=document.getElementById("loginPin").value.trim();
   const btn=document.getElementById("loginSubmit");
   const errEl=document.getElementById("loginError");
-  errEl.textContent=""; btn.disabled=true;
+  errEl.textContent="";
+  if(!rawUser||!/^[0-9]{6}$/.test(pin)){
+    errEl.textContent=t("pinSixDigits");
+    return;
+  }
+  btn.disabled=true;
   try{
-    supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=password",{method:"POST",body:{email:cred.email,password:cred.prefix+pin},useAuth:false});
-    currentRole=await appRpc("app_current_role");
-    if(currentRole!==selectedLoginRole)throw new Error(t("invalidLicense"));
+    // 1. Primary path: custom RPC app_login_user(p_username, p_pin) returning {role, username, auth_role, auth_secret}
+    let resolvedRole=null,resolvedName=rawUser,authRoleKey=null,authSecret=pin;
+    try{
+      const loginInfo=await appRpc("app_login_user",{p_username:rawUser,p_pin:pin});
+      if(loginInfo&&loginInfo.role){
+        resolvedRole=loginInfo.role;
+        resolvedName=loginInfo.username||rawUser;
+        authRoleKey=loginInfo.auth_role||loginInfo.role;
+        authSecret=loginInfo.auth_secret||pin;
+      }
+    }catch(rpcErr){
+      // Fallback if app_login_user RPC is not yet installed: match built-in role aliases ("Admin", "Operador", "Colmadero") directly against Supabase Auth
+      const norm=rawUser.toLowerCase();
+      if(norm==="admin"||norm==="administrador")authRoleKey="admin";
+      else if(norm==="operador"||norm==="operator"||norm==="empleado")authRoleKey="empleado";
+      else if(norm==="colmadero"||norm==="boutikye")authRoleKey="colmadero";
+      else throw new Error(t("invalidUserOrPin"));
+      resolvedRole=authRoleKey;
+      resolvedName=rawUser;
+    }
+
+    const cred=ROLE_AUTH[authRoleKey];
+    if(!cred)throw new Error(t("invalidUserOrPin"));
+    supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=password",{method:"POST",body:{email:cred.email,password:cred.prefix+authSecret},useAuth:false});
+    const dbRole=await appRpc("app_current_role");
+    if(!dbRole)throw new Error(t("invalidLicense"));
+    currentRole=resolvedRole||dbRole;
+    currentUserName=resolvedName;
     state=await loadBusinessState();
     document.getElementById("loginScreen").style.display="none";
+    applyRoleNavigationRules();
     if(licenseCheckTimer)clearInterval(licenseCheckTimer);
     licenseCheckTimer=setInterval(checkAppLicense,15000);
     switchView("colmado");
   }catch(err){
-    supabaseSession=null;currentRole=null;state=null;
-    errEl.textContent=err.code==="invalid_credentials"?t("wrongPin"):err.message;
+    supabaseSession=null;currentRole=null;currentUserName="";state=null;
+    errEl.textContent=err.code==="invalid_credentials"?t("invalidUserOrPin"):err.message;
   }finally{document.getElementById("loginPin").value="";btn.disabled=false}
 }
+
 async function checkAppLicense(){
   if(!supabaseSession||!currentRole||licenseCheckPending)return;
   licenseCheckPending=true;
   try{
     const role=await appRpc("app_current_role");
-    if(role!==currentRole){
+    if(!role){
       clearInterval(licenseCheckTimer);licenseCheckTimer=null;
-      supabaseSession=null;currentRole=null;state=null;cart=[];
+      supabaseSession=null;currentRole=null;currentUserName="";state=null;cart=[];
       closeModal();
       document.getElementById("loginScreen").style.display="flex";
       document.getElementById("loginError").textContent=t("licenseDisabled");
@@ -903,6 +978,13 @@ async function applyServerMutation(name,params,onSuccess){
   try{
     const saved=await appRpc(name,params);
     state=mergeServerState(saved,snapshot);
+    // Tag the latest movement with the active user's name if created
+    if(currentUserName&&Array.isArray(state.movements)&&state.movements.length){
+      const latest=state.movements[0];
+      if(latest&&(!latest.user||latest.user==="Operador"||latest.user==="Admin"||latest.user==="Colmadero")){
+        latest.user=currentUserName;
+      }
+    }
     if(onSuccess)onSuccess();
     renderCurrentView();
     return true;
@@ -910,28 +992,91 @@ async function applyServerMutation(name,params,onSuccess){
 }
 
 function switchView(view){
+  if(isColmadero()&&view!=="colmado"){
+    view="colmado";
+  }
   currentView=view;
   applyStaticTranslations();
+  applyRoleNavigationRules();
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   document.getElementById("view-"+view).classList.add("active");
   document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.tab===view));
-  const titleEl=document.getElementById("headerTitle"),subEl=document.getElementById("headerSub"),rightEl=document.getElementById("headerRight"),roleLabel=isAdmin()?"Admin":t("operator");
+  const titleEl=document.getElementById("headerTitle"),subEl=document.getElementById("headerSub"),rightEl=document.getElementById("headerRight");
+  const userTag=currentUserName?`${currentUserName} (${trRole(currentRole)})`:trRole(currentRole);
+
   if(view==="colmado"){
     const lowCount=state?state.products.filter(p=>(p.stock||0)<=(p.minStock||5)).length:0;
     titleEl.textContent=t("colmado");
-    subEl.textContent=lowCount>0?`${t("lowStockSub")}: ${lowCount} ${t("prodsShort")} • ${roleLabel}`:`${t("productsAndStock")} • ${roleLabel}`;
-    rightEl.innerHTML=isAdmin()?`<button class="pill-btn primary" type="button" onclick="openProductModal()">${escapeHtml(t("newBtn"))}</button>`:`<span class="role-badge">${escapeHtml(roleLabel)}</span>`;
+    subEl.textContent=lowCount>0?`${t("lowStockSub")}: ${lowCount} ${t("prodsShort")} • ${userTag}`:`${t("productsAndStock")} • ${userTag}`;
+    rightEl.innerHTML=isAdmin()?`<button class="pill-btn primary" type="button" onclick="openProductModal()">${escapeHtml(t("newBtn"))}</button>`:`<span class="role-badge">${escapeHtml(userTag)}</span>`;
     renderProducts();
   }else if(view==="hoteles"){
     titleEl.textContent=t("hoteles");
-    subEl.textContent=`${t("roomsAndCal")} • ${roleLabel}`;
-    rightEl.innerHTML=isAdmin()?`<button class="pill-btn" type="button" onclick="openHotelConfigModal()">${escapeHtml(t("configure"))}</button>`:`<span class="role-badge">${escapeHtml(roleLabel)}</span>`;
+    subEl.textContent=`${t("roomsAndCal")} • ${userTag}`;
+    rightEl.innerHTML=isAdmin()?`<button class="pill-btn" type="button" onclick="openHotelConfigModal()">${escapeHtml(t("configure"))}</button>`:`<span class="role-badge">${escapeHtml(userTag)}</span>`;
     renderHotels();
   }else{
     titleEl.textContent=t("caja");
-    subEl.textContent=`${todayDateStr()} • ${roleLabel}`;
-    rightEl.innerHTML="";
+    subEl.textContent=`${todayDateStr()} • ${userTag}`;
+    rightEl.innerHTML=isAdmin()?`<button class="pill-btn" type="button" onclick="openUsersModal()">👤 ${escapeHtml(t("usersBtn"))}</button>`:`<span class="role-badge">${escapeHtml(userTag)}</span>`;
     renderCaja();
+  }
+}
+
+/* GESTIÓN DE USUARIOS (SOLO ADMIN) */
+function openUsersModal(){
+  if(!isAdmin())return;
+  const users=Array.isArray(state.users)?state.users:[];
+  const rows=users.length
+    ? users.map((u,idx)=>{
+        const rClass=u.role==="admin"?"rp-admin":(u.role==="colmadero"?"rp-colmadero":"rp-empleado");
+        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="display:flex;align-items:center;gap:6px"><span style="font-weight:900;font-size:14px">${escapeHtml(u.username)}</span><span class="role-pill ${rClass}">${escapeHtml(trRole(u.role))}</span></div><div style="font-size:11px;color:var(--muted);margin-top:3px">PIN: ${escapeHtml(u.pin)}</div></div><div style="display:flex;gap:6px"><button class="pill-btn" type="button" onclick="editUserForm(${idx})">${escapeHtml(t("editBtn"))}</button><button class="pill-btn danger-soft" type="button" onclick="deleteUser(${idx})">${escapeHtml(t("deleteBtn"))}</button></div></div>`;
+      }).join("")
+    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:12px">${escapeHtml(t("noUsers"))}</div>`;
+
+  openModal(`<div class="modal-head"><div class="modal-title">👤 ${escapeHtml(t("usersTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card" style="border-color:rgba(16,185,129,.35)"><div style="font-size:12px;font-weight:900;color:var(--green);margin-bottom:4px">${escapeHtml(t("newUserTitle"))}</div><label class="field-lbl">${escapeHtml(t("userLbl"))}</label><input type="text" id="usrNameInput" class="input-box" placeholder="${escapeHtml(t("userPlaceholder"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("pinLbl"))}</label><input type="text" id="usrPinInput" class="input-box" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></div><div><label class="field-lbl">${escapeHtml(t("roleLbl"))}</label><select id="usrRoleInput" class="input-box"><option value="colmadero">${escapeHtml(t("colmadero"))}</option><option value="empleado">${escapeHtml(t("operator"))}</option><option value="admin">${escapeHtml(t("admin"))}</option></select></div></div><div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4">• ${escapeHtml(t("roleDescColmadero"))}<br>• ${escapeHtml(t("roleDescOperador"))}<br>• ${escapeHtml(t("roleDescAdmin"))}</div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:12px;margin-bottom:0" onclick="saveUser()">${escapeHtml(t("saveUserBtn"))}</button></div><div class="field-lbl">${escapeHtml(t("usersTitle"))} (${users.length})</div>${rows}`);
+}
+
+function editUserForm(idx){
+  if(!isAdmin())return;
+  const u=state.users[idx];if(!u)return;
+  const nEl=document.getElementById("usrNameInput");
+  const pEl=document.getElementById("usrPinInput");
+  const rEl=document.getElementById("usrRoleInput");
+  if(nEl)nEl.value=u.username;
+  if(pEl)pEl.value=u.pin;
+  if(rEl)rEl.value=u.role;
+  if(nEl)nEl.focus();
+}
+
+async function saveUser(){
+  if(!isAdmin())return;
+  const username=document.getElementById("usrNameInput")?.value.trim();
+  const pin=document.getElementById("usrPinInput")?.value.trim();
+  const role=document.getElementById("usrRoleInput")?.value||"colmadero";
+  if(!username||!/^[0-9]{6}$/.test(pin)){
+    showApiError(new Error(t("pinSixDigits")));
+    return;
+  }
+  if(!Array.isArray(state.users))state.users=[];
+  const existingIdx=state.users.findIndex(u=>u.username.toLowerCase()===username.toLowerCase());
+  const record={id:existingIdx>=0?state.users[existingIdx].id:"usr_"+Date.now(),username,pin,role,active:true};
+  if(existingIdx>=0)state.users[existingIdx]=record;
+  else state.users.push(record);
+  if(await guardarDatos()){
+    // Sync user to backend table if RPC exists
+    try{await appRpc("app_upsert_user",{p_username:username,p_pin:pin,p_role:role})}catch{}
+    openUsersModal();
+  }
+}
+
+async function deleteUser(idx){
+  if(!isAdmin()||!Array.isArray(state.users))return;
+  const removed=state.users[idx];
+  state.users.splice(idx,1);
+  if(await guardarDatos()){
+    if(removed?.username){try{await appRpc("app_delete_user",{p_username:removed.username})}catch{}}
+    openUsersModal();
   }
 }
 
@@ -1089,7 +1234,7 @@ async function deleteProduct(id){
   if(await guardarDatos()){closeModal();renderCurrentView()}
 }
 
-/* HOTELES ORDINATI + CALENDARIO PER SINGOLA STANZA */
+/* HOTELES + CALENDARIO PER SINGOLA STANZA */
 const extractRoomNum=desc=>(String(desc||"").match(/Hab\.?\s*([A-Za-z0-9-]+)/i)||[])[1]||"General";
 const roomTotal=r=>(r.rate||0)*(r.units||1);
 
@@ -1137,7 +1282,6 @@ function renderHotels(){
   }).join("");
 }
 
-/* CALENDARIO ESTILO WEB DE CADA HABITACIÓN (SIN DÍAS ANTERIORES) */
 const findBooking=(hotelId,roomNum,ds)=>(state.bookings||[]).find(b=>String(b.hotelId)===String(hotelId)&&String(b.roomNum)===String(roomNum)&&ds>=b.checkIn&&ds<b.checkOut);
 const hasOverlap=(hotelId,roomNum,cIn,cOut,ignoreId=null)=>(state.bookings||[]).some(b=>String(b.id)!==String(ignoreId||"")&&String(b.hotelId)===String(hotelId)&&String(b.roomNum)===String(roomNum)&&cIn<b.checkOut&&cOut>b.checkIn);
 const nightsBetween=(cIn,cOut)=>{
@@ -1232,7 +1376,7 @@ async function saveCalendarBooking(hIdx,rIdx){
   const nights=nightsBetween(checkIn,checkOut);
   state.bookings.push({id:"bk_"+Date.now(),hotelId:hotel.id,hotelName:hotel.name,roomNum:String(r.num),guest,checkIn,checkOut,nights,rate,total:nights*rate,paid});
   if(checkIn===todayStr&&r.status==="libre")Object.assign(r,{status:"ocupada",guest,mode:"Noche",units:nights,rate,paid});
-  if(paid>0&&isAdmin())state.movements.unshift({id:Date.now(),area:hotel.name,roomNum:String(r.num),desc:`Hab. ${r.num} (${guest}) • Reserva ${checkIn}`,amount:paid,method,time:nowStr(),user:"Admin"});
+  if(paid>0&&isAdmin())state.movements.unshift({id:Date.now(),area:hotel.name,roomNum:String(r.num),desc:`Hab. ${r.num} (${guest}) • Reserva ${checkIn}`,amount:paid,method,time:nowStr(),user:currentUserName||"Admin"});
   if(isAdmin())await guardarDatos();
   renderHotels();
   openSingleRoomCalendar(hIdx,rIdx);
@@ -1249,7 +1393,7 @@ async function payBookingBalance(bkId,method){
   const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));if(!bk)return;
   const pending=Math.max(0,Number(bk.total||0)-Number(bk.paid||0));if(pending<=0)return;
   bk.paid=Number(bk.total||0);
-  if(isAdmin()){state.movements.unshift({id:Date.now(),area:bk.hotelName,roomNum:String(bk.roomNum),desc:`Hab. ${bk.roomNum} (${bk.guest}) • Saldo reserva`,amount:pending,method,time:nowStr(),user:"Admin"});await guardarDatos()}
+  if(isAdmin()){state.movements.unshift({id:Date.now(),area:bk.hotelName,roomNum:String(bk.roomNum),desc:`Hab. ${bk.roomNum} (${bk.guest}) • Saldo reserva`,amount:pending,method,time:nowStr(),user:currentUserName||"Admin"});await guardarDatos()}
   const hIdx=state.hotels.findIndex(h=>String(h.id)===String(bk.hotelId));
   const rIdx=hIdx>=0?state.hotels[hIdx].rooms.findIndex(r=>String(r.num)===String(bk.roomNum)):-1;
   renderHotels();
@@ -1331,7 +1475,6 @@ async function saveHotelsConfig(){
 
 /* CAJA */
 function switchCajaTab(tab){
-  if(tab==="seguridad"&&!isAdmin())return;
   document.querySelectorAll(".sub-tab").forEach(t=>t.classList.toggle("active",t.dataset.sub===tab));
   ["hoy","historial"].forEach(k=>document.getElementById("caja-"+k).style.display=k===tab?"block":"none");
   renderCaja();
@@ -1356,8 +1499,8 @@ function calcResumenMovs(movs){
   return{total,efectivo,tarjeta,colmado,hotelesTotal,byHotel,byHotelRoom};
 }
 function renderCaja(){
-  const backup=document.getElementById("adminBackupRow");
-  if(backup)backup.style.display=isAdmin()?"grid":"none";
+  const adminRow=document.getElementById("adminToolsRow");
+  if(adminRow)adminRow.style.display=isAdmin()?"grid":"none";
 
   const opts=[{key:"ALL",label:t("allCat")},{key:"Colmado",label:t("colmado")},...state.hotels.map(h=>({key:h.name,label:h.name}))];
   document.getElementById("cajaAreaFilterBar").innerHTML=opts.map(o=>`<button class="cat-chip ${cajaAreaFilter===o.key?"active":""}" type="button" onclick="cajaAreaFilter='${escapeHtml(o.key)}';renderCaja()">${escapeHtml(o.label)}</button>`).join("");
@@ -1379,7 +1522,7 @@ function renderCaja(){
   const filterLabel=cajaAreaFilter==="Colmado"?t("colmado"):cajaAreaFilter;
   document.getElementById("movsListTitle").textContent=cajaAreaFilter==="ALL"?t("movementsLbl"):`${t("movementsLbl")} • ${filterLabel}`;
   document.getElementById("movimientosHoyList").innerHTML=filtered.length
-    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(trMethod(m.method))}</span></div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:900;color:var(--green);flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
+    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(trMethod(m.method))}</span>${m.user?` <span style="color:var(--amber);font-size:11px">• ${escapeHtml(m.user)}</span>`:""}</div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:900;color:var(--green);flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
     : `<div style="color:var(--muted);font-size:13px;text-align:center;padding:14px">${escapeHtml(t("noMovsToday"))}</div>`;
 
   document.getElementById("historialList").innerHTML=state.history.length
@@ -1398,8 +1541,7 @@ function buildCuadreText(dateLabel,res){
     Object.keys(rMap).forEach(rk=>lines.push(`   - Hab. ${rk}: ${fmt(rMap[rk])}`));
   });
   lines.push(`========================`,`Efectivo: ${fmt(res.efectivo)}`,`Tarj/Transf: ${fmt(res.tarjeta)}`,`*TOTAL GENERAL: ${fmt(res.total)}*`);
-  return lines.join("
-");
+  return lines.join("\n");
 }
 const copiarCuadreHoy=()=>copiarTexto(buildCuadreText(todayDateStr(),calcResumenMovs(state.movements)));
 const copiarResumenHistorial=idx=>copiarTexto(buildCuadreText(state.history[idx].date,calcResumenMovs(state.history[idx].movements||[])));
@@ -1416,7 +1558,7 @@ async function copiarTexto(text){
 }
 function openHistoryDetail(idx){
   const day=state.history[idx],res=calcResumenMovs(day.movements||[]);
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(day.date)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("closedAt"))} (${escapeHtml(day.closedAt)})</div><div class="val" style="font-size:24px">${fmt(day.summary.total)}</div><div class="kpi-split"><span>${escapeHtml(t("colmado"))}: ${fmt(res.colmado)}</span><span>•</span><span>${escapeHtml(t("hoteles"))}: ${fmt(res.hotelesTotal)}</span></div></div><button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarResumenHistorial(${idx})">${escapeHtml(t("copySummary"))}</button>${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteHistoryDay(${idx})">${escapeHtml(t("deleteRecord"))}</button>`:""}<div class="field-lbl">${escapeHtml(t("movementsLbl"))}</div><div style="max-height:220px;overflow-y:auto">${day.movements.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;padding:9px"><div><div style="font-size:12px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} (${escapeHtml(trMethod(m.method))})</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:800;color:var(--green)">${fmt(m.amount)}</div></div>`).join("")}</div>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(day.date)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("closedAt"))} (${escapeHtml(day.closedAt)})</div><div class="val" style="font-size:24px">${fmt(day.summary.total)}</div><div class="kpi-split"><span>${escapeHtml(t("colmado"))}: ${fmt(res.colmado)}</span><span>•</span><span>${escapeHtml(t("hoteles"))}: ${fmt(res.hotelesTotal)}</span></div></div><button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarResumenHistorial(${idx})">${escapeHtml(t("copySummary"))}</button>${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteHistoryDay(${idx})">${escapeHtml(t("deleteRecord"))}</button>`:""}<div class="field-lbl">${escapeHtml(t("movementsLbl"))}</div><div style="max-height:220px;overflow-y:auto">${day.movements.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;padding:9px"><div><div style="font-size:12px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} (${escapeHtml(trMethod(m.method))})${m.user?` • ${escapeHtml(m.user)}`:""}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:800;color:var(--green)">${fmt(m.amount)}</div></div>`).join("")}</div>`);
 }
 async function deleteHistoryDay(idx){if(!isAdmin())return;state.history.splice(idx,1);if(await guardarDatos()){closeModal();renderCaja()}}
 function exportarBackup(){if(!isAdmin())return;const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`respaldo-${todayIso()}.json`;a.click()}
