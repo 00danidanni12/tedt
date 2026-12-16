@@ -1,1923 +1,517 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#05070b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Hotel &amp; Colmado Manager</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2334d399'/><stop offset='100%' stop-color='%236366f1'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%23111827'/><path d='M14 44V22l18-10 18 10v22H38V31H26v13H14z' fill='url(%23g)'/><circle cx='32' cy='21' r='3' fill='%23f8fafc'/></svg>">
-<style>
-  :root {
-    --bg:#06080d;
-    --bg-accent:#0d1322;
-    --surface:#0c111d;
-    --surface-glass:rgba(12,17,29,.88);
-    --card:#121929;
-    --card-hover:#161f33;
-    --card-2:#192338;
-    --border:rgba(255,255,255,.08);
-    --border-strong:rgba(255,255,255,.14);
-    --line:rgba(255,255,255,.06);
-    --text:#f8fafc;
-    --muted:#94a3b8;
-    --green:#10b981;
-    --green-bright:#34d399;
-    --green-ink:#02160f;
-    --green-soft:rgba(16,185,129,.14);
-    --indigo:#6366f1;
-    --indigo-bright:#818cf8;
-    --indigo-soft:rgba(99,102,241,.16);
-    --amber:#f59e0b;
-    --amber-soft:rgba(245,158,11,.15);
-    --red:#ef4444;
-    --red-soft:rgba(239,68,68,.15);
-    --blue:#3b82f6;
-    --shadow-sm:0 4px 12px rgba(0,0,0,.35);
-    --shadow-md:0 12px 28px rgba(0,0,0,.55);
-    --shadow-lg:0 24px 60px rgba(0,0,0,.8);
-  }
-  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-  html,body{
-    background:
-      radial-gradient(circle at 15% -10%, rgba(16,185,129,.09) 0%, transparent 42%),
-      radial-gradient(circle at 88% 0%, rgba(99,102,241,.10) 0%, transparent 45%),
-      var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,sans-serif;
-    min-height:100vh;
-    line-height:1.38;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  body{padding-bottom:96px}
-  body.colmadero-mode{padding-bottom:24px}
-  button,input,select,textarea{font-family:inherit;color:var(--text)}
-  button{background:none;border:none;cursor:pointer;transition:transform .12s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease,opacity .16s ease}
-  ::-webkit-scrollbar{width:5px;height:5px}
-  ::-webkit-scrollbar-track{background:transparent}
-  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Colmado POS</title>
+  <style>
+    :root {
+      --bg-main: #090d11;
+      --bg-card: #111820;
+      --bg-input: #0d131a;
+      --border: #1e2a36;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #8b9bb0;
+      --radius: 14px;
+    }
 
-  /* LOGIN */
-  .login-screen{
-    position:fixed;inset:0;z-index:100;
-    background:
-      radial-gradient(circle at 50% 0%, rgba(16,185,129,.16) 0%, transparent 45%),
-      radial-gradient(circle at 85% 90%, rgba(99,102,241,.16) 0%, transparent 50%),
-      var(--bg);
-    display:flex;align-items:center;justify-content:center;padding:20px;
-  }
-  .login-card{
-    width:100%;max-width:380px;
-    background:linear-gradient(180deg, rgba(18,25,41,.96) 0%, rgba(11,16,28,.98) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:26px;padding:26px 22px;
-    box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.08);
-    backdrop-filter:blur(20px);
-  }
-  .brand{display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center}
-  .brand-logo{
-    width:70px;height:70px;border-radius:20px;
-    background:linear-gradient(145deg,#18233a,#0e1524);
-    border:1px solid var(--border-strong);
-    padding:8px;object-fit:contain;
-    box-shadow:0 10px 25px rgba(0,0,0,.5), 0 0 0 4px rgba(16,185,129,.08);
-  }
-  .brand-name{
-    font-size:19px;font-weight:900;letter-spacing:.4px;
-    background:linear-gradient(135deg,#ffffff 30%,#cbd5e1 100%);
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .brand-sub{font-size:12.5px;color:var(--muted)}
-  .login-err{color:#fca5a5;font-size:12px;font-weight:700;text-align:center;min-height:18px;margin-top:8px}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-  /* TOPBAR */
-  .topbar{
-    position:sticky;top:0;z-index:30;
-    background:rgba(6,8,13,.84);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    border-bottom:1px solid var(--border);
-    padding:12px 15px;
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-  }
-  .topbar-main{min-width:0}
-  .topbar h1{font-size:18px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .topbar .sub{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .topbar-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
-  .pill-btn{
-    background:var(--card);border:1px solid var(--border-strong);
-    padding:8px 12px;border-radius:11px;font-size:12px;font-weight:800;
-    display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
-    box-shadow:0 2px 6px rgba(0,0,0,.25);
-  }
-  .pill-btn:active{transform:scale(.96)}
-  .pill-btn.primary{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    border-color:transparent;color:var(--green-ink);
-    box-shadow:0 4px 14px rgba(16,185,129,.35);
-  }
-  .pill-btn.soft-green{background:var(--green-soft);border-color:rgba(16,185,129,.4);color:var(--green-bright)}
-  .pill-btn.danger-soft{background:var(--red-soft);border-color:rgba(239,68,68,.35);color:#fca5a5}
-  .role-badge{
-    padding:6px 10px;border-radius:10px;
-    background:rgba(255,255,255,.04);border:1px solid var(--border);
-    font-size:11px;font-weight:800;color:var(--muted);
-  }
-  .lang-switch{
-    display:inline-flex;background:var(--card);
-    border:1px solid var(--border-strong);border-radius:11px;padding:3px;gap:2px;
-  }
-  .lang-opt{padding:5px 8px;border-radius:8px;font-size:11px;font-weight:900;color:var(--muted)}
-  .lang-opt.active{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    color:var(--green-ink);box-shadow:0 2px 8px rgba(16,185,129,.3);
-  }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
 
-  /* VIEWS & INPUTS */
-  .view{display:none;padding:14px 15px;animation:fadeSlide .18s ease}
-  .view.active{display:block}
-  @keyframes fadeSlide{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-  .search-row{display:flex;gap:8px;margin-bottom:12px;align-items:center}
-  .input-box{
-    width:100%;background:var(--card);
-    border:1px solid var(--border-strong);border-radius:13px;
-    padding:11px 14px;font-size:14.5px;outline:none;
-    transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease;
-  }
-  .input-box::placeholder{color:#64748b}
-  .input-box:focus{
-    border-color:var(--green);background:var(--card-hover);
-    box-shadow:0 0 0 3px rgba(16,185,129,.16);
-  }
-  select.input-box option{background:var(--surface);color:var(--text)}
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 16px 12px;
+      background: var(--bg-main);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
 
-  /* COLMADO */
-  .cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
-  .cats::-webkit-scrollbar{display:none}
-  .cat-chip{
-    background:var(--card);border:1px solid var(--border);
-    padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800;
-    white-space:nowrap;color:var(--muted);
-  }
-  .cat-chip.active{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    border-color:transparent;color:var(--green-ink);
-    box-shadow:0 4px 14px rgba(16,185,129,.32);
-  }
-  .cat-section{margin-bottom:18px}
-  .cat-heading{
-    font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;
-    color:var(--muted);margin:4px 0 10px;padding-bottom:6px;
-    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;
-  }
-  .cat-heading::before{
-    content:"";width:6px;height:6px;border-radius:99px;background:var(--green);opacity:.85;
-  }
-  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-  @media(min-width:640px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
-  #prodGrid{padding-bottom:130px}
-  .prod-card{
-    background:linear-gradient(180deg, rgba(22,31,51,.95) 0%, rgba(15,21,36,.98) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:18px;padding:13px;
-    display:flex;flex-direction:column;justify-content:space-between;
-    min-height:136px;gap:9px;
-    box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.06);
-    transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease;
-  }
-  .prod-card:active{transform:scale(.98)}
-  .prod-card.out-stock{
-    opacity:.52;border-color:rgba(239,68,68,.4);
-    background:linear-gradient(180deg, rgba(26,18,24,.9) 0%, rgba(15,17,26,.95) 100%);
-  }
-  .prod-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-  .prod-emoji{
-    font-size:22px;line-height:1;
-    width:38px;height:38px;border-radius:12px;
-    background:rgba(255,255,255,.04);border:1px solid var(--border);
-    display:inline-flex;align-items:center;justify-content:center;
-  }
-  .prod-badge{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    color:var(--green-ink);font-weight:900;font-size:12px;
-    padding:3px 9px;border-radius:99px;
-    box-shadow:0 3px 10px rgba(16,185,129,.4);
-  }
-  .stock-tag{font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;background:var(--card-2);color:var(--muted)}
-  .stock-tag.low{background:var(--amber-soft);color:var(--amber)}
-  .stock-tag.zero{background:var(--red-soft);color:#fca5a5}
-  .prod-tap-area{text-align:left;width:100%}
-  .prod-name{font-size:13.5px;font-weight:800;line-height:1.28;margin-top:9px;color:#f1f5f9}
-  .prod-price{
-    font-size:16px;font-weight:900;color:var(--green-bright);
-    margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.2px;
-  }
-  .sort-select{
-    background:var(--card);border:1px solid var(--border-strong);
-    border-radius:12px;padding:9px 10px;font-size:12px;font-weight:800;
-    color:var(--text);outline:none;max-width:155px;
-    box-shadow:0 2px 6px rgba(0,0,0,.25);
-  }
-  .sort-select:focus{border-color:var(--green)}
-  .avail-tag{
-    font-size:10px;font-weight:800;padding:4px 8px;border-radius:8px;
-    letter-spacing:.2px;text-transform:uppercase;
-  }
-  .avail-tag.yes{background:var(--green-soft);color:var(--green-bright);border:1px solid rgba(16,185,129,.25)}
-  .avail-tag.no{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(239,68,68,.25)}
-  .prod-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
-  .mini-btn{
-    background:rgba(255,255,255,.04);border:1px solid var(--border);
-    border-radius:10px;padding:7px 4px;font-size:11px;font-weight:800;text-align:center;
-  }
-  .mini-btn:active{transform:scale(.95)}
-  .mini-btn.stock-add{background:var(--green-soft);border-color:rgba(16,185,129,.35);color:var(--green-bright)}
-  .mini-btn.edit-btn{color:#cbd5e1}
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
 
-  /* COLMADO VISUAL UPGRADE */
-  .colmado-toolbar{
-    background:linear-gradient(180deg, rgba(22,31,51,.85) 0%, rgba(14,20,34,.92) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:18px;padding:11px;margin-bottom:12px;
-    box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.06);
-  }
-  .colmado-toolbar .search-row{margin-bottom:9px}
-  .colmado-toolbar .cats{margin-bottom:0;padding-bottom:2px}
-  .search-wrap{position:relative;flex:1;min-width:0}
-  .search-wrap .search-ico{
-    position:absolute;left:12px;top:50%;transform:translateY(-50%);
-    font-size:13px;opacity:.65;pointer-events:none;
-  }
-  .search-wrap .input-box{padding-left:34px}
-  .prod-card{
-    position:relative;overflow:hidden;
-    background:
-      radial-gradient(circle at 90% 10%, rgba(16,185,129,.08) 0%, transparent 55%),
-      linear-gradient(180deg, rgba(23,33,54,.96) 0%, rgba(14,20,35,.98) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:20px;padding:14px;
-    min-height:146px;gap:10px;
-  }
-  .prod-card::before{
-    content:"";position:absolute;top:0;left:14px;right:14px;height:2px;
-    border-radius:0 0 4px 4px;
-    background:linear-gradient(90deg, transparent, rgba(52,211,153,.55), transparent);
-  }
-  .prod-card.out-stock::before{
-    background:linear-gradient(90deg, transparent, rgba(239,68,68,.55), transparent);
-  }
-  .prod-card.in-cart-card{
-    border-color:rgba(16,185,129,.55);
-    box-shadow:0 8px 24px rgba(16,185,129,.16), inset 0 1px 0 rgba(52,211,153,.2);
-  }
-  .prod-emoji{
-    font-size:24px;width:44px;height:44px;border-radius:14px;
-    background:linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
-    border:1px solid var(--border-strong);
-    box-shadow:0 4px 10px rgba(0,0,0,.3);
-  }
-  .prod-cat-sub{
-    font-size:10px;font-weight:800;color:var(--muted);
-    text-transform:uppercase;letter-spacing:.45px;margin-top:9px;
-  }
-  .prod-name{margin-top:3px;font-size:14px;font-weight:800;letter-spacing:-.15px}
-  .prod-price-row{
-    display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;
-  }
-  .prod-price{
-    margin-top:0;font-size:15.5px;font-weight:900;
-    color:var(--green-bright);
-    background:rgba(16,185,129,.10);
-    border:1px solid rgba(16,185,129,.22);
-    padding:3px 9px;border-radius:9px;display:inline-block;
-  }
-  .prod-tap-plus{
-    width:26px;height:26px;border-radius:8px;
-    background:rgba(255,255,255,.06);border:1px solid var(--border-strong);
-    color:var(--green-bright);font-size:15px;font-weight:900;
-    display:inline-flex;align-items:center;justify-content:center;
-  }
-  .prod-card.out-stock .prod-tap-plus{opacity:.35;color:var(--muted)}
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
-  /* CART */
-  .cart-bar{
-    position:fixed;left:12px;right:12px;bottom:76px;
-    background:rgba(13,19,33,.94);
-    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-    border:1px solid rgba(16,185,129,.55);
-    border-radius:20px;padding:13px 15px;z-index:25;
-    box-shadow:0 16px 40px rgba(0,0,0,.85), 0 0 0 1px rgba(16,185,129,.15);
-  }
-  body.colmadero-mode .cart-bar{bottom:14px}
-  .cart-summary{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .cart-toggle{flex:1;text-align:left}
-  .cart-total{font-size:20px;font-weight:900;color:var(--green-bright);margin-top:1px;font-variant-numeric:tabular-nums}
-  .cart-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-  .pay-btn{border-radius:12px;padding:12px 10px;font-size:13.5px;font-weight:900;text-align:center}
-  .pay-btn:active{transform:scale(.97)}
-  .btn-cash{
-    background:linear-gradient(135deg,var(--green-bright),var(--green));
-    color:var(--green-ink);box-shadow:0 6px 18px rgba(16,185,129,.35);
-  }
-  .btn-card{
-    background:linear-gradient(135deg,#60a5fa,var(--blue));
-    color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.35);
-  }
-  .cart-items-list{margin-top:10px;border-top:1px solid var(--border);padding-top:8px;max-height:185px;overflow-y:auto;display:none}
-  .cart-items-list.open{display:block}
-  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
-  .qty-ctrl{display:flex;align-items:center;gap:8px}
-  .qty-btn{
-    width:30px;height:30px;border-radius:9px;
-    border:1px solid var(--border-strong);background:var(--card-2);
-    font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center;
-  }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-  /* HOTELES */
-  .hotel-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:11px}
-  .hotel-tab{
-    background:linear-gradient(180deg, rgba(22,31,51,.92) 0%, rgba(15,21,36,.96) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:16px;padding:12px;text-align:left;min-width:0;
-    box-shadow:var(--shadow-sm);
-  }
-  .hotel-tab.active{
-    background:linear-gradient(145deg, rgba(99,102,241,.24) 0%, rgba(30,38,70,.95) 100%);
-    border-color:var(--indigo-bright);
-    box-shadow:0 8px 22px rgba(99,102,241,.25), inset 0 1px 0 rgba(255,255,255,.12);
-  }
-  .hotel-tab .ht-name{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hotel-tab .ht-occ{font-size:11.5px;color:var(--muted);margin-top:3px}
-  .hotel-tab .ht-rev{font-size:13px;color:#c7d2fe;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
+    .lang-toggle {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px;
+    }
 
-  .hotel-bar{
-    display:flex;justify-content:space-between;align-items:center;gap:8px;
-    background:var(--card);border:1px solid var(--border-strong);
-    border-radius:14px;padding:10px 13px;margin-bottom:11px;font-size:12px;
-    box-shadow:var(--shadow-sm);
-  }
-  .hotel-pills{display:flex;gap:10px;flex-wrap:wrap;font-weight:800}
+    .lang-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
 
-  .rooms-list{display:flex;flex-direction:column;gap:9px}
-  .room-row{
-    background:linear-gradient(180deg, rgba(22,31,51,.94) 0%, rgba(15,21,36,.98) 100%);
-    border:1px solid var(--border-strong);
-    border-radius:16px;padding:13px;
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    box-shadow:var(--shadow-sm);
-  }
-  .room-row.libre{border-left:4px solid var(--green)}
-  .room-row.ocupada{border-left:4px solid var(--indigo-bright);background:linear-gradient(180deg, rgba(24,33,62,.96) 0%, rgba(16,22,42,.98) 100%)}
-  .room-row.limpieza{border-left:4px solid var(--amber)}
-  .room-main{flex:1;min-width:0;text-align:left}
-  .room-main:active{opacity:.82}
-  .room-top{display:flex;align-items:center;gap:8px}
-  .room-num{font-size:16px;font-weight:900;letter-spacing:-.2px}
-  .status-tag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.3px}
-  .st-libre{background:var(--green-soft);color:var(--green-bright);border:1px solid rgba(16,185,129,.25)}
-  .st-ocupada{background:var(--indigo-soft);color:#c7d2fe;border:1px solid rgba(99,102,241,.3)}
-  .st-limpieza{background:var(--amber-soft);color:var(--amber);border:1px solid rgba(245,158,11,.25)}
-  .room-sub{font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .room-sub b{color:#e0e7ff}
-  .room-meta-line{font-size:11.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
-  .room-cal-btn{
-    background:rgba(255,255,255,.04);border:1px solid var(--border-strong);
-    border-radius:12px;padding:9px 12px;font-size:11.5px;font-weight:800;color:#c7d2fe;
-    display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;
-  }
-  .room-cal-btn:active{transform:scale(.95)}
-  .room-cal-count{font-size:10px;color:var(--green-bright)}
+    .lang-toggle button.active {
+      background: var(--accent);
+      color: #052e1e;
+    }
 
-  /* CALENDARIO SINGOLA STANZA */
-  .rcal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border-strong);border-radius:13px;padding:10px 12px;margin-bottom:10px}
-  .rcal-month{font-size:14.5px;font-weight:900;text-transform:capitalize}
-  .rcal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px}
-  .rcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
-  .rcal-day{height:44px;border-radius:11px;border:1px solid var(--border-strong);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:800}
-  .rcal-day:active{transform:scale(.94)}
-  .rcal-day.empty{background:transparent;border-color:transparent;pointer-events:none}
-  .rcal-day.past{opacity:.3;pointer-events:none}
-  .rcal-day.today{border-color:var(--indigo-bright);box-shadow:0 0 0 2px rgba(99,102,241,.25)}
-  .rcal-day.booked{background:var(--indigo-soft);border-color:rgba(99,102,241,.55);color:#e0e7ff}
-  .rcal-day.paid{background:var(--green-soft);border-color:rgba(16,185,129,.55);color:var(--green-bright)}
-  .rcal-day.clean{background:var(--amber-soft);border-color:rgba(245,158,11,.55);color:var(--amber)}
-  .rcal-dot{font-size:9px;font-weight:800;line-height:1;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+    .btn-primary {
+      background: var(--accent);
+      color: #052e1e;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
 
-  /* CAJA */
-  .sub-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--card);padding:5px;border-radius:14px;border:1px solid var(--border-strong);margin-bottom:12px}
-  .sub-tab{padding:9px 4px;text-align:center;font-size:12.5px;font-weight:800;border-radius:10px;color:var(--muted)}
-  .sub-tab.active{background:var(--card-2);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.35)}
-  .caja-filter-bar{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
-  .caja-filter-bar::-webkit-scrollbar{display:none}
-  .kpi-big{
-    background:
-      radial-gradient(circle at 80% 0%, rgba(16,185,129,.18) 0%, transparent 55%),
-      linear-gradient(145deg,#131c31,#18243e);
-    border:1px solid var(--border-strong);
-    border-radius:20px;padding:18px 15px;text-align:center;margin-bottom:11px;
-    box-shadow:var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.08);
-  }
-  .kpi-big .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:800}
-  .kpi-big .val{font-size:31px;font-weight:900;color:var(--green-bright);margin:5px 0;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-  .kpi-split{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#cbd5e1;font-weight:700}
-  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px}
-  .kpi-box{
-    background:linear-gradient(180deg, rgba(22,31,51,.92) 0%, rgba(15,21,36,.96) 100%);
-    border:1px solid var(--border-strong);border-radius:14px;padding:12px;
-    box-shadow:var(--shadow-sm);
-  }
-  .kpi-box .k-lbl{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.3px}
-  .kpi-box .k-val{font-size:17px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
-  .action-btn{
-    width:100%;padding:13px 15px;border-radius:14px;font-size:14px;font-weight:900;
-    margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;
-    box-shadow:var(--shadow-sm);
-  }
-  .action-btn:active{transform:scale(.98)}
-  .list-card{
-    background:linear-gradient(180deg, rgba(22,31,51,.92) 0%, rgba(15,21,36,.96) 100%);
-    border:1px solid var(--border-strong);border-radius:14px;padding:13px;margin-bottom:9px;
-    box-shadow:0 3px 10px rgba(0,0,0,.28);
-  }
-  .role-pill{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.3px}
-  .rp-admin{background:var(--indigo-soft);color:#c7d2fe}
-  .rp-empleado{background:var(--amber-soft);color:var(--amber)}
-  .rp-colmadero{background:var(--green-soft);color:var(--green-bright)}
+    .btn-icon {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
 
-  /* NAV 3 SEZIONI */
-  .bottom-nav{
-    position:fixed;bottom:0;left:0;right:0;height:68px;
-    background:rgba(9,13,22,.92);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    border-top:1px solid var(--border-strong);
-    display:grid;grid-template-columns:repeat(3,1fr);z-index:30;
-    padding-bottom:env(safe-area-inset-bottom,0px);
-  }
-  .bottom-nav.hidden{display:none}
-  .nav-item{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:3px;color:var(--muted);font-size:11px;font-weight:800;position:relative;
-  }
-  .nav-item.active{color:var(--green-bright)}
-  .nav-item[data-tab="hoteles"].active{color:#a5b4fc}
-  .nav-item[data-tab="caja"].active{color:var(--amber)}
-  .nav-item.active::after{
-    content:"";position:absolute;top:0;width:34px;height:3px;border-radius:0 0 4px 4px;
-    background:currentColor;
-  }
-  .nav-ico{font-size:20px;line-height:1}
+    .controls {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-  /* MODAL */
-  .modal-bg{
-    position:fixed;inset:0;background:rgba(2,4,9,.82);
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    z-index:50;display:none;align-items:flex-end;justify-content:center;
-  }
-  .modal-bg.open{display:flex}
-  .modal-sheet{
-    background:linear-gradient(180deg,#121929 0%,#0b101d 100%);
-    border-top:1px solid var(--border-strong);
-    border-radius:24px 24px 0 0;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
-    padding:20px 17px 28px;
-    box-shadow:0 -16px 48px rgba(0,0,0,.85);
-    animation:sheetUp .2s ease;
-  }
-  @keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
-  .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-  .modal-title{font-size:16.5px;font-weight:900;letter-spacing:-.2px}
-  .close-x{
-    background:rgba(255,255,255,.06);border:1px solid var(--border-strong);
-    width:34px;height:34px;border-radius:99px;font-size:15px;
-    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
-  .field-lbl{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;font-weight:800}
-  .bills-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
-  .bill-btn{background:var(--card);border:1px solid var(--border-strong);padding:10px 2px;border-radius:10px;font-size:12px;font-weight:900}
-  .devuelta-box{background:var(--green-soft);border:1px solid rgba(16,185,129,.45);border-radius:14px;padding:13px;text-align:center;margin:12px 0}
-  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
-  .key-btn{background:var(--card);border:1px solid var(--border-strong);padding:15px;border-radius:13px;font-size:19px;font-weight:900}
-  .key-btn:active{background:var(--green);color:var(--green-ink)}
-</style>
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 44px;
+      gap: 10px;
+    }
+
+    .search-box svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .search-box input::placeholder {
+      color: #5c6c80;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-outline.accent {
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      color: #052e1e;
+      border-color: var(--accent);
+    }
+
+    .section-title {
+      padding: 6px 16px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .card:active {
+      transform: scale(0.97);
+      border-color: var(--accent);
+    }
+
+    .card.unavailable {
+      opacity: 0.45;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .card-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    }
+
+    .card.unavailable .dot {
+      background: var(--danger);
+      box-shadow: none;
+    }
+
+    .edit-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .add-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 66px;
+      background: #0c1117;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      position: relative;
+      padding: 8px 20px;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      width: 28px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 0 0 4px 4px;
+    }
+  </style>
 </head>
 <body>
-<div class="login-screen" id="loginScreen">
-  <div class="login-card">
-    <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
-      <div class="lang-switch" role="group" aria-label="Idioma">
-        <button class="lang-opt active" data-lang="es" type="button" onclick="setLang('es')">ES</button>
-        <button class="lang-opt" data-lang="ht" type="button" onclick="setLang('ht')">HT</button>
-      </div>
-    </div>
+
+  <header class="header">
     <div class="brand">
-      <img class="brand-logo" src="assets/manager-logo.svg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2334d399'/><stop offset='100%' stop-color='%236366f1'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%23111827'/><path d='M14 44V22l18-10 18 10v22H38V31H26v13H14z' fill='url(%23g)'/><circle cx='32' cy='21' r='3' fill='%23f8fafc'/></svg>'" alt="Logo">
-      <div class="brand-name">HOTEL &amp; COLMADO<br>MANAGER</div>
-      <div class="brand-sub" id="loginSub">Ingresa tu usuario y PIN de 6 dígitos</div>
+      <h1>Colmado</h1>
+      <p>Dani • Admin</p>
     </div>
-    <form onsubmit="submitCredentials(event)" style="margin-top:12px">
-      <label class="field-lbl" for="loginUser" id="loginUserLbl">Usuario</label>
-      <input type="text" id="loginUser" class="input-box" autocomplete="username" autocapitalize="words" placeholder="Ej. Ale" required>
-      <label class="field-lbl" for="loginPin" id="loginPinLbl">PIN (6 dígitos)</label>
-      <input type="password" id="loginPin" class="input-box" autocomplete="off" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required>
-      <div id="loginError" class="login-err" role="alert"></div>
-      <button class="action-btn" id="loginSubmit" type="submit" style="background:var(--green);color:var(--green-ink);margin-top:6px">Entrar</button>
-    </form>
-  </div>
-</div>
-
-<div class="topbar">
-  <div class="topbar-main">
-    <h1 id="headerTitle">Colmado</h1>
-    <div class="sub" id="headerSub">Productos y stock</div>
-  </div>
-  <div class="topbar-actions">
-    <div class="lang-switch" role="group" aria-label="Idioma">
-      <button class="lang-opt active" data-lang="es" type="button" onclick="setLang('es')">ES</button>
-      <button class="lang-opt" data-lang="ht" type="button" onclick="setLang('ht')">HT</button>
-    </div>
-    <div id="headerRight"></div>
-    <button class="pill-btn danger-soft" id="logoutBtn" type="button" onclick="cerrarSesion()">Salir</button>
-  </div>
-</div>
-
-<div id="view-colmado" class="view active">
-  <div class="colmado-toolbar">
-    <div class="search-row">
-      <div class="search-wrap">
-        <span class="search-ico">🔍</span>
-        <input type="text" id="searchInput" class="input-box" placeholder="Buscar..." oninput="renderProducts()">
+    <div class="header-actions">
+      <div class="lang-toggle">
+        <button class="active">ES</button>
+        <button>HT</button>
       </div>
-      <select id="sortSelect" class="sort-select" aria-label="Ordenar" onchange="setSortMode(this.value)">
-        <option value="default">Orden</option>
-        <option value="name_asc">A → Z</option>
-        <option value="name_desc">Z → A</option>
-        <option value="price_asc">Precio ↑</option>
-        <option value="price_desc">Precio ↓</option>
-        <option value="avail_first">Disponibles</option>
-      </select>
-      <button class="pill-btn soft-green" id="libreBtn" type="button" onclick="openLibreModal()">+ Libre</button>
-      <button class="pill-btn" id="manageCatsBtn" type="button" onclick="openCategoriesModal()" style="display:none">Categorías</button>
-    </div>
-    <div class="cats" id="catBar"></div>
-  </div>
-  <div id="prodGrid"></div>
-  <div class="cart-bar" id="cartBar" style="display:none">
-    <div class="cart-summary">
-      <button class="cart-toggle" type="button" onclick="toggleCartList()">
-        <div style="font-size:12px;color:var(--muted);font-weight:700" id="cartCount">0 artículos ▲</div>
-        <div class="cart-total" id="cartTotal">RD$ 0</div>
+      <button class="btn-primary">+ Nuevo</button>
+      <button class="btn-icon" title="Salir">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
       </button>
-      <button class="pill-btn danger-soft" id="clearCartBtn" type="button" onclick="clearCart()">Vaciar</button>
     </div>
-    <div class="cart-items-list" id="cartItemsList"></div>
-    <div class="cart-actions">
-      <button class="pay-btn btn-cash" id="cartCashBtn" type="button" onclick="openCashModal('colmado')">Efectivo</button>
-      <button class="pay-btn btn-card" id="cartCardBtn" type="button" onclick="registrarVenta('Tarjeta/Transf')">Tarjeta / Transf</button>
+  </header>
+
+  <section class="controls">
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Buscar producto..." />
     </div>
-  </div>
-</div>
 
-<div id="view-hoteles" class="view">
-  <div class="hotel-tabs" id="hotelTabs"></div>
-  <div class="hotel-bar" id="hotelSummaryBar"></div>
-  <div class="rooms-list" id="roomsList"></div>
-</div>
-
-<div id="view-caja" class="view">
-  <div class="sub-tabs" id="cajaSubTabs">
-    <button class="sub-tab active" data-sub="hoy" id="subTabHoy" type="button" onclick="switchCajaTab('hoy')">Cuadre Hoy</button>
-    <button class="sub-tab" data-sub="historial" id="subTabHist" type="button" onclick="switchCajaTab('historial')">Historial</button>
-  </div>
-  <div id="caja-hoy">
-    <div class="caja-filter-bar" id="cajaAreaFilterBar"></div>
-    <div class="kpi-big">
-      <div class="lbl" id="kpiTotalLabel">Total Hoy</div>
-      <div class="val" id="kpiTotalHoy">RD$ 0</div>
-      <div class="kpi-split"><span id="kpiEfectivo">Efectivo: RD$ 0</span><span>•</span><span id="kpiTarjeta">Tarj/Transf: RD$ 0</span></div>
+    <div class="quick-actions">
+      <button class="btn-outline accent">+ Venta Libre</button>
+      <button class="btn-outline">Categorías</button>
     </div>
-    <div class="kpi-grid" id="kpiBreakdown"></div>
-    <button class="action-btn" id="copyCuadreBtn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarCuadreHoy()">Copiar Cuadre</button>
-    <button class="action-btn" id="closeDayBtn" type="button" style="background:var(--indigo);color:#fff" onclick="cerrarDia()">Cerrar Día</button>
-    <div id="adminToolsRow" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px">
-      <button class="pill-btn" id="usersMgmtBtn" type="button" style="padding:11px" onclick="openUsersModal()">Usuarios</button>
-      <button class="pill-btn" id="backupBtn" type="button" style="padding:11px" onclick="exportarBackup()">Copia (.json)</button>
-      <button class="pill-btn" id="restoreBtn" type="button" style="padding:11px" onclick="openRestoreModal()">Restaurar</button>
+
+    <div class="categories">
+      <button class="cat-pill active">Todo</button>
+      <button class="cat-pill">Bebidas</button>
+      <button class="cat-pill">Picadera</button>
+      <button class="cat-pill">Otros</button>
     </div>
-    <div class="field-lbl" style="margin-top:14px" id="movsListTitle">Movimientos</div>
-    <div id="movimientosHoyList"></div>
-  </div>
-  <div id="caja-historial" style="display:none"><div id="historialList"></div></div>
-</div>
+  </section>
 
-<div class="bottom-nav" id="bottomNav">
-  <button class="nav-item active" data-tab="colmado" type="button" onclick="switchView('colmado')"><div class="nav-ico">🏪</div><div id="navColmado">Colmado</div></button>
-  <button class="nav-item" data-tab="hoteles" type="button" onclick="switchView('hoteles')"><div class="nav-ico">🏨</div><div id="navHoteles">Hoteles</div></button>
-  <button class="nav-item" data-tab="caja" type="button" onclick="switchView('caja')"><div class="nav-ico">💵</div><div id="navCaja">Caja</div></button>
-</div>
+  <div class="section-title">Bebidas</div>
+  <main class="grid">
+    
+    <div class="card" onclick="addProduct('Presidente Pequeña', 150)">
+      <div class="card-top">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg>
+        </div>
+        <div class="card-status">
+          <span class="dot" title="Disponible"></span>
+          <button class="edit-btn" onclick="event.stopPropagation(); alert('Editar producto')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="product-name">Presidente Pequeña</div>
+      <div class="card-bottom">
+        <span class="price">RD$ 150</span>
+        <span class="add-badge">+</span>
+      </div>
+    </div>
 
-<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal-sheet" id="modalContent"></div></div>
+    <div class="card" onclick="addProduct('Presidente Mediana', 225)">
+      <div class="card-top">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg>
+        </div>
+        <div class="card-status">
+          <span class="dot"></span>
+          <button class="edit-btn" onclick="event.stopPropagation(); alert('Editar producto')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="product-name">Presidente Mediana</div>
+      <div class="card-bottom">
+        <span class="price">RD$ 225</span>
+        <span class="add-badge">+</span>
+      </div>
+    </div>
 
-<script>
-const DEFAULT_PRODUCTS=[
-  {id:1,name:"Presidente Pequeña",price:150,cost:110,stock:48,minStock:12,cat:"Bebidas",emoji:"🍺"},
-  {id:2,name:"Presidente Jumbo",price:275,cost:215,stock:36,minStock:10,cat:"Bebidas",emoji:"🍻"},
-  {id:3,name:"Bohemia Pequeña",price:140,cost:105,stock:24,minStock:8,cat:"Bebidas",emoji:"🍺"},
-  {id:4,name:"Refresco 20oz",price:50,cost:32,stock:30,minStock:10,cat:"Bebidas",emoji:"🥤"},
-  {id:5,name:"Agua Botella",price:25,cost:12,stock:60,minStock:15,cat:"Bebidas",emoji:"💧"},
-  {id:6,name:"Funda de Hielo",price:60,cost:30,stock:20,minStock:5,cat:"Bebidas",emoji:"🧊"},
-  {id:7,name:"Plátano Verde",price:30,cost:18,stock:50,minStock:15,cat:"Despensa",emoji:"🍌"},
-  {id:8,name:"Libra de Arroz",price:45,cost:34,stock:80,minStock:20,cat:"Despensa",emoji:"🍚"},
-  {id:9,name:"Huevo (Unidad)",price:10,cost:6,stock:90,minStock:30,cat:"Despensa",emoji:"🥚"},
-  {id:10,name:"Aceite Sopera",price:75,cost:55,stock:25,minStock:6,cat:"Despensa",emoji:"🫗"},
-  {id:11,name:"Salami 1/2 lb",price:95,cost:68,stock:18,minStock:5,cat:"Picadera",emoji:"🥩"},
-  {id:12,name:"Pan de Agua",price:15,cost:8,stock:40,minStock:10,cat:"Picadera",emoji:"🥖"},
-  {id:13,name:"Queso Freír",price:120,cost:88,stock:14,minStock:4,cat:"Picadera",emoji:"🧀"},
-  {id:14,name:"Papitas / Masita",price:35,cost:22,stock:35,minStock:10,cat:"Picadera",emoji:"🍟"},
-  {id:15,name:"Recarga Claro/Altice",price:100,cost:94,stock:999,minStock:0,cat:"Otros",emoji:"📱"},
-  {id:16,name:"Cigarrillo (Unidad)",price:25,cost:16,stock:40,minStock:10,cat:"Otros",emoji:"🚬"}
-];
-const SUPABASE_URL="https://ncuecimodcslmwngqirg.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_a_iq4OEtYKzQn9lbqDhsLQ_JFKVzCTe";
-const ROLE_AUTH={
-  admin:{email:"micolmado.admin@example.com",prefix:"PIN-ADMIN-"},
-  empleado:{email:"micolmado.operador@example.com",prefix:"PIN-OPERADOR-"},
-  colmadero:{email:"micolmado.colmadero@example.com",prefix:"PIN-COLMADERO-"}
-};
-const DEFAULT_STATE={
-  products:DEFAULT_PRODUCTS,
-  hotels:[
-    {id:1,name:"La Española",rooms:[
-      {id:101,num:"1",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:102,num:"2",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:103,num:"3",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:104,num:"4",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:105,num:"5",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:106,num:"6",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:107,num:"7",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:108,num:"8",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:109,num:"9",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
-      {id:110,num:"10",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0}
-    ]},
-    {id:2,name:"El Español",rooms:[
-      {id:201,num:"1",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:202,num:"2",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:203,num:"3",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:204,num:"4",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:205,num:"5",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
-      {id:206,num:"6",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
-      {id:207,num:"7",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
-      {id:208,num:"8",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
-      {id:209,num:"9",status:"libre",guest:"",rate:700,units:1,mode:"Noche",paid:0}
-    ]},
-    {id:3,name:"La Europea",rooms:[
-      {id:301,num:"1",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:302,num:"2",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:303,num:"3",status:"libre",guest:"",rate:750,units:1,mode:"Noche",paid:0},
-      {id:304,num:"4",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:305,num:"5",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
-      {id:306,num:"6",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:307,num:"7",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:308,num:"8",status:"libre",guest:"",rate:650,units:1,mode:"Noche",paid:0},
-      {id:309,num:"9",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:310,num:"10",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:311,num:"11",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
-      {id:312,num:"12",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0}
-    ]},
-    {id:4,name:"Apartamentos",rooms:[
-      {id:401,num:"1",status:"libre",guest:"",rate:1600,units:1,mode:"Noche",paid:0},
-      {id:402,num:"2",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
-      {id:403,num:"3",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
-      {id:404,num:"4",status:"libre",guest:"",rate:1400,units:1,mode:"Noche",paid:0},
-      {id:405,num:"5",status:"libre",guest:"",rate:1500,units:1,mode:"Noche",paid:0},
-      {id:406,num:"6",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0}
-    ]}
-  ],
-  categories:["Bebidas","Despensa","Picadera","Otros"],
-  users:[],
-  bookings:[],movements:[],history:[]
-};
+    <div class="card" onclick="addProduct('One Pequeña', 150)">
+      <div class="card-top">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg>
+        </div>
+        <div class="card-status">
+          <span class="dot"></span>
+          <button class="edit-btn" onclick="event.stopPropagation(); alert('Editar producto')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="product-name">One Pequeña</div>
+      <div class="card-bottom">
+        <span class="price">RD$ 150</span>
+        <span class="add-badge">+</span>
+      </div>
+    </div>
 
-const I18N={
-  es:{
-    loginSub:"Ingresa tu usuario y PIN de 6 dígitos",
-    userLbl:"Usuario",
-    userPlaceholder:"Ej. Ale",
-    pinLbl:"PIN (6 dígitos)",
-    admin:"Admin",
-    operator:"Operador",
-    colmadero:"Colmadero",
-    enter:"Entrar",
-    logout:"Salir",
-    invalidUserOrPin:"Usuario o PIN de 6 dígitos incorrecto.",
-    pinSixDigits:"El PIN debe tener exactamente 6 dígitos.",
-    invalidLicense:"Licencia inactiva o credenciales no válidas.",
-    licenseDisabled:"Licencia desactivada.",
-    initRequired:"El administrador debe inicializar los datos antes del primer acceso.",
-    onlyAdminSave:"Solo el administrador puede guardar cambios.",
-    noAccessSection:"No tienes permiso para acceder a esta sección.",
-    notice:"Aviso",
-    colmado:"Colmado",
-    hoteles:"Hoteles",
-    caja:"Caja",
-    productsAndStock:"Productos y stock",
-    lowStockSub:"Stock bajo",
-    prodsShort:"prod.",
-    newBtn:"+ Nuevo",
-    roomsAndCal:"Habitaciones y calendario por habitación",
-    configure:"Configurar",
-    searchPlaceholder:"Buscar...",
-    freeAmountBtn:"+ Libre",
-    categoriesBtn:"Categorías",
-    allCat:"Todo",
-    sortDefault:"Orden",
-    sortNameAsc:"Nombre (A–Z)",
-    sortNameDesc:"Nombre (Z–A)",
-    sortPriceAsc:"Precio: menor a mayor",
-    sortPriceDesc:"Precio: mayor a menor",
-    sortAvailFirst:"Disponibles primero",
-    availableLbl:"Disponible",
-    unavailableLbl:"No disponible",
-    toggleAvailBtn:"Disp. / No",
-    editBtn:"Editar",
-    article:"artículo",
-    articles:"artículos",
-    clearBtn:"Vaciar",
-    eachUnit:"c/u",
-    cash:"Efectivo",
-    cardTransf:"Tarjeta / Transf",
-    cardTransfShort:"Tarj/Transf",
-    freeAmountTitle:"Monto Libre",
-    descPlaceholder:"Descripción...",
-    miscItem:"Artículo Varios",
-    addStockTitle:"Sumar Stock",
-    currentStock:"Stock actual",
-    unitsShort:"und.",
-    qtyToAdd:"Cantidad a sumar (+)",
-    saveStockBtn:"Guardar Stock",
-    catsTitle:"Categorías del Colmado",
-    newCat:"Nueva categoría",
-    catPlaceholder:"Ej. Lácteos",
-    addBtn:"Agregar",
-    deleteBtn:"Eliminar",
-    noCats:"No hay categorías configuradas.",
-    product:"producto",
-    products:"productos",
-    editProd:"Editar Producto",
-    newProd:"Nuevo Producto",
-    nameLbl:"Nombre",
-    salePriceLbl:"Precio de venta (RD$)",
-    availLbl:"Disponibilidad",
-    iconLbl:"Icono",
-    catLbl:"Categoría",
-    saveBtn:"Guardar",
-    usersTitle:"Usuarios y Permisos",
-    usersBtn:"Usuarios",
-    newUserTitle:"Agregar / Actualizar Usuario",
-    roleLbl:"Rol",
-    roleDescAdmin:"Admin • Acceso completo",
-    roleDescOperador:"Operador • Colmado, Hoteles y Caja Hoy",
-    roleDescColmadero:"Colmadero • Solo Colmado",
-    saveUserBtn:"Guardar Usuario",
-    noUsers:"Aún no hay usuarios personalizados. Agrega el primero arriba.",
-    userSaved:"Usuario guardado",
-    occupiedShort:"ocup.",
-    freePlural:"Libres",
-    occPlural:"Ocup.",
-    cleanPlural:"Limp.",
-    status_libre:"libre",
-    status_ocupada:"ocupada",
-    status_limpieza:"limpieza",
-    guestDefault:"Huésped",
-    owes:"Debe",
-    cleaningTap:"En limpieza • Tocar para habilitar",
-    availTap:"Disponible • Tocar para entrada",
-    rateLbl:"Tarifa",
-    todayLbl:"Hoy",
-    calShort:"Cal.",
-    resShort:"res.",
-    freeSingle:"Libre",
-    prevShort:"Ant.",
-    nextShort:"Sig.",
-    weekdays:["Lu","Ma","Mi","Ju","Vi","Sá","Do"],
-    months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
-    roomBookingsOf:"Reservas de",
-    tapDayToBook:"Toca cualquier día disponible (hoy o futuro) para agendar.",
-    bookTitle:"Reservar",
-    checkInLbl:"Entrada",
-    checkOutLbl:"Salida",
-    rateNightLbl:"Tarifa / noche",
-    depositTodayLbl:"Abono hoy",
-    methodLbl:"Método",
-    methodCash:"Efectivo",
-    methodCard:"Tarjeta / Transferencia",
-    saveBookingBtn:"Guardar Reserva",
-    backToCal:"← Volver al calendario",
-    errCheckoutAfter:"La fecha de salida debe ser posterior a la entrada.",
-    errNoPastDays:"No se pueden reservar días anteriores.",
-    errRoomOccupied:"Habitación ocupada en esa fecha.",
-    errOverlap:"Ya hay una reserva en esas fechas.",
-    nightsUnit:"noche/s",
-    totalLbl:"Total",
-    paidLbl:"Pagado",
-    pendingLbl:"Pendiente",
-    settled:"Saldado",
-    chargeCash:"Cobrar Efectivo",
-    chargeCard:"Cobrar Tarj/Transf",
-    deleteBooking:"Eliminar Reserva",
-    modalityLbl:"Modalidad",
-    byNight:"Por Noche",
-    byHour:"Por Hora / Rato",
-    quantityLbl:"Cantidad",
-    initialDeposit:"Abono inicial",
-    registerCheckIn:"Registrar Entrada",
-    roomInCleaning:"Habitación en limpieza.",
-    markAvailable:"Marcar Disponible",
-    paidDeposit:"Abonado",
-    checkOutCash:"Salida Efectivo",
-    checkOutCard:"Salida Tarj/Transf",
-    cashPaymentTitle:"Cobro en Efectivo",
-    receivedLbl:"Recibido (RD$)",
-    changeLbl:"Devuelta",
-    confirmPayment:"Confirmar Cobro",
-    configHotelsTitle:"Configurar Hoteles",
-    hotelNameLbl:"Nombre Hotel",
-    roomsRangeLbl:"Habitaciones (1–30)",
-    editRoomNames:"Editar nombres de habitaciones",
-    saveChanges:"Guardar Cambios",
-    roomsOf:"Habitaciones",
-    roomLbl:"Habitación",
-    saveNames:"Guardar nombres",
-    cuadreHoy:"Cuadre Hoy",
-    historial:"Historial",
-    totalToday:"Total Hoy",
-    copyCuadre:"Copiar Cuadre",
-    closeDay:"Cerrar Día",
-    backupJson:"Copia (.json)",
-    restoreBtn:"Restaurar",
-    movementsLbl:"Movimientos",
-    noMovsToday:"Sin movimientos hoy.",
-    noClosings:"Sin cierres guardados.",
-    cuadreCopied:"Cuadre copiado",
-    readyToPaste:"Resumen listo para pegar.",
-    cashSummaryTitle:"Resumen de caja",
-    closedAt:"Cerrado",
-    copySummary:"Copiar resumen",
-    deleteRecord:"Eliminar Registro",
-    restoreTitle:"Restaurar Copia",
-    pasteJson:"Pega el JSON",
-    loadData:"Cargar Datos",
-    invalidFormat:"Formato no válido.",
-    mode_Noche:"Noche",
-    mode_Hora:"Hora"
-  },
-  ht:{
-    loginSub:"Antre non itilizatè ak PIN 6 chif ou",
-    userLbl:"Itilizatè",
-    userPlaceholder:"Egz. Ale",
-    pinLbl:"PIN (6 chif)",
-    admin:"Admin",
-    operator:"Operatè",
-    colmadero:"Boutikye",
-    enter:"Antre",
-    logout:"Soti",
-    invalidUserOrPin:"Itilizatè oswa PIN 6 chif pa kòrèk.",
-    pinSixDigits:"PIN nan dwe gen 6 chif egzakteman.",
-    invalidLicense:"Lisans pa aktif oswa enfòmasyon yo pa bon.",
-    licenseDisabled:"Lisans dezaktive.",
-    initRequired:"Administratè a dwe prepare done yo anvan premye aksè.",
-    onlyAdminSave:"Se sèlman administratè a ki ka sove chanjman.",
-    noAccessSection:"Ou pa gen pèmisyon pou antre nan seksyon sa a.",
-    notice:"Avi",
-    colmado:"Boutik",
-    hoteles:"Otèl",
-    caja:"Kès",
-    productsAndStock:"Pwodwi ak estòk",
-    lowStockSub:"Estòk ba",
-    prodsShort:"pwod.",
-    newBtn:"+ Nouvo",
-    roomsAndCal:"Chanm ak kalandriye pou chak chanm",
-    configure:"Konfigire",
-    searchPlaceholder:"Chèche...",
-    freeAmountBtn:"+ Lib",
-    categoriesBtn:"Kategori",
-    allCat:"Tout",
-    sortDefault:"Lòd",
-    sortNameAsc:"Non (A–Z)",
-    sortNameDesc:"Non (Z–A)",
-    sortPriceAsc:"Pri: pi ba a pi wo",
-    sortPriceDesc:"Pri: pi wo a pi ba",
-    sortAvailFirst:"Disponib an premye",
-    availableLbl:"Disponib",
-    unavailableLbl:"Pa disponib",
-    toggleAvailBtn:"Disp. / Non",
-    editBtn:"Modifye",
-    article:"atik",
-    articles:"atik",
-    clearBtn:"Vide",
-    eachUnit:"chak",
-    cash:"Kach",
-    cardTransf:"Kat / Transfè",
-    cardTransfShort:"Kat/Transfè",
-    freeAmountTitle:"Montan Lib",
-    descPlaceholder:"Deskripsyon...",
-    miscItem:"Atik Divès",
-    addStockTitle:"Ajoute Estòk",
-    currentStock:"Estòk aktyèl",
-    unitsShort:"inite",
-    qtyToAdd:"Kantite pou ajoute (+)",
-    saveStockBtn:"Sove Estòk",
-    catsTitle:"Kategori Boutik la",
-    newCat:"Nouvo kategori",
-    catPlaceholder:"Egz. Lèt ak fwomaj",
-    addBtn:"Ajoute",
-    deleteBtn:"Efase",
-    noCats:"Pa gen kategori konfigire.",
-    product:"pwodwi",
-    products:"pwodwi",
-    editProd:"Modifye Pwodwi",
-    newProd:"Nouvo Pwodwi",
-    nameLbl:"Non",
-    salePriceLbl:"Pri vant (RD$)",
-    availLbl:"Disponibilite",
-    iconLbl:"Ikòn",
-    catLbl:"Kategori",
-    saveBtn:"Sove",
-    usersTitle:"Itilizatè ak Pèmisyon",
-    usersBtn:"Itilizatè",
-    newUserTitle:"Ajoute / Modifye Itilizatè",
-    roleLbl:"Wòl",
-    roleDescAdmin:"Admin • Aksè konplè",
-    roleDescOperador:"Operatè • Boutik, Otèl ak Kès Jodi a",
-    roleDescColmadero:"Boutikye • Boutik Sèlman",
-    saveUserBtn:"Sove Itilizatè",
-    noUsers:"Poko gen itilizatè pèsonalize. Ajoute premye a anwo a.",
-    userSaved:"Itilizatè sove",
-    occupiedShort:"okipe",
-    freePlural:"Lib",
-    occPlural:"Okipe",
-    cleanPlural:"Netwayaj",
-    status_libre:"lib",
-    status_ocupada:"okipe",
-    status_limpieza:"netwayaj",
-    guestDefault:"Kliyan",
-    owes:"Dwe",
-    cleaningTap:"Nan netwayaj • Peze pou libere",
-    availTap:"Disponib • Peze pou antre kliyan",
-    rateLbl:"Tarif",
-    todayLbl:"Jodi a",
-    calShort:"Kal.",
-    resShort:"rez.",
-    freeSingle:"Lib",
-    prevShort:"Anvan",
-    nextShort:"Suivan",
-    weekdays:["Le","Ma","Mè","Je","Va","Sa","Di"],
-    months:["janvye","fevriye","mas","avril","me","jen","jiyè","out","septanm","oktòb","novanm","desanm"],
-    roomBookingsOf:"Rezèvasyon pou",
-    tapDayToBook:"Peze nenpòt jou ki disponib (jodi a oswa pita) pou rezève.",
-    bookTitle:"Rezève",
-    checkInLbl:"Antre",
-    checkOutLbl:"Soti",
-    rateNightLbl:"Tarif / nwit",
-    depositTodayLbl:"Avans jodi a",
-    methodLbl:"Metòd",
-    methodCash:"Kach",
-    methodCard:"Kat / Transfè",
-    saveBookingBtn:"Sove Rezèvasyon",
-    backToCal:"← Tounen nan kalandriye",
-    errCheckoutAfter:"Dat soti a dwe apre dat antre a.",
-    errNoPastDays:"Ou pa ka rezève jou ki pase deja.",
-    errRoomOccupied:"Chanm nan okipe nan dat sa a.",
-    errOverlap:"Gen yon rezèvasyon deja nan dat sa yo.",
-    nightsUnit:"nwit",
-    totalLbl:"Total",
-    paidLbl:"Peye",
-    pendingLbl:"Rès pou peye",
-    settled:"Peye nèt",
-    chargeCash:"Kobre Kach",
-    chargeCard:"Kobre Kat/Transfè",
-    deleteBooking:"Efase Rezèvasyon",
-    modalityLbl:"Modalite",
-    byNight:"Pa Nwit",
-    byHour:"Pa Lè / Moman",
-    quantityLbl:"Kantite",
-    initialDeposit:"Premye avans",
-    registerCheckIn:"Anrejistre Antre",
-    roomInCleaning:"Chanm nan nan netwayaj.",
-    markAvailable:"Make Disponib",
-    paidDeposit:"Avanse",
-    checkOutCash:"Soti Kach",
-    checkOutCard:"Soti Kat/Transfè",
-    cashPaymentTitle:"Peman Kach",
-    receivedLbl:"Kòb Resevwa (RD$)",
-    changeLbl:"Monnen",
-    confirmPayment:"Konfime Peman",
-    configHotelsTitle:"Konfigire Otèl",
-    hotelNameLbl:"Non Otèl",
-    roomsRangeLbl:"Chanm (1–30)",
-    editRoomNames:"Modifye non chanm yo",
-    saveChanges:"Sove Chanjman",
-    roomsOf:"Chanm yo",
-    roomLbl:"Chanm",
-    saveNames:"Sove non yo",
-    cuadreHoy:"Kès Jodi a",
-    historial:"Istorik",
-    totalToday:"Total Jodi a",
-    copyCuadre:"Kopye Rapò Kès",
-    closeDay:"Fèmen Jounen",
-    backupJson:"Kopi (.json)",
-    restoreBtn:"Restore",
-    movementsLbl:"Mouvman",
-    noMovsToday:"Pa gen mouvman jodi a.",
-    noClosings:"Pa gen fèmti sove.",
-    cuadreCopied:"Rapò kopye",
-    readyToPaste:"Rezime a prè pou kole.",
-    cashSummaryTitle:"Rezime kès",
-    closedAt:"Fèmen",
-    copySummary:"Kopye rezime",
-    deleteRecord:"Efase Dosye",
-    restoreTitle:"Restore Kopi",
-    pasteJson:"Kole JSON la",
-    loadData:"Chaje Done",
-    invalidFormat:"Fòma a pa bon.",
-    mode_Noche:"Nwit",
-    mode_Hora:"Lè"
-  }
-};
+    <div class="card" onclick="addProduct('Refresco Kola Real', 35)">
+      <div class="card-top">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8l1.5 12h9L18 8H6z"/><path d="M5 8h14"/><path d="M12 2v6"/></svg>
+        </div>
+        <div class="card-status">
+          <span class="dot"></span>
+          <button class="edit-btn" onclick="event.stopPropagation(); alert('Editar producto')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="product-name">Refresco Kola Real</div>
+      <div class="card-bottom">
+        <span class="price">RD$ 35</span>
+        <span class="add-badge">+</span>
+      </div>
+    </div>
 
-let currentLang=(()=>{try{return localStorage.getItem("hcm_lang")==="ht"?"ht":"es"}catch{return"es"}})();
-const t=k=>(I18N[currentLang]&&I18N[currentLang][k])||I18N.es[k]||k;
-const trStatus=st=>t("status_"+st)||st;
-const trMode=m=>t("mode_"+m)||m;
-const trMethod=m=>m==="Efectivo"?t("cash"):t("cardTransfShort");
-const trRole=r=>r==="admin"?t("admin"):(r==="colmadero"?t("colmadero"):t("operator"));
-const unitShortLabel=hotel=>hotel&&hotel.id===4?"Apt.":"Hab.";
+  </main>
 
-function applyStaticTranslations(){
-  document.documentElement.lang=currentLang;
-  document.querySelectorAll(".lang-opt").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===currentLang));
-  const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
-  setTxt("loginSub",t("loginSub"));
-  setTxt("loginUserLbl",t("userLbl"));
-  setTxt("loginPinLbl",t("pinLbl"));
-  const uInp=document.getElementById("loginUser");
-  if(uInp)uInp.placeholder=t("userPlaceholder");
-  setTxt("loginSubmit",t("enter"));
-  setTxt("logoutBtn",t("logout"));
-  const sInp=document.getElementById("searchInput");
-  if(sInp)sInp.placeholder=t("searchPlaceholder");
-  const sortEl=document.getElementById("sortSelect");
-  if(sortEl){
-    const curVal=sortEl.value||sortMode||"default";
-    sortEl.innerHTML=`<option value="default">${escapeHtml(t("sortDefault"))}</option><option value="name_asc">${escapeHtml(t("sortNameAsc"))}</option><option value="name_desc">${escapeHtml(t("sortNameDesc"))}</option><option value="price_asc">${escapeHtml(t("sortPriceAsc"))}</option><option value="price_desc">${escapeHtml(t("sortPriceDesc"))}</option><option value="avail_first">${escapeHtml(t("sortAvailFirst"))}</option>`;
-    sortEl.value=curVal;
-  }
-  setTxt("libreBtn",t("freeAmountBtn"));
-  setTxt("manageCatsBtn",t("categoriesBtn"));
-  setTxt("clearCartBtn",t("clearBtn"));
-  setTxt("cartCashBtn",t("cash"));
-  setTxt("cartCardBtn",t("cardTransf"));
-  setTxt("subTabHoy",t("cuadreHoy"));
-  setTxt("subTabHist",t("historial"));
-  setTxt("copyCuadreBtn",t("copyCuadre"));
-  setTxt("closeDayBtn",t("closeDay"));
-  setTxt("usersMgmtBtn",t("usersBtn"));
-  setTxt("backupBtn",t("backupJson"));
-  setTxt("restoreBtn",t("restoreBtn"));
-  setTxt("navColmado",t("colmado"));
-  setTxt("navHoteles",t("hoteles"));
-  setTxt("navCaja",t("caja"));
-}
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Colmado</span>
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
+      <span>Hoteles</span>
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+      <span>Caja</span>
+    </a>
+  </nav>
 
-function setLang(lang){
-  currentLang=lang==="ht"?"ht":"es";
-  try{localStorage.setItem("hcm_lang",currentLang)}catch{}
-  applyStaticTranslations();
-  if(state)switchView(currentView);
-}
-
-let state=null,currentRole=null,currentUserName="",supabaseSession=null,currentView="colmado",selectedCat="Todo",sortMode="default",cart=[],cartExpanded=false,activeHotelIdx=0,roomCalCtx=null,cajaAreaFilter="ALL",libreBuffer="",licenseCheckTimer=null,licenseCheckPending=false;
-
-const clone=v=>JSON.parse(JSON.stringify(v));
-const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const isAdmin=()=>currentRole==="admin";
-const isColmadero=()=>currentRole==="colmadero";
-const fmt=n=>"RD$ "+Number(n||0).toLocaleString("es-DO");
-const nowStr=()=>new Date().toLocaleTimeString("es-DO",{hour:"2-digit",minute:"2-digit"});
-const todayDateStr=()=>new Date().toLocaleDateString(currentLang==="ht"?"fr-HT":"es-DO",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
-const todayIso=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-const dateStrFromParts=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-const addDaysIso=(ds,days)=>{const[y,m,d]=ds.split("-").map(Number);const dt=new Date(y,m-1,d+days);return dateStrFromParts(dt.getFullYear(),dt.getMonth(),dt.getDate())};
-
-function syncHotelsWithDefaults(savedHotels){
-  const defs=DEFAULT_STATE.hotels;
-  if(!Array.isArray(savedHotels)||!savedHotels.length)return clone(defs);
-  const byId={},byName={};
-  savedHotels.forEach(h=>{
-    if(h&&h.id!=null)byId[String(h.id)]=h;
-    if(h&&h.name)byName[String(h.name).trim().toLowerCase()]=h;
-  });
-  const merged=defs.map(def=>{
-    const ex=byId[String(def.id)]||byName[def.name.toLowerCase()];
-    if(!ex)return clone(def);
-    const exRooms=Array.isArray(ex.rooms)?ex.rooms:[];
-    const rooms=def.rooms.map(dr=>{
-      const match=exRooms.find(r=>String(r.num)===String(dr.num));
-      if(!match)return clone(dr);
-      const isFree=match.status==="libre"||!match.guest;
-      return{...clone(dr),...match,rate:isFree?dr.rate:(match.rate||dr.rate)};
-    });
-    return{...clone(def),...ex,name:ex.name||def.name,rooms};
-  });
-  savedHotels.forEach(h=>{
-    if(!h)return;
-    const exists=merged.some(m=>String(m.id)===String(h.id)||m.name.toLowerCase()===String(h.name||"").trim().toLowerCase());
-    if(!exists)merged.push(clone(h));
-  });
-  return merged;
-}
-
-function mergeServerState(saved,prev){
-  const base=saved&&typeof saved==="object"?saved:{};
-  const fallbackCats=prev?.categories||DEFAULT_STATE.categories;
-  const mergedCats=Array.isArray(base.categories)&&base.categories.length?base.categories:fallbackCats;
-  return{
-    products:Array.isArray(base.products)?base.products:(prev?.products||clone(DEFAULT_STATE.products)),
-    categories:mergedCats,
-    users:Array.isArray(base.users)?base.users:(prev?.users||[]),
-    hotels:syncHotelsWithDefaults(base.hotels),
-    bookings:Array.isArray(base.bookings)?base.bookings:(prev?.bookings||[]),
-    movements:Array.isArray(base.movements)?base.movements:(prev?.movements||[]),
-    history:Array.isArray(base.history)?base.history:(prev?.history||[]),
-    ...(Number.isInteger(base.revision)?{revision:base.revision}:(Number.isInteger(prev?.revision)?{revision:prev.revision}:{}))
-  };
-}
-const cleanState=v=>{
-  const c=clone(v);delete c.auth;
-  return{products:c.products,categories:c.categories||clone(DEFAULT_STATE.categories),users:c.users||[],hotels:c.hotels,bookings:c.bookings||[],movements:c.movements||[],history:c.history||[],...(Number.isInteger(c.revision)?{revision:c.revision}:{})};
-};
-
-async function supabaseRequest(path,{method="GET",body=null,useAuth=true,retry=true}={}){
-  const headers={"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"};
-  if(useAuth&&supabaseSession?.access_token)headers.Authorization=`Bearer ${supabaseSession.access_token}`;
-  const res=await fetch(SUPABASE_URL+path,{method,headers,body:body===null?undefined:JSON.stringify(body)});
-  const text=await res.text();
-  let data=null;
-  if(text){try{data=JSON.parse(text)}catch{data={message:text}}}
-  if(res.status===401&&useAuth&&retry&&supabaseSession?.refresh_token){
-    supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:supabaseSession.refresh_token},useAuth:false,retry:false});
-    return supabaseRequest(path,{method,body,useAuth,retry:false});
-  }
-  if(!res.ok){const err=new Error(data?.message||data?.msg||`Error (${res.status}).`);err.code=data?.code||data?.error_code||"";throw err}
-  return data;
-}
-const appRpc=(name,params={})=>supabaseRequest(`/rest/v1/rpc/${name}`,{method:"POST",body:params});
-
-async function loadBusinessState(){
-  try{
-    const saved=await appRpc("app_load_state");
-    return mergeServerState(saved,null);
-  }catch(err){
-    if(err.code!=="P0002"&&!err.message.includes("not been initialized"))throw err;
-    if(!isAdmin())throw new Error(t("initRequired"));
-    const saved=await appRpc("app_initialize_state",{p_state:cleanState(DEFAULT_STATE)});
-    return mergeServerState(saved,DEFAULT_STATE);
-  }
-}
-
-function applyRoleNavigationRules(){
-  const nav=document.getElementById("bottomNav");
-  if(isColmadero()){
-    document.body.classList.add("colmadero-mode");
-    if(nav)nav.classList.add("hidden");
-  }else{
-    document.body.classList.remove("colmadero-mode");
-    if(nav)nav.classList.remove("hidden");
-  }
-}
-
-async function submitCredentials(e){
-  e.preventDefault();
-  const rawUser=document.getElementById("loginUser").value.trim();
-  const pin=document.getElementById("loginPin").value.trim();
-  const btn=document.getElementById("loginSubmit");
-  const errEl=document.getElementById("loginError");
-  errEl.textContent="";
-  if(!rawUser||!/^[0-9]{6}$/.test(pin)){
-    errEl.textContent=t("pinSixDigits");
-    return;
-  }
-  btn.disabled=true;
-  try{
-    // 1. Primary path: custom RPC app_login_user(p_username, p_pin) returning {role, username, auth_role, auth_secret}
-    let resolvedRole=null,resolvedName=rawUser,authRoleKey=null,authSecret=pin;
-    try{
-      const loginInfo=await appRpc("app_login_user",{p_username:rawUser,p_pin:pin});
-      if(loginInfo&&loginInfo.role){
-        resolvedRole=loginInfo.role;
-        resolvedName=loginInfo.username||rawUser;
-        authRoleKey=loginInfo.auth_role||loginInfo.role;
-        authSecret=loginInfo.auth_secret||pin;
-      }
-    }catch(rpcErr){
-      // Fallback if app_login_user RPC is not yet installed: match built-in role aliases ("Admin", "Operador", "Colmadero") directly against Supabase Auth
-      const norm=rawUser.toLowerCase();
-      if(norm==="admin"||norm==="administrador")authRoleKey="admin";
-      else if(norm==="operador"||norm==="operator"||norm==="empleado")authRoleKey="empleado";
-      else if(norm==="colmadero"||norm==="boutikye")authRoleKey="colmadero";
-      else throw new Error(t("invalidUserOrPin"));
-      resolvedRole=authRoleKey;
-      resolvedName=rawUser;
+  <script>
+    function addProduct(name, price) {
+      console.log('Agregado:', name, 'RD$' + price);
     }
+  </script>
 
-    const cred=ROLE_AUTH[authRoleKey];
-    if(!cred)throw new Error(t("invalidUserOrPin"));
-    supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=password",{method:"POST",body:{email:cred.email,password:cred.prefix+authSecret},useAuth:false});
-    const dbRole=await appRpc("app_current_role");
-    if(!dbRole)throw new Error(t("invalidLicense"));
-    currentRole=resolvedRole||dbRole;
-    currentUserName=resolvedName;
-    state=await loadBusinessState();
-    document.getElementById("loginScreen").style.display="none";
-    applyRoleNavigationRules();
-    if(licenseCheckTimer)clearInterval(licenseCheckTimer);
-    licenseCheckTimer=setInterval(checkAppLicense,15000);
-    switchView("colmado");
-  }catch(err){
-    supabaseSession=null;currentRole=null;currentUserName="";state=null;
-    errEl.textContent=err.code==="invalid_credentials"?t("invalidUserOrPin"):err.message;
-  }finally{document.getElementById("loginPin").value="";btn.disabled=false}
-}
-
-async function checkAppLicense(){
-  if(!supabaseSession||!currentRole||licenseCheckPending)return;
-  licenseCheckPending=true;
-  try{
-    const role=await appRpc("app_current_role");
-    if(!role){
-      clearInterval(licenseCheckTimer);licenseCheckTimer=null;
-      supabaseSession=null;currentRole=null;currentUserName="";state=null;cart=[];
-      closeModal();
-      document.getElementById("loginScreen").style.display="flex";
-      document.getElementById("loginError").textContent=t("licenseDisabled");
-    }
-  }catch{}finally{licenseCheckPending=false}
-}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAppLicense()});
-async function cerrarSesion(){
-  if(supabaseSession?.access_token){try{await supabaseRequest("/auth/v1/logout",{method:"POST"})}catch{}}
-  if(licenseCheckTimer)clearInterval(licenseCheckTimer);
-  window.location.reload();
-}
-
-function openModal(html){document.getElementById("modalContent").innerHTML=html;document.getElementById("modalBg").classList.add("open")}
-function closeModal(){roomCalCtx=null;document.getElementById("modalBg").classList.remove("open")}
-function showApiError(err){openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("notice"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:#fca5a5">${escapeHtml(err.message)}</p>`)}
-
-function renderCurrentView(){
-  if(!state)return;
-  if(currentView==="colmado")renderProducts();
-  else if(currentView==="hoteles"){
-    renderHotels();
-    if(roomCalCtx)renderSingleRoomCalendar();
-  }else renderCaja();
-}
-
-async function guardarDatos(){
-  if(!isAdmin()){showApiError(new Error(t("onlyAdminSave")));return false}
-  const snapshot=clone(state);
-  try{
-    const saved=await appRpc("app_save_admin_state",{p_state:cleanState(state)});
-    state=mergeServerState(saved,snapshot);
-    return true;
-  }catch(err){
-    try{state=mergeServerState(await appRpc("app_load_state"),snapshot);renderCurrentView()}
-    catch{state=snapshot}
-    showApiError(err);return false;
-  }
-}
-
-async function applyServerMutation(name,params,onSuccess){
-  const snapshot=clone(state);
-  try{
-    const saved=await appRpc(name,params);
-    state=mergeServerState(saved,snapshot);
-    // Tag the latest movement with the active user's name if created
-    if(currentUserName&&Array.isArray(state.movements)&&state.movements.length){
-      const latest=state.movements[0];
-      if(latest&&(!latest.user||latest.user==="Operador"||latest.user==="Admin"||latest.user==="Colmadero")){
-        latest.user=currentUserName;
-      }
-    }
-    if(onSuccess)onSuccess();
-    renderCurrentView();
-    return true;
-  }catch(err){showApiError(err);return false}
-}
-
-function switchView(view){
-  if(isColmadero()&&view!=="colmado"){
-    view="colmado";
-  }
-  currentView=view;
-  applyStaticTranslations();
-  applyRoleNavigationRules();
-  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-  document.getElementById("view-"+view).classList.add("active");
-  document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.tab===view));
-  const titleEl=document.getElementById("headerTitle"),subEl=document.getElementById("headerSub"),rightEl=document.getElementById("headerRight");
-  const userTag=currentUserName?`${currentUserName} (${trRole(currentRole)})`:trRole(currentRole);
-
-  if(view==="colmado"){
-    titleEl.textContent=t("colmado");
-    subEl.textContent=`${t("colmado")} • ${userTag}`;
-    rightEl.innerHTML=isAdmin()?`<button class="pill-btn primary" type="button" onclick="openProductModal()">${escapeHtml(t("newBtn"))}</button>`:`<span class="role-badge">${escapeHtml(userTag)}</span>`;
-    renderProducts();
-  }else if(view==="hoteles"){
-    titleEl.textContent=t("hoteles");
-    subEl.textContent=`${t("roomsAndCal")} • ${userTag}`;
-    rightEl.innerHTML=isAdmin()?`<button class="pill-btn" type="button" onclick="openHotelConfigModal()">${escapeHtml(t("configure"))}</button>`:`<span class="role-badge">${escapeHtml(userTag)}</span>`;
-    renderHotels();
-  }else{
-    titleEl.textContent=t("caja");
-    subEl.textContent=`${todayDateStr()} • ${userTag}`;
-    rightEl.innerHTML=isAdmin()?`<button class="pill-btn" type="button" onclick="openUsersModal()">👤 ${escapeHtml(t("usersBtn"))}</button>`:`<span class="role-badge">${escapeHtml(userTag)}</span>`;
-    renderCaja();
-  }
-}
-
-/* GESTIÓN DE USUARIOS (SOLO ADMIN) */
-function openUsersModal(){
-  if(!isAdmin())return;
-  const users=Array.isArray(state.users)?state.users:[];
-  const rows=users.length
-    ? users.map((u,idx)=>{
-        const rClass=u.role==="admin"?"rp-admin":(u.role==="colmadero"?"rp-colmadero":"rp-empleado");
-        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="display:flex;align-items:center;gap:6px"><span style="font-weight:900;font-size:14px">${escapeHtml(u.username)}</span><span class="role-pill ${rClass}">${escapeHtml(trRole(u.role))}</span></div><div style="font-size:11px;color:var(--muted);margin-top:3px">PIN: ${escapeHtml(u.pin)}</div></div><div style="display:flex;gap:6px"><button class="pill-btn" type="button" onclick="editUserForm(${idx})">${escapeHtml(t("editBtn"))}</button><button class="pill-btn danger-soft" type="button" onclick="deleteUser(${idx})">${escapeHtml(t("deleteBtn"))}</button></div></div>`;
-      }).join("")
-    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:12px">${escapeHtml(t("noUsers"))}</div>`;
-
-  openModal(`<div class="modal-head"><div class="modal-title">👤 ${escapeHtml(t("usersTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card" style="border-color:rgba(16,185,129,.35)"><div style="font-size:12px;font-weight:900;color:var(--green);margin-bottom:4px">${escapeHtml(t("newUserTitle"))}</div><label class="field-lbl">${escapeHtml(t("userLbl"))}</label><input type="text" id="usrNameInput" class="input-box" placeholder="${escapeHtml(t("userPlaceholder"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("pinLbl"))}</label><input type="text" id="usrPinInput" class="input-box" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></div><div><label class="field-lbl">${escapeHtml(t("roleLbl"))}</label><select id="usrRoleInput" class="input-box"><option value="colmadero">${escapeHtml(t("colmadero"))}</option><option value="empleado">${escapeHtml(t("operator"))}</option><option value="admin">${escapeHtml(t("admin"))}</option></select></div></div><div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4">• ${escapeHtml(t("roleDescColmadero"))}<br>• ${escapeHtml(t("roleDescOperador"))}<br>• ${escapeHtml(t("roleDescAdmin"))}</div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:12px;margin-bottom:0" onclick="saveUser()">${escapeHtml(t("saveUserBtn"))}</button></div><div class="field-lbl">${escapeHtml(t("usersTitle"))} (${users.length})</div>${rows}`);
-}
-
-function editUserForm(idx){
-  if(!isAdmin())return;
-  const u=state.users[idx];if(!u)return;
-  const nEl=document.getElementById("usrNameInput");
-  const pEl=document.getElementById("usrPinInput");
-  const rEl=document.getElementById("usrRoleInput");
-  if(nEl)nEl.value=u.username;
-  if(pEl)pEl.value=u.pin;
-  if(rEl)rEl.value=u.role;
-  if(nEl)nEl.focus();
-}
-
-async function saveUser(){
-  if(!isAdmin())return;
-  const username=document.getElementById("usrNameInput")?.value.trim();
-  const pin=document.getElementById("usrPinInput")?.value.trim();
-  const role=document.getElementById("usrRoleInput")?.value||"colmadero";
-  if(!username||!/^[0-9]{6}$/.test(pin)){
-    showApiError(new Error(t("pinSixDigits")));
-    return;
-  }
-  if(!Array.isArray(state.users))state.users=[];
-  const existingIdx=state.users.findIndex(u=>u.username.toLowerCase()===username.toLowerCase());
-  const record={id:existingIdx>=0?state.users[existingIdx].id:"usr_"+Date.now(),username,pin,role,active:true};
-  if(existingIdx>=0)state.users[existingIdx]=record;
-  else state.users.push(record);
-  if(await guardarDatos()){
-    // Sync user to backend table if RPC exists
-    try{await appRpc("app_upsert_user",{p_username:username,p_pin:pin,p_role:role})}catch{}
-    openUsersModal();
-  }
-}
-
-async function deleteUser(idx){
-  if(!isAdmin()||!Array.isArray(state.users))return;
-  const removed=state.users[idx];
-  state.users.splice(idx,1);
-  if(await guardarDatos()){
-    if(removed?.username){try{await appRpc("app_delete_user",{p_username:removed.username})}catch{}}
-    openUsersModal();
-  }
-}
-
-/* COLMADO + DISPONIBILIDAD + ORDENAMIENTO */
-const getCategories=()=>{
-  const saved=Array.isArray(state?.categories)&&state.categories.length?state.categories:[];
-  const fromProds=(state?.products||[]).map(p=>p.cat).filter(Boolean);
-  return[...new Set([...saved,...fromProds])];
-};
-const isAvailable=p=>{
-  if(typeof p?.available==="boolean")return p.available;
-  if(typeof p?.stock==="number")return p.stock>0;
-  return true;
-};
-function setSortMode(mode){
-  sortMode=mode||"default";
-  renderProducts();
-}
-function sortProductList(items){
-  if(sortMode==="default")return[...items];
-  const arr=[...items];
-  if(sortMode==="name_asc")return arr.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),undefined,{sensitivity:"base"}));
-  if(sortMode==="name_desc")return arr.sort((a,b)=>String(b.name||"").localeCompare(String(a.name||""),undefined,{sensitivity:"base"}));
-  if(sortMode==="price_asc")return arr.sort((a,b)=>Number(a.price||0)-Number(b.price||0));
-  if(sortMode==="price_desc")return arr.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
-  if(sortMode==="avail_first")return arr.sort((a,b)=>(isAvailable(b)?1:0)-(isAvailable(a)?1:0));
-  return arr;
-}
-function selectCategory(cat){
-  selectedCat=cat;
-  renderProducts();
-}
-function renderProdCard(p){
-  const inCart=cart.find(i=>i.id===p.id),avail=isAvailable(p);
-  const availBadge=`<span class="avail-tag ${avail?"yes":"no"}">${escapeHtml(avail?t("availableLbl"):t("unavailableLbl"))}</span>`;
-  const topRight=inCart?`<span class="prod-badge">×${inCart.qty}</span>`:availBadge;
-  const adminControls=isAdmin()
-    ? `<div class="prod-actions"><button class="mini-btn stock-add" type="button" onclick="toggleProductAvailability(${Number(p.id)})">${escapeHtml(t("toggleAvailBtn"))}</button><button class="mini-btn edit-btn" type="button" onclick="openProductModal(${Number(p.id)})">${escapeHtml(t("editBtn"))}</button></div>`
-    : "";
-  return`<div class="prod-card ${avail?"":"out-stock"} ${inCart?"in-cart-card":""}"><button class="prod-tap-area" type="button" onclick="addToCart(${Number(p.id)})"><div class="prod-top"><span class="prod-emoji">${escapeHtml(p.emoji||"📦")}</span>${topRight}</div><div class="prod-cat-sub">${escapeHtml(p.cat||"General")}</div><div class="prod-name">${escapeHtml(p.name)}</div><div class="prod-price-row"><span class="prod-price">${fmt(p.price)}</span><span class="prod-tap-plus">+</span></div></button>${adminControls}</div>`;
-}
-function renderProducts(){
-  const catBtn=document.getElementById("manageCatsBtn");
-  if(catBtn)catBtn.style.display=isAdmin()?"inline-flex":"none";
-  const sortEl=document.getElementById("sortSelect");
-  if(sortEl&&sortEl.value!==sortMode)sortEl.value=sortMode;
-  const baseCats=getCategories();
-  const cats=["Todo",...baseCats];
-  if(selectedCat!=="Todo"&&!cats.includes(selectedCat))selectedCat="Todo";
-  document.getElementById("catBar").innerHTML=cats.map(c=>{
-    const encoded=encodeURIComponent(c);
-    const label=c==="Todo"?t("allCat"):c;
-    return`<button class="cat-chip ${selectedCat===c?"active":""}" type="button" onclick="selectCategory(decodeURIComponent('${encoded}'))">${escapeHtml(label)}</button>`;
-  }).join("");
-  const q=document.getElementById("searchInput").value.trim().toLowerCase();
-  const filtered=sortProductList(state.products.filter(p=>(selectedCat==="Todo"||(p.cat||"General")===selectedCat)&&p.name.toLowerCase().includes(q)));
-  const gridEl=document.getElementById("prodGrid");
-  if(selectedCat!=="Todo"||q){
-    gridEl.innerHTML=`<div class="prod-grid">${filtered.map(renderProdCard).join("")}</div>`;
-  }else{
-    const groups=[...new Set([...baseCats,...filtered.map(p=>p.cat||"General")])];
-    gridEl.innerHTML=groups.map(cat=>{
-      const items=sortProductList(filtered.filter(p=>(p.cat||"General")===cat));
-      if(!items.length)return"";
-      return`<div class="cat-section"><div class="cat-heading">${escapeHtml(cat)}</div><div class="prod-grid">${items.map(renderProdCard).join("")}</div></div>`;
-    }).join("");
-  }
-  renderCartBar();
-}
-function addToCart(id){
-  const p=state.products.find(x=>x.id===id);
-  if(!p||!isAvailable(p))return;
-  const existing=cart.find(i=>i.id===id);
-  if(existing)existing.qty++;
-  else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
-  renderProducts();
-}
-function updateCartQty(idx,delta){
-  const item=cart[idx];
-  if(!item)return;
-  const next=item.qty+delta;
-  item.qty=next;
-  if(item.qty<=0)cart.splice(idx,1);
-  renderProducts();
-}
-function clearCart(){cart=[];cartExpanded=false;renderProducts()}
-function toggleCartList(){cartExpanded=!cartExpanded;renderCartBar()}
-const cartTotalAmount=()=>cart.reduce((s,i)=>s+i.price*i.qty,0);
-function renderCartBar(){
-  const bar=document.getElementById("cartBar");
-  if(!cart.length){bar.style.display="none";return}
-  bar.style.display="block";
-  const count=cart.reduce((s,i)=>s+i.qty,0);
-  document.getElementById("cartCount").textContent=`${count} ${count>1?t("articles"):t("article")} ${cartExpanded?"▼":"▲"}`;
-  document.getElementById("cartTotal").textContent=fmt(cartTotalAmount());
-  const list=document.getElementById("cartItemsList");
-  list.classList.toggle("open",cartExpanded);
-  list.innerHTML=cart.map((item,idx)=>`<div class="cart-row"><div><div style="font-weight:700">${escapeHtml(item.name)}</div><div style="font-size:11px;color:var(--muted)">${fmt(item.price)} ${escapeHtml(t("eachUnit"))}</div></div><div class="qty-ctrl"><button class="qty-btn" type="button" onclick="updateCartQty(${idx},-1)">-</button><span style="font-weight:800;min-width:18px;text-align:center">${item.qty}</span><button class="qty-btn" type="button" onclick="updateCartQty(${idx},1)">+</button></div></div>`).join("");
-}
-function openLibreModal(){
-  libreBuffer="";
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("freeAmountTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><input type="text" id="libreDesc" class="input-box" placeholder="${escapeHtml(t("descPlaceholder"))}" style="margin-bottom:10px"><div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:right;font-size:28px;font-weight:900;color:var(--green)" id="libreDisplay">RD$ 0</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,"C",0,"OK"].map(k=>`<button class="key-btn" type="button" style="${k==="OK"?"background:var(--green);color:var(--green-ink)":""}" onclick="pressLibreKey('${k}')">${k}</button>`).join("")}</div>`);
-}
-function pressLibreKey(k){
-  if(k==="C")libreBuffer="";
-  else if(k==="OK"){
-    const val=parseInt(libreBuffer||"0",10);
-    if(val>0){const desc=document.getElementById("libreDesc").value.trim()||t("miscItem");cart.push({id:"libre_"+Date.now(),name:desc,price:val,qty:1});closeModal();renderProducts()}
-    return;
-  }else if(libreBuffer.length<7)libreBuffer+=k;
-  document.getElementById("libreDisplay").textContent=fmt(parseInt(libreBuffer||"0",10));
-}
-async function registrarVenta(method){
-  if(!cart.length)return;
-  const items=cart.map(i=>({id:String(i.id),name:i.name,price:i.price,qty:i.qty}));
-  await applyServerMutation("app_record_sale",{p_items:items,p_method:method},()=>{clearCart();closeModal()});
-}
-
-async function toggleProductAvailability(id){
-  if(!isAdmin())return;
-  const p=state.products.find(x=>x.id===id);if(!p)return;
-  const nextAvail=!isAvailable(p);
-  p.available=nextAvail;
-  if(typeof p.stock==="number")p.stock=nextAvail?Math.max(1,p.stock):0;
-  if(await guardarDatos())renderProducts();
-}
-function openCategoriesModal(){
-  if(!isAdmin())return;
-  const cats=getCategories();
-  const rows=cats.length
-    ? cats.map(c=>{
-        const count=state.products.filter(p=>(p.cat||"General")===c).length;
-        const enc=encodeURIComponent(c);
-        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-weight:800;font-size:14px">${escapeHtml(c)}</div><div style="font-size:11px;color:var(--muted)">${count} ${escapeHtml(count===1?t("product"):t("products"))}</div></div><button class="pill-btn danger-soft" type="button" onclick="removeCategory(decodeURIComponent('${enc}'))">${escapeHtml(t("deleteBtn"))}</button></div>`;
-      }).join("")
-    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">${escapeHtml(t("noCats"))}</div>`;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("catsTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl" style="margin-top:0">${escapeHtml(t("newCat"))}</label><div style="display:flex;gap:8px;margin-bottom:12px"><input type="text" id="newCatName" class="input-box" placeholder="${escapeHtml(t("catPlaceholder"))}"><button class="pill-btn primary" type="button" onclick="addCategory()">${escapeHtml(t("addBtn"))}</button></div>${rows}`);
-}
-async function addCategory(){
-  if(!isAdmin())return;
-  const input=document.getElementById("newCatName");
-  const name=input?.value.trim();
-  if(!name)return;
-  const next=[...new Set([...getCategories(),name])];
-  state.categories=next;
-  if(await guardarDatos())openCategoriesModal();
-}
-async function removeCategory(catName){
-  if(!isAdmin())return;
-  const remaining=getCategories().filter(c=>c!==catName);
-  const fallback=remaining[0]||"General";
-  state.categories=remaining;
-  state.products.forEach(p=>{if((p.cat||"General")===catName)p.cat=fallback});
-  if(selectedCat===catName)selectedCat="Todo";
-  if(await guardarDatos()){renderProducts();openCategoriesModal()}
-}
-function openProductModal(id=null){
-  if(!isAdmin())return;
-  const prod=id?state.products.find(p=>p.id===id):null;
-  const cats=getCategories();
-  const options=cats.length?cats:["General"];
-  const avail=prod?isAvailable(prod):true;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(prod?t("editProd"):t("newProd"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("nameLbl"))}</label><input type="text" id="pName" class="input-box" value="${prod?escapeHtml(prod.name):""}"><div style="display:grid;grid-template-columns:1fr 80px;gap:8px"><div><label class="field-lbl">${escapeHtml(t("salePriceLbl"))}</label><input type="number" id="pPrice" class="input-box" value="${prod?prod.price:""}"></div><div><label class="field-lbl">${escapeHtml(t("iconLbl"))}</label><input type="text" id="pEmoji" class="input-box" value="${prod?escapeHtml(prod.emoji):"📦"}" style="text-align:center"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("catLbl"))}</label><select id="pCat" class="input-box">${options.map(c=>`<option value="${escapeHtml(c)}" ${prod&&prod.cat===c?"selected":""}>${escapeHtml(c)}</option>`).join("")}</select></div><div><label class="field-lbl">${escapeHtml(t("availLbl"))}</label><select id="pAvail" class="input-box"><option value="1" ${avail?"selected":""}>${escapeHtml(t("availableLbl"))}</option><option value="0" ${!avail?"selected":""}>${escapeHtml(t("unavailableLbl"))}</option></select></div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:16px" onclick="saveProduct(${id||"null"})">${escapeHtml(t("saveBtn"))}</button>${prod?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteProduct(${Number(prod.id)})">${escapeHtml(t("deleteBtn"))}</button>`:""}`);
-}
-async function saveProduct(id){
-  if(!isAdmin())return;
-  const name=document.getElementById("pName").value.trim(),price=parseFloat(document.getElementById("pPrice").value),emoji=document.getElementById("pEmoji").value.trim()||"📦",cat=document.getElementById("pCat").value,available=document.getElementById("pAvail").value==="1";
-  if(!name||isNaN(price)||price<=0)return;
-  if(id){const p=state.products.find(x=>x.id===id);if(p)Object.assign(p,{name,price,emoji,cat,available})}
-  else state.products.push({id:Date.now(),name,price,emoji,cat,available});
-  if(await guardarDatos()){closeModal();renderCurrentView()}
-}
-async function deleteProduct(id){
-  if(!isAdmin())return;
-  state.products=state.products.filter(p=>p.id!==id);
-  if(await guardarDatos()){closeModal();renderCurrentView()}
-}
-
-/* HOTELES + CALENDARIO PER SINGOLA STANZA */
-const extractRoomNum=desc=>(String(desc||"").match(/Hab\.?\s*([A-Za-z0-9-]+)/i)||[])[1]||"General";
-const roomTotal=r=>(r.rate||0)*(r.units||1);
-
-function getHotelTodayStats(hotelName){
-  let total=0;const byRoom={};
-  (state.movements||[]).forEach(m=>{
-    if(m.area===hotelName){
-      total+=Number(m.amount||0);
-      const rk=m.roomNum||extractRoomNum(m.desc);
-      byRoom[rk]=(byRoom[rk]||0)+Number(m.amount||0);
-    }
-  });
-  return{total,byRoom};
-}
-
-function renderHotels(){
-  document.getElementById("hotelTabs").innerHTML=state.hotels.map((h,idx)=>{
-    const occ=h.rooms.filter(r=>r.status==="ocupada").length;
-    const hStats=getHotelTodayStats(h.name);
-    return`<button class="hotel-tab ${activeHotelIdx===idx?"active":""}" type="button" onclick="activeHotelIdx=${idx};renderHotels()"><div class="ht-name">${escapeHtml(h.name)}</div><div class="ht-occ">${occ}/${h.rooms.length} ${escapeHtml(t("occupiedShort"))}</div><div class="ht-rev">${fmt(hStats.total)}</div></button>`;
-  }).join("");
-
-  const hotel=state.hotels[activeHotelIdx];
-  const hStats=getHotelTodayStats(hotel.name);
-  const libres=hotel.rooms.filter(r=>r.status==="libre").length;
-  const ocupadas=hotel.rooms.filter(r=>r.status==="ocupada").length;
-  const limpieza=hotel.rooms.filter(r=>r.status==="limpieza").length;
-  const todayStr=todayIso();
-
-  document.getElementById("hotelSummaryBar").innerHTML=`<div class="hotel-pills"><span style="color:var(--green)">● ${libres} ${escapeHtml(t("freePlural"))}</span><span style="color:#c7d2fe">● ${ocupadas} ${escapeHtml(t("occPlural"))}</span><span style="color:var(--amber)">● ${limpieza} ${escapeHtml(t("cleanPlural"))}</span></div><div style="font-weight:900;color:#c7d2fe">${fmt(hStats.total)}</div>`;
-
-  const ordered=[...hotel.rooms.map((r,idx)=>({r,idx}))].sort((a,b)=>{
-    const rank=s=>s==="ocupada"?0:s==="libre"?1:2;
-    const dr=rank(a.r.status)-rank(b.r.status);
-    return dr!==0?dr:String(a.r.num).localeCompare(String(b.r.num),undefined,{numeric:true});
-  });
-
-  document.getElementById("roomsList").innerHTML=ordered.map(({r,idx:rIdx})=>{
-    const pending=Math.max(0,roomTotal(r)-(r.paid||0)),roomRev=hStats.byRoom[String(r.num)]||0;
-    const activeBks=(state.bookings||[]).filter(b=>String(b.hotelId)===String(hotel.id)&&String(b.roomNum)===String(r.num)&&b.checkOut>=todayStr);
-    const subLine=r.status==="ocupada"
-      ? `${escapeHtml(r.guest||t("guestDefault"))} • ${escapeHtml(t("owes"))}: <b>${fmt(pending)}</b>`
-      : (r.status==="limpieza"?escapeHtml(t("cleaningTap")):escapeHtml(t("availTap")));
-    return`<div class="room-row ${r.status}"><button class="room-main" type="button" onclick="openRoomModal(${activeHotelIdx},${rIdx})"><div class="room-top"><span class="room-num">${unitShortLabel(hotel)} ${escapeHtml(r.num)}</span><span class="status-tag st-${escapeHtml(r.status)}">${escapeHtml(trStatus(r.status))}</span></div><div class="room-sub">${subLine}</div><div class="room-meta-line">${escapeHtml(t("rateLbl"))}: ${fmt(r.rate||1500)} • ${escapeHtml(t("todayLbl"))}: ${fmt(roomRev)}</div></button><button class="room-cal-btn" type="button" onclick="openSingleRoomCalendar(${activeHotelIdx},${rIdx})"><span>📅 ${escapeHtml(t("calShort"))}</span><span class="room-cal-count">${activeBks.length?activeBks.length+" "+escapeHtml(t("resShort")):escapeHtml(t("freeSingle"))}</span></button></div>`;
-  }).join("");
-}
-
-const findBooking=(hotelId,roomNum,ds)=>(state.bookings||[]).find(b=>String(b.hotelId)===String(hotelId)&&String(b.roomNum)===String(roomNum)&&ds>=b.checkIn&&ds<b.checkOut);
-const hasOverlap=(hotelId,roomNum,cIn,cOut,ignoreId=null)=>(state.bookings||[]).some(b=>String(b.id)!==String(ignoreId||"")&&String(b.hotelId)===String(hotelId)&&String(b.roomNum)===String(roomNum)&&cIn<b.checkOut&&cOut>b.checkIn);
-const nightsBetween=(cIn,cOut)=>{
-  const[y1,m1,d1]=cIn.split("-").map(Number),[y2,m2,d2]=cOut.split("-").map(Number);
-  return Math.max(1,Math.round((Date.UTC(y2,m2-1,d2)-Date.UTC(y1,m1-1,d1))/86400000));
-};
-
-function openSingleRoomCalendar(hIdx,rIdx){
-  const now=new Date();
-  roomCalCtx={hIdx,rIdx,year:now.getFullYear(),month:now.getMonth()};
-  renderSingleRoomCalendar();
-}
-function changeSingleRoomMonth(delta){
-  if(!roomCalCtx)return;
-  const now=new Date();
-  const minIndex=now.getFullYear()*12+now.getMonth();
-  const nextYear=roomCalCtx.year+Math.floor((roomCalCtx.month+delta)/12);
-  const nextMonth=((roomCalCtx.month+delta)%12+12)%12;
-  if(nextYear*12+nextMonth<minIndex)return;
-  roomCalCtx.year=nextYear;
-  roomCalCtx.month=nextMonth;
-  renderSingleRoomCalendar();
-}
-function renderSingleRoomCalendar(){
-  if(!roomCalCtx)return;
-  const{hIdx,rIdx,year,month}=roomCalCtx;
-  const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
-  const months=t("months");
-  const wdays=t("weekdays");
-  const firstDay=(new Date(year,month,1).getDay()+6)%7;
-  const daysInMonth=new Date(year,month+1,0).getDate();
-  const todayStr=todayIso(),prefix=`${year}-${String(month+1).padStart(2,"0")}`;
-  const now=new Date();
-  const canGoPrev=(year*12+month)>(now.getFullYear()*12+now.getMonth());
-
-  let cells="";
-  for(let i=0;i<firstDay;i++)cells+=`<div class="rcal-day empty"></div>`;
-  for(let d=1;d<=daysInMonth;d++){
-    const ds=dateStrFromParts(year,month,d);
-    const isPast=ds<todayStr,isToday=ds===todayStr;
-    const bk=findBooking(hotel.id,r.num,ds);
-    if(isPast){
-      cells+=`<div class="rcal-day past" aria-disabled="true"><span class="rcal-num">${d}</span></div>`;
-    }else if(bk){
-      const paidFull=Number(bk.paid||0)>=Number(bk.total||0)&&Number(bk.total||0)>0;
-      const tag=(bk.guest||t("occPlural")).trim().slice(0,5);
-      cells+=`<button class="rcal-day ${paidFull?"paid":"booked"} ${isToday?"today":""}" type="button" onclick="openBookingDetailModal('${escapeHtml(bk.id)}')"><span class="rcal-num">${d}</span><span class="rcal-dot">${escapeHtml(tag)}</span></button>`;
-    }else if(r.status==="ocupada"&&isToday){
-      const tag=(r.guest||t("occPlural")).trim().slice(0,5);
-      cells+=`<button class="rcal-day booked today" type="button" onclick="openRoomModal(${hIdx},${rIdx})"><span class="rcal-num">${d}</span><span class="rcal-dot">${escapeHtml(tag)}</span></button>`;
-    }else if(r.status==="limpieza"&&isToday){
-      cells+=`<button class="rcal-day clean today" type="button" onclick="openRoomModal(${hIdx},${rIdx})"><span class="rcal-num">${d}</span><span class="rcal-dot">${escapeHtml(t("cleanPlural").slice(0,4))}</span></button>`;
-    }else{
-      cells+=`<button class="rcal-day ${isToday?"today":""}" type="button" onclick="openCalendarBookingModal(${hIdx},${rIdx},'${ds}')"><span class="rcal-num">${d}</span><span class="rcal-dot" style="color:var(--green)">+</span></button>`;
-    }
-  }
-
-  const roomBookings=(state.bookings||[]).filter(b=>String(b.hotelId)===String(hotel.id)&&String(b.roomNum)===String(r.num)&&(b.checkIn.startsWith(prefix)||b.checkOut.startsWith(prefix))&&b.checkOut>=todayStr).sort((a,b)=>a.checkIn.localeCompare(b.checkIn));
-  const bookingsHtml=roomBookings.length
-    ? roomBookings.map(b=>{
-        const pending=Math.max(0,Number(b.total||0)-Number(b.paid||0));
-        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openBookingDetailModal('${escapeHtml(b.id)}')"><div><div style="font-size:13px;font-weight:800">${escapeHtml(b.guest||t("guestDefault"))}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(b.checkIn)} → ${escapeHtml(b.checkOut)}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:900;color:var(--green)">${escapeHtml(t("paidLbl"))}: ${fmt(b.paid||0)}</div><div style="font-size:11px;color:${pending>0?"var(--amber)":"var(--muted)"}">${pending>0?escapeHtml(t("owes"))+": "+fmt(pending):escapeHtml(t("settled"))}</div></div></div>`;
-      }).join("")
-    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">${escapeHtml(t("tapDayToBook"))}</div>`;
-
-  openModal(`<div class="modal-head"><div class="modal-title">📅 ${escapeHtml(hotel.name)} • ${unitShortLabel(hotel)} ${escapeHtml(r.num)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="rcal-nav"><button class="pill-btn" type="button" ${canGoPrev?'onclick="changeSingleRoomMonth(-1)"':'disabled style="opacity:.35;pointer-events:none"'}>◀ ${escapeHtml(t("prevShort"))}</button><div class="rcal-month">${escapeHtml(months[month])} ${year}</div><button class="pill-btn" type="button" onclick="changeSingleRoomMonth(1)">${escapeHtml(t("nextShort"))} ▶</button></div><div class="rcal-weekdays">${wdays.map(w=>`<span>${escapeHtml(w)}</span>`).join("")}</div><div class="rcal-grid">${cells}</div><div class="field-lbl">${escapeHtml(t("roomBookingsOf"))} ${unitShortLabel(hotel)} ${escapeHtml(r.num)}</div>${bookingsHtml}`);
-}
-
-function syncBookingOutMin(){
-  const todayStr=todayIso();
-  const inEl=document.getElementById("bkIn"),outEl=document.getElementById("bkOut");
-  if(!inEl||!outEl)return;
-  if(inEl.value<todayStr)inEl.value=todayStr;
-  const minOut=addDaysIso(inEl.value,1);
-  outEl.min=minOut;
-  if(!outEl.value||outEl.value<=inEl.value)outEl.value=minOut;
-}
-
-function openCalendarBookingModal(hIdx,rIdx,startDate){
-  const todayStr=todayIso(),hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
-  const safeStart=startDate<todayStr?todayStr:startDate;
-  if(safeStart===todayStr&&(r.status==="ocupada"||r.status==="limpieza")){openRoomModal(hIdx,rIdx);return}
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("bookTitle"))} • ${escapeHtml(hotel.name)} ${unitShortLabel(hotel)} ${escapeHtml(r.num)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("guestDefault"))}</label><input type="text" id="bkGuest" class="input-box" placeholder="${escapeHtml(t("nameLbl"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("checkInLbl"))}</label><input type="date" id="bkIn" class="input-box" value="${safeStart}" min="${todayStr}" onchange="syncBookingOutMin()"></div><div><label class="field-lbl">${escapeHtml(t("checkOutLbl"))}</label><input type="date" id="bkOut" class="input-box" value="${addDaysIso(safeStart,1)}" min="${addDaysIso(safeStart,1)}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("rateNightLbl"))}</label><input type="number" id="bkRate" class="input-box" value="${r.rate||1500}" min="1"></div><div><label class="field-lbl">${escapeHtml(t("depositTodayLbl"))}</label><input type="number" id="bkPaid" class="input-box" value="0" min="0"></div></div><label class="field-lbl">${escapeHtml(t("methodLbl"))}</label><select id="bkMethod" class="input-box"><option value="Efectivo">${escapeHtml(t("methodCash"))}</option><option value="Tarjeta/Transf">${escapeHtml(t("methodCard"))}</option></select><button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:16px" onclick="saveCalendarBooking(${hIdx},${rIdx})">${escapeHtml(t("saveBookingBtn"))}</button><button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">${escapeHtml(t("backToCal"))}</button>`);
-}
-async function saveCalendarBooking(hIdx,rIdx){
-  const todayStr=todayIso(),hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
-  const guest=document.getElementById("bkGuest").value.trim()||t("guestDefault"),checkIn=document.getElementById("bkIn").value,checkOut=document.getElementById("bkOut").value,rate=parseFloat(document.getElementById("bkRate").value)||1500,paid=Math.max(0,parseFloat(document.getElementById("bkPaid").value)||0),method=document.getElementById("bkMethod").value;
-  if(!checkIn||!checkOut||checkOut<=checkIn){showApiError(new Error(t("errCheckoutAfter")));return}
-  if(checkIn<todayStr||checkOut<=todayStr){showApiError(new Error(t("errNoPastDays")));return}
-  if(r.status==="ocupada"&&checkIn<=todayStr){showApiError(new Error(t("errRoomOccupied")));return}
-  if(hasOverlap(hotel.id,r.num,checkIn,checkOut)){showApiError(new Error(t("errOverlap")));return}
-  const nights=nightsBetween(checkIn,checkOut);
-  state.bookings.push({id:"bk_"+Date.now(),hotelId:hotel.id,hotelName:hotel.name,roomNum:String(r.num),guest,checkIn,checkOut,nights,rate,total:nights*rate,paid});
-  if(checkIn===todayStr&&r.status==="libre")Object.assign(r,{status:"ocupada",guest,mode:"Noche",units:nights,rate,paid});
-  if(paid>0&&isAdmin())state.movements.unshift({id:Date.now(),area:hotel.name,roomNum:String(r.num),desc:`Hab. ${r.num} (${guest}) • Reserva ${checkIn}`,amount:paid,method,time:nowStr(),user:currentUserName||"Admin"});
-  if(isAdmin())await guardarDatos();
-  renderHotels();
-  openSingleRoomCalendar(hIdx,rIdx);
-}
-function openBookingDetailModal(bkId){
-  const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));if(!bk)return;
-  const pending=Math.max(0,Number(bk.total||0)-Number(bk.paid||0));
-  const hIdx=state.hotels.findIndex(h=>String(h.id)===String(bk.hotelId));
-  const hotel=hIdx>=0?state.hotels[hIdx]:null;
-  const rIdx=hIdx>=0?state.hotels[hIdx].rooms.findIndex(r=>String(r.num)===String(bk.roomNum)):-1;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(bk.hotelName)} • ${unitShortLabel(hotel)} ${escapeHtml(bk.roomNum)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:900;font-size:15px">${escapeHtml(bk.guest)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${escapeHtml(bk.checkIn)} → ${escapeHtml(bk.checkOut)} (${bk.nights||1} ${escapeHtml(t("nightsUnit"))})</div><div style="font-size:12px;color:var(--green);margin-top:4px">${escapeHtml(t("totalLbl"))}: ${fmt(bk.total)} • ${escapeHtml(t("paidLbl"))}: ${fmt(bk.paid||0)}</div></div>${pending>0?`<div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("pendingLbl"))}</div><div class="val" style="font-size:22px">${fmt(pending)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="payBookingBalance('${escapeHtml(bk.id)}','Efectivo')">${escapeHtml(t("chargeCash"))}</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="payBookingBalance('${escapeHtml(bk.id)}','Tarjeta/Transf')">${escapeHtml(t("chargeCard"))}</button></div>`:""}${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5;margin-top:4px" onclick="deleteBooking('${escapeHtml(bk.id)}')">${escapeHtml(t("deleteBooking"))}</button>`:""}${hIdx>=0&&rIdx>=0?`<button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">${escapeHtml(t("backToCal"))}</button>`:""}`);
-}
-async function payBookingBalance(bkId,method){
-  const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));if(!bk)return;
-  const pending=Math.max(0,Number(bk.total||0)-Number(bk.paid||0));if(pending<=0)return;
-  bk.paid=Number(bk.total||0);
-  if(isAdmin()){state.movements.unshift({id:Date.now(),area:bk.hotelName,roomNum:String(bk.roomNum),desc:`Hab. ${bk.roomNum} (${bk.guest}) • Saldo reserva`,amount:pending,method,time:nowStr(),user:currentUserName||"Admin"});await guardarDatos()}
-  const hIdx=state.hotels.findIndex(h=>String(h.id)===String(bk.hotelId));
-  const rIdx=hIdx>=0?state.hotels[hIdx].rooms.findIndex(r=>String(r.num)===String(bk.roomNum)):-1;
-  renderHotels();
-  if(hIdx>=0&&rIdx>=0)openSingleRoomCalendar(hIdx,rIdx);else closeModal();
-}
-async function deleteBooking(bkId){
-  if(!isAdmin())return;
-  const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));
-  const hIdx=bk?state.hotels.findIndex(h=>String(h.id)===String(bk.hotelId)):-1;
-  const rIdx=hIdx>=0?state.hotels[hIdx].rooms.findIndex(r=>String(r.num)===String(bk.roomNum)):-1;
-  state.bookings=(state.bookings||[]).filter(b=>String(b.id)!==String(bkId));
-  await guardarDatos();
-  renderHotels();
-  if(hIdx>=0&&rIdx>=0)openSingleRoomCalendar(hIdx,rIdx);else closeModal();
-}
-
-function openRoomModal(hIdx,rIdx){
-  const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx],hName=escapeHtml(hotel.name),rNum=escapeHtml(r.num),uLbl=unitShortLabel(hotel);
-  if(r.status==="libre"){
-    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("guestDefault"))}</label><input type="text" id="ciGuest" class="input-box" maxlength="120" placeholder="${escapeHtml(t("nameLbl"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("modalityLbl"))}</label><select id="ciMode" class="input-box"><option value="Noche">${escapeHtml(t("byNight"))}</option><option value="Hora">${escapeHtml(t("byHour"))}</option></select></div><div><label class="field-lbl">${escapeHtml(t("quantityLbl"))}</label><input type="number" id="ciUnits" class="input-box" value="1" min="1" max="100"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("rateLbl"))} (RD$)</label><input type="number" id="ciRate" class="input-box" value="${r.rate||1500}" min="1"></div><div><label class="field-lbl">${escapeHtml(t("initialDeposit"))}</label><input type="number" id="ciPaid" class="input-box" value="0" min="0"></div></div><label class="field-lbl">${escapeHtml(t("methodLbl"))}</label><select id="ciPayMethod" class="input-box"><option value="Efectivo">${escapeHtml(t("methodCash"))}</option><option value="Tarjeta/Transf">${escapeHtml(t("methodCard"))}</option></select><button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:16px" onclick="doCheckIn(${hIdx},${rIdx})">${escapeHtml(t("registerCheckIn"))}</button>`);
-  }else if(r.status==="limpieza"){
-    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--muted);margin-bottom:14px">${escapeHtml(t("roomInCleaning"))}</p><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="applyServerMutation('app_set_room_available',{p_hotel_idx:${hIdx},p_room_idx:${rIdx}},closeModal)">${escapeHtml(t("markAvailable"))}</button>`);
-  }else{
-    const total=roomTotal(r),due=Math.max(0,total-(r.paid||0));
-    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:800;font-size:15px">${escapeHtml(r.guest||t("guestDefault"))}</div><div style="font-size:12px;color:var(--muted);margin-top:2px">${r.units} ${escapeHtml(trMode(r.mode))}(s) x ${fmt(r.rate)} = ${fmt(total)}</div><div style="font-size:12px;color:var(--green);margin-top:2px">${escapeHtml(t("paidDeposit"))}: ${fmt(r.paid||0)}</div></div><div class="kpi-big" style="padding:12px;margin-top:10px"><div class="lbl">${escapeHtml(t("pendingLbl"))}</div><div class="val" style="font-size:24px">${fmt(due)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="openCashModal('hotel',{hotelIdx:${hIdx},roomIdx:${rIdx},due:${due}})">${escapeHtml(t("checkOutCash"))}</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="applyServerMutation('app_check_out',{p_hotel_idx:${hIdx},p_room_idx:${rIdx},p_method:'Tarjeta/Transf'},closeModal)">${escapeHtml(t("checkOutCard"))}</button></div>`);
-  }
-}
-async function doCheckIn(hIdx,rIdx){
-  const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
-  const guest=document.getElementById("ciGuest").value.trim()||t("guestDefault"),mode=document.getElementById("ciMode").value,units=parseInt(document.getElementById("ciUnits").value,10)||1,rate=parseFloat(document.getElementById("ciRate").value)||1500,paid=parseFloat(document.getElementById("ciPaid").value)||0,method=document.getElementById("ciPayMethod").value;
-  const ok=await applyServerMutation("app_check_in",{p_hotel_idx:hIdx,p_room_idx:rIdx,p_guest:guest,p_mode:mode,p_units:units,p_rate:rate,p_paid:paid,p_method:method},closeModal);
-  if(ok){
-    const today=todayIso();
-    state.bookings.push({id:"bk_"+Date.now(),hotelId:hotel.id,hotelName:hotel.name,roomNum:String(r.num),guest,checkIn:today,checkOut:addDaysIso(today,mode==="Noche"?Math.max(1,units):1),nights:units,rate,total:units*rate,paid});
-    if(isAdmin())await guardarDatos();
-  }
-}
-function openCashModal(source,roomInfo=null){
-  const total=source==="colmado"?cartTotalAmount():roomInfo.due;
-  const action=source==="colmado"?"registrarVenta('Efectivo')":`applyServerMutation('app_check_out',{p_hotel_idx:${roomInfo.hotelIdx},p_room_idx:${roomInfo.roomIdx},p_method:'Efectivo'},closeModal)`;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cashPaymentTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div style="text-align:center;margin-bottom:10px"><div style="font-size:12px;color:var(--muted)">${escapeHtml(t("totalLbl"))}</div><div style="font-size:28px;font-weight:900;color:var(--green)">${fmt(total)}</div></div><label class="field-lbl">${escapeHtml(t("receivedLbl"))}</label><input type="number" id="cashRecInput" class="input-box" oninput="calcDevuelta(${total})"><div class="bills-row">${[100,200,500,1000,2000].map(b=>`<button class="bill-btn" type="button" onclick="document.getElementById('cashRecInput').value=${b};calcDevuelta(${total})">${b}</button>`).join("")}</div><div class="devuelta-box"><div style="font-size:12px;color:var(--muted)">${escapeHtml(t("changeLbl"))}</div><div style="font-size:24px;font-weight:900;color:var(--green)" id="devueltaVal">RD$ 0</div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="${action}">${escapeHtml(t("confirmPayment"))}</button>`);
-}
-function calcDevuelta(total){
-  const rec=parseFloat(document.getElementById("cashRecInput").value)||0;
-  document.getElementById("devueltaVal").textContent=fmt(Math.max(0,rec-total));
-}
-function openHotelConfigModal(){
-  if(!isAdmin())return;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("configHotelsTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div>${state.hotels.map((h,i)=>`<div class="list-card"><label class="field-lbl" style="margin-top:0">${escapeHtml(t("hotelNameLbl"))} ${i+1}</label><input type="text" id="hName_${i}" class="input-box" value="${escapeHtml(h.name)}"><label class="field-lbl">${escapeHtml(t("roomsRangeLbl"))}</label><input type="number" id="hCount_${i}" class="input-box" value="${h.rooms.length}" min="1" max="30"><button class="pill-btn" type="button" style="margin-top:10px;width:100%" onclick="openRoomsNamesModal(${i})">${escapeHtml(t("editRoomNames"))} (${h.rooms.length})</button></div>`).join("")}<button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:8px" onclick="saveHotelsConfig()">${escapeHtml(t("saveChanges"))}</button>`);
-}
-function openRoomsNamesModal(hIdx){
-  if(!isAdmin())return;
-  const hotel=state.hotels[hIdx];
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("roomsOf"))} • ${escapeHtml(hotel.name)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div>${hotel.rooms.map((r,rIdx)=>`<div style="margin-bottom:8px"><label class="field-lbl" style="margin-top:0">${escapeHtml(t("roomLbl"))} #${rIdx+1}</label><input type="text" id="rNum_${hIdx}_${rIdx}" class="input-box" value="${escapeHtml(r.num)}"></div>`).join("")}<button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:12px" onclick="saveRoomsNames(${hIdx})">${escapeHtml(t("saveNames"))}</button>`);
-}
-async function saveRoomsNames(hIdx){
-  if(!isAdmin())return;
-  const hotel=state.hotels[hIdx];
-  hotel.rooms.forEach((r,rIdx)=>{
-    const val=document.getElementById(`rNum_${hIdx}_${rIdx}`)?.value.trim();
-    if(val)r.num=val;
-  });
-  if(await guardarDatos()){openHotelConfigModal();renderHotels()}
-}
-async function saveHotelsConfig(){
-  if(!isAdmin())return;
-  state.hotels.forEach((h,i)=>{
-    const prevName=h.name;
-    const newName=document.getElementById(`hName_${i}`).value.trim()||`Hotel ${i+1}`;
-    const count=Math.max(1,Math.min(30,parseInt(document.getElementById(`hCount_${i}`).value,10)||8));
-    h.name=newName;
-    const base=(i+1)*100+1;
-    while(h.rooms.length<count){const n=base+h.rooms.length;h.rooms.push({id:n,num:String(n),status:"libre",guest:"",rate:1500,units:1,mode:"Noche",paid:0})}
-    if(h.rooms.length>count)h.rooms=h.rooms.slice(0,count);
-    (state.bookings||[]).forEach(b=>{if(String(b.hotelId)===String(h.id)||b.hotelName===prevName)b.hotelName=newName});
-  });
-  if(await guardarDatos()){closeModal();renderHotels()}
-}
-
-/* CAJA */
-function switchCajaTab(tab){
-  document.querySelectorAll(".sub-tab").forEach(t=>t.classList.toggle("active",t.dataset.sub===tab));
-  ["hoy","historial"].forEach(k=>document.getElementById("caja-"+k).style.display=k===tab?"block":"none");
-  renderCaja();
-}
-function calcResumenMovs(movs){
-  let total=0,efectivo=0,tarjeta=0,colmado=0,hotelesTotal=0;
-  const byHotel={},byHotelRoom={};
-  state.hotels.forEach(h=>{byHotel[h.name]=0;byHotelRoom[h.name]={}});
-  movs.forEach(m=>{
-    const amt=Number(m.amount||0);
-    total+=amt;
-    if(m.method==="Efectivo")efectivo+=amt;else tarjeta+=amt;
-    if(m.area==="Colmado")colmado+=amt;
-    else{
-      hotelesTotal+=amt;
-      byHotel[m.area]=(byHotel[m.area]||0)+amt;
-      if(!byHotelRoom[m.area])byHotelRoom[m.area]={};
-      const rk=m.roomNum||extractRoomNum(m.desc);
-      byHotelRoom[m.area][rk]=(byHotelRoom[m.area][rk]||0)+amt;
-    }
-  });
-  return{total,efectivo,tarjeta,colmado,hotelesTotal,byHotel,byHotelRoom};
-}
-function renderCaja(){
-  const adminRow=document.getElementById("adminToolsRow");
-  if(adminRow)adminRow.style.display=isAdmin()?"grid":"none";
-
-  const opts=[{key:"ALL",label:t("allCat")},{key:"Colmado",label:t("colmado")},...state.hotels.map(h=>({key:h.name,label:h.name}))];
-  document.getElementById("cajaAreaFilterBar").innerHTML=opts.map(o=>`<button class="cat-chip ${cajaAreaFilter===o.key?"active":""}" type="button" onclick="cajaAreaFilter='${escapeHtml(o.key)}';renderCaja()">${escapeHtml(o.label)}</button>`).join("");
-
-  const filtered=cajaAreaFilter==="ALL"?state.movements:state.movements.filter(m=>m.area===cajaAreaFilter);
-  const resAll=calcResumenMovs(state.movements),resF=calcResumenMovs(filtered);
-
-  document.getElementById("kpiTotalLabel").textContent=cajaAreaFilter==="ALL"?t("totalToday"):(cajaAreaFilter==="Colmado"?t("colmado"):cajaAreaFilter);
-  document.getElementById("kpiTotalHoy").textContent=fmt(resF.total);
-  document.getElementById("kpiEfectivo").textContent=t("cash")+": "+fmt(resF.efectivo);
-  document.getElementById("kpiTarjeta").textContent=t("cardTransfShort")+": "+fmt(resF.tarjeta);
-
-  const areaCards=[
-    `<div class="kpi-box"><div class="k-lbl">${escapeHtml(t("colmado"))}</div><div class="k-val" style="color:var(--green)">${fmt(resAll.colmado)}</div></div>`,
-    ...state.hotels.map(h=>`<div class="kpi-box"><div class="k-lbl">${escapeHtml(h.name)}</div><div class="k-val" style="color:#c7d2fe">${fmt(resAll.byHotel[h.name]||0)}</div></div>`)
-  ].join("");
-  document.getElementById("kpiBreakdown").innerHTML=areaCards;
-
-  const filterLabel=cajaAreaFilter==="Colmado"?t("colmado"):cajaAreaFilter;
-  document.getElementById("movsListTitle").textContent=cajaAreaFilter==="ALL"?t("movementsLbl"):`${t("movementsLbl")} • ${filterLabel}`;
-  document.getElementById("movimientosHoyList").innerHTML=filtered.length
-    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(trMethod(m.method))}</span>${m.user?` <span style="color:var(--amber);font-size:11px">• ${escapeHtml(m.user)}</span>`:""}</div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:900;color:var(--green);flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
-    : `<div style="color:var(--muted);font-size:13px;text-align:center;padding:14px">${escapeHtml(t("noMovsToday"))}</div>`;
-
-  document.getElementById("historialList").innerHTML=state.history.length
-    ? state.history.map((day,idx)=>{
-        const dRes=calcResumenMovs(day.movements||[]);
-        return`<div class="list-card" style="cursor:pointer" onclick="openHistoryDetail(${idx})"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:14px">${escapeHtml(day.date)}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(t("colmado"))}: ${fmt(dRes.colmado)} • ${escapeHtml(t("hoteles"))}: ${fmt(dRes.hotelesTotal)}</div></div><div style="font-weight:900;color:var(--green);font-size:16px">${fmt(day.summary.total)}</div></div></div>`;
-      }).join("")
-    : `<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">${escapeHtml(t("noClosings"))}</div>`;
-}
-
-function buildCuadreText(dateLabel,res){
-  const lines=[`*CUADRE SEPARADO - ${dateLabel}*`,`========================`,`*1. COLMADO:* ${fmt(res.colmado)}`,`========================`,`*2. HOTELES (Total: ${fmt(res.hotelesTotal)})*`];
-  state.hotels.forEach(h=>{
-    lines.push(`• ${h.name}: ${fmt(res.byHotel[h.name]||0)}`);
-    const rMap=res.byHotelRoom?.[h.name]||{};
-    Object.keys(rMap).forEach(rk=>lines.push(`   - Hab. ${rk}: ${fmt(rMap[rk])}`));
-  });
-  lines.push(`========================`,`Efectivo: ${fmt(res.efectivo)}`,`Tarj/Transf: ${fmt(res.tarjeta)}`,`*TOTAL GENERAL: ${fmt(res.total)}*`);
-  return lines.join("\n");
-}
-const copiarCuadreHoy=()=>copiarTexto(buildCuadreText(todayDateStr(),calcResumenMovs(state.movements)));
-const copiarResumenHistorial=idx=>copiarTexto(buildCuadreText(state.history[idx].date,calcResumenMovs(state.history[idx].movements||[])));
-function cerrarDia(){if(!state.movements.length)return;return applyServerMutation("app_close_day",{p_date_label:todayDateStr()})}
-
-async function copiarTexto(text){
-  try{
-    if(!navigator.clipboard?.writeText)throw new Error("unavailable");
-    await navigator.clipboard.writeText(text);
-    openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cuadreCopied"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--green)">${escapeHtml(t("readyToPaste"))}</p>`);
-  }catch{
-    openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cashSummaryTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><textarea class="input-box" rows="10" readonly>${escapeHtml(text)}</textarea>`);
-  }
-}
-function openHistoryDetail(idx){
-  const day=state.history[idx],res=calcResumenMovs(day.movements||[]);
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(day.date)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("closedAt"))} (${escapeHtml(day.closedAt)})</div><div class="val" style="font-size:24px">${fmt(day.summary.total)}</div><div class="kpi-split"><span>${escapeHtml(t("colmado"))}: ${fmt(res.colmado)}</span><span>•</span><span>${escapeHtml(t("hoteles"))}: ${fmt(res.hotelesTotal)}</span></div></div><button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarResumenHistorial(${idx})">${escapeHtml(t("copySummary"))}</button>${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteHistoryDay(${idx})">${escapeHtml(t("deleteRecord"))}</button>`:""}<div class="field-lbl">${escapeHtml(t("movementsLbl"))}</div><div style="max-height:220px;overflow-y:auto">${day.movements.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;padding:9px"><div><div style="font-size:12px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} (${escapeHtml(trMethod(m.method))})${m.user?` • ${escapeHtml(m.user)}`:""}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:800;color:var(--green)">${fmt(m.amount)}</div></div>`).join("")}</div>`);
-}
-async function deleteHistoryDay(idx){if(!isAdmin())return;state.history.splice(idx,1);if(await guardarDatos()){closeModal();renderCaja()}}
-function exportarBackup(){if(!isAdmin())return;const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`respaldo-${todayIso()}.json`;a.click()}
-function openRestoreModal(){if(!isAdmin())return;openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("restoreTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("pasteJson"))}</label><textarea id="restoreJsonArea" class="input-box" rows="5"></textarea><button class="action-btn" type="button" style="background:var(--amber);color:#1a1002;margin-top:12px" onclick="confirmRestore()">${escapeHtml(t("loadData"))}</button>`)}
-async function confirmRestore(){
-  if(!isAdmin())return;
-  try{
-    const parsed=JSON.parse(document.getElementById("restoreJsonArea").value);
-    if(!parsed||!Array.isArray(parsed.products)||!Array.isArray(parsed.hotels)||!Array.isArray(parsed.movements)||!Array.isArray(parsed.history))throw new Error(t("invalidFormat"));
-    parsed.revision=state.revision;
-    state=cleanState(parsed);
-    if(await guardarDatos()){closeModal();switchView("colmado")}
-  }catch(err){showApiError(err)}
-}
-
-applyStaticTranslations();
-</script>
 </body>
 </html>
