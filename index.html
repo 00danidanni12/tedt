@@ -73,7 +73,10 @@
   .cats::-webkit-scrollbar{display:none}
   .cat-chip{background:var(--card);border:1px solid var(--border);padding:7px 13px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap;color:var(--muted)}
   .cat-chip.active{background:var(--green);border-color:var(--green);color:var(--green-ink)}
-  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:124px}
+  .cat-section{margin-bottom:14px}
+  .cat-heading{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:4px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  #prodGrid{padding-bottom:124px}
   .prod-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-height:130px;gap:8px}
   .prod-card.out-stock{opacity:.55;border-color:rgba(239,68,68,.5)}
   .prod-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -110,7 +113,7 @@
   .qty-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--card-2);font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
 
   /* HOTELES - PULITO E SEMPLICE */
-  .hotel-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+  .hotel-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
   .hotel-tab{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:10px;text-align:left;min-width:0}
   .hotel-tab.active{background:var(--indigo-soft);border-color:var(--indigo)}
   .hotel-tab .ht-name{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -233,11 +236,12 @@
 
 <div id="view-colmado" class="view active">
   <div class="search-row">
-    <input type="text" id="searchInput" class="input-box" placeholder="Buscar producto..." oninput="renderProducts()">
+    <input type="text" id="searchInput" class="input-box" placeholder="Buscar..." oninput="renderProducts()">
     <button class="pill-btn soft-green" type="button" onclick="openLibreModal()">+ Libre</button>
+    <button class="pill-btn" id="manageCatsBtn" type="button" onclick="openCategoriesModal()" style="display:none">Categorías</button>
   </div>
   <div class="cats" id="catBar"></div>
-  <div class="prod-grid" id="prodGrid"></div>
+  <div id="prodGrid"></div>
   <div class="cart-bar" id="cartBar" style="display:none">
     <div class="cart-summary">
       <button class="cart-toggle" type="button" onclick="toggleCartList()">
@@ -261,36 +265,29 @@
 </div>
 
 <div id="view-caja" class="view">
-  <div class="sub-tabs" id="cajaSubTabs">
+  <div class="sub-tabs" id="cajaSubTabs" style="grid-template-columns:repeat(2,1fr)">
     <button class="sub-tab active" data-sub="hoy" type="button" onclick="switchCajaTab('hoy')">Cuadre Hoy</button>
     <button class="sub-tab" data-sub="historial" type="button" onclick="switchCajaTab('historial')">Historial</button>
-    <button class="sub-tab" data-sub="seguridad" id="tabSeguridadBtn" type="button" onclick="switchCajaTab('seguridad')">Seguridad</button>
-  </div>
+    </div>
   <div id="caja-hoy">
     <div class="caja-filter-bar" id="cajaAreaFilterBar"></div>
     <div class="kpi-big">
-      <div class="lbl" id="kpiTotalLabel">Total Ingresado Hoy</div>
+      <div class="lbl" id="kpiTotalLabel">Total Hoy</div>
       <div class="val" id="kpiTotalHoy">RD$ 0</div>
       <div class="kpi-split"><span id="kpiEfectivo">Efectivo: RD$ 0</span><span>•</span><span id="kpiTarjeta">Tarj/Transf: RD$ 0</span></div>
     </div>
     <div class="kpi-grid" id="kpiBreakdown"></div>
-    <div id="hotelRoomBreakdownWrap"></div>
-    <button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarCuadreHoy()">Copiar Cuadre Separado</button>
-    <button class="action-btn" type="button" style="background:var(--indigo);color:#fff" onclick="cerrarDia()">Cerrar Día y Guardar en Historial</button>
+    <button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarCuadreHoy()">Copiar Cuadre</button>
+    <button class="action-btn" type="button" style="background:var(--indigo);color:#fff" onclick="cerrarDia()">Cerrar Día</button>
     <div id="adminBackupRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
-      <button class="pill-btn" type="button" style="padding:11px" onclick="exportarBackup()">Guardar Copia (.json)</button>
-      <button class="pill-btn" type="button" style="padding:11px" onclick="openRestoreModal()">Restaurar Copia</button>
+      <button class="pill-btn" type="button" style="padding:11px" onclick="exportarBackup()">Copia (.json)</button>
+      <button class="pill-btn" type="button" style="padding:11px" onclick="openRestoreModal()">Restaurar</button>
     </div>
-    <div class="field-lbl" style="margin-top:14px" id="movsListTitle">Movimientos de Hoy</div>
+    <div class="field-lbl" style="margin-top:14px" id="movsListTitle">Movimientos</div>
     <div id="movimientosHoyList"></div>
   </div>
   <div id="caja-historial" style="display:none"><div id="historialList"></div></div>
-  <div id="caja-seguridad" style="display:none">
-    <div class="list-card">
-      <div style="font-weight:800;font-size:15px;margin-bottom:4px">Cuentas y permisos</div>
-      <div style="font-size:12px;color:var(--muted)">Cada usuario accede con su cuenta. El rol y los permisos se verifican en el servidor.</div>
-    </div>
-  </div>
+  
 </div>
 
 <div class="bottom-nav">
@@ -332,11 +329,53 @@ const PIN_LOGIN={
 const DEFAULT_STATE={
   products:DEFAULT_PRODUCTS,
   hotels:[
-    {id:1,name:"Hotel 1",rooms:createRooms(8,101)},
-    {id:2,name:"Hotel 2",rooms:createRooms(8,201)},
-    {id:3,name:"Hotel 3",rooms:createRooms(8,301)}
+    {id:1,name:"La Española",rooms:[
+      {id:101,num:"1",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:102,num:"2",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:103,num:"3",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:104,num:"4",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:105,num:"5",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:106,num:"6",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
+      {id:107,num:"7",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:108,num:"8",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:109,num:"9",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
+      {id:110,num:"10",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0}
+    ]},
+    {id:2,name:"El Español",rooms:[
+      {id:201,num:"1",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:202,num:"2",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:203,num:"3",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:204,num:"4",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:205,num:"5",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
+      {id:206,num:"6",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
+      {id:207,num:"7",status:"libre",guest:"",rate:1200,units:1,mode:"Noche",paid:0},
+      {id:208,num:"8",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
+      {id:209,num:"9",status:"libre",guest:"",rate:700,units:1,mode:"Noche",paid:0}
+    ]},
+    {id:3,name:"La Europea",rooms:[
+      {id:301,num:"1",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
+      {id:302,num:"2",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
+      {id:303,num:"3",status:"libre",guest:"",rate:750,units:1,mode:"Noche",paid:0},
+      {id:304,num:"4",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
+      {id:305,num:"5",status:"libre",guest:"",rate:850,units:1,mode:"Noche",paid:0},
+      {id:306,num:"6",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:307,num:"7",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:308,num:"8",status:"libre",guest:"",rate:650,units:1,mode:"Noche",paid:0},
+      {id:309,num:"9",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:310,num:"10",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:311,num:"11",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0},
+      {id:312,num:"12",status:"libre",guest:"",rate:1100,units:1,mode:"Noche",paid:0}
+    ]},
+    {id:4,name:"Apartamentos",rooms:[
+      {id:401,num:"1",status:"libre",guest:"",rate:1600,units:1,mode:"Noche",paid:0},
+      {id:402,num:"2",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
+      {id:403,num:"3",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0},
+      {id:404,num:"4",status:"libre",guest:"",rate:1400,units:1,mode:"Noche",paid:0},
+      {id:405,num:"5",status:"libre",guest:"",rate:1500,units:1,mode:"Noche",paid:0},
+      {id:406,num:"6",status:"libre",guest:"",rate:1300,units:1,mode:"Noche",paid:0}
+    ]}
   ],
-  bookings:[],movements:[],history:[]
+  categories:["Bebidas","Despensa","Picadera","Otros"],bookings:[],movements:[],history:[]
 };
 
 let state=null,currentRole=null,supabaseSession=null,selectedLoginRole="admin",currentView="colmado",selectedCat="Todo",cart=[],cartExpanded=false,activeHotelIdx=0,roomCalCtx=null,cajaAreaFilter="ALL",libreBuffer="",licenseCheckTimer=null,licenseCheckPending=false;
@@ -353,8 +392,11 @@ const addDaysIso=(ds,days)=>{const[y,m,d]=ds.split("-").map(Number);const dt=new
 
 function mergeServerState(saved,prev){
   const base=saved&&typeof saved==="object"?saved:{};
+  const fallbackCats=prev?.categories||DEFAULT_STATE.categories;
+  const mergedCats=Array.isArray(base.categories)&&base.categories.length?base.categories:fallbackCats;
   return{
     products:Array.isArray(base.products)?base.products:(prev?.products||clone(DEFAULT_STATE.products)),
+    categories:mergedCats,
     hotels:Array.isArray(base.hotels)&&base.hotels.length?base.hotels:(prev?.hotels||clone(DEFAULT_STATE.hotels)),
     bookings:Array.isArray(base.bookings)?base.bookings:(prev?.bookings||[]),
     movements:Array.isArray(base.movements)?base.movements:(prev?.movements||[]),
@@ -364,7 +406,7 @@ function mergeServerState(saved,prev){
 }
 const cleanState=v=>{
   const c=clone(v);delete c.auth;
-  return{products:c.products,hotels:c.hotels,bookings:c.bookings||[],movements:c.movements||[],history:c.history||[],...(Number.isInteger(c.revision)?{revision:c.revision}:{})};
+  return{products:c.products,categories:c.categories||clone(DEFAULT_STATE.categories),hotels:c.hotels,bookings:c.bookings||[],movements:c.movements||[],history:c.history||[],...(Number.isInteger(c.revision)?{revision:c.revision}:{})};
 };
 
 async function supabaseRequest(path,{method="GET",body=null,useAuth=true,retry=true}={}){
@@ -507,20 +549,47 @@ function switchView(view){
 }
 
 /* COLMADO + STOCK INTEGRADO */
+const getCategories=()=>{
+  const saved=Array.isArray(state?.categories)&&state.categories.length?state.categories:[];
+  const fromProds=(state?.products||[]).map(p=>p.cat).filter(Boolean);
+  return[...new Set([...saved,...fromProds])];
+};
+function selectCategory(cat){
+  selectedCat=cat;
+  renderProducts();
+}
+function renderProdCard(p){
+  const inCart=cart.find(i=>i.id===p.id),out=(p.stock||0)<=0,low=!out&&(p.stock||0)<=(p.minStock||5);
+  const stockBadge=out?'<span class="stock-tag zero">Sin stock</span>':`<span class="stock-tag ${low?"low":""}">${p.stock}</span>`;
+  const topRight=inCart?`<span class="prod-badge">${inCart.qty}</span>`:stockBadge;
+  const adminControls=isAdmin()
+    ? `<div class="prod-actions"><button class="mini-btn stock-add" type="button" onclick="openRestockModal(${Number(p.id)})">+ Stock</button><button class="mini-btn edit-btn" type="button" onclick="openProductModal(${Number(p.id)})">Editar</button></div>`
+    : "";
+  return`<div class="prod-card ${out?"out-stock":""}"><button class="prod-tap-area" type="button" onclick="addToCart(${Number(p.id)})"><div class="prod-top"><span class="prod-emoji">${escapeHtml(p.emoji||"📦")}</span>${topRight}</div><div class="prod-name">${escapeHtml(p.name)}</div><div class="prod-price">${fmt(p.price)}</div></button>${adminControls}</div>`;
+}
 function renderProducts(){
-  const cats=["Todo","Bebidas","Despensa","Picadera","Otros"];
-  document.getElementById("catBar").innerHTML=cats.map(c=>`<button class="cat-chip ${selectedCat===c?"active":""}" type="button" onclick="selectedCat='${c}';renderProducts()">${c}</button>`).join("");
-  const q=document.getElementById("searchInput").value.trim().toLowerCase();
-  const filtered=state.products.filter(p=>(selectedCat==="Todo"||p.cat===selectedCat)&&p.name.toLowerCase().includes(q));
-  document.getElementById("prodGrid").innerHTML=filtered.map(p=>{
-    const inCart=cart.find(i=>i.id===p.id),out=(p.stock||0)<=0,low=!out&&(p.stock||0)<=(p.minStock||5);
-    const stockBadge=out?'<span class="stock-tag zero">Sin stock</span>':`<span class="stock-tag ${low?"low":""}">Stock: ${p.stock}</span>`;
-    const topRight=inCart?`<span class="prod-badge">${inCart.qty}</span>`:stockBadge;
-    const adminControls=isAdmin()
-      ? `<div class="prod-actions"><button class="mini-btn stock-add" type="button" onclick="openRestockModal(${Number(p.id)})">+ Stock</button><button class="mini-btn edit-btn" type="button" onclick="openProductModal(${Number(p.id)})">Editar</button></div>`
-      : "";
-    return`<div class="prod-card ${out?"out-stock":""}"><button class="prod-tap-area" type="button" onclick="addToCart(${Number(p.id)})"><div class="prod-top"><span class="prod-emoji">${escapeHtml(p.emoji||"📦")}</span>${topRight}</div><div class="prod-name">${escapeHtml(p.name)}</div><div class="prod-price">${fmt(p.price)}</div><div class="prod-meta">${escapeHtml(p.cat||"General")}${isAdmin()?` • Costo ${fmt(p.cost||0)}`:""}</div></button>${adminControls}</div>`;
+  const catBtn=document.getElementById("manageCatsBtn");
+  if(catBtn)catBtn.style.display=isAdmin()?"inline-flex":"none";
+  const baseCats=getCategories();
+  const cats=["Todo",...baseCats];
+  if(selectedCat!=="Todo"&&!cats.includes(selectedCat))selectedCat="Todo";
+  document.getElementById("catBar").innerHTML=cats.map(c=>{
+    const encoded=encodeURIComponent(c);
+    return`<button class="cat-chip ${selectedCat===c?"active":""}" type="button" onclick="selectCategory(decodeURIComponent('${encoded}'))">${escapeHtml(c)}</button>`;
   }).join("");
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered=state.products.filter(p=>(selectedCat==="Todo"||(p.cat||"General")===selectedCat)&&p.name.toLowerCase().includes(q));
+  const gridEl=document.getElementById("prodGrid");
+  if(selectedCat!=="Todo"||q){
+    gridEl.innerHTML=`<div class="prod-grid">${filtered.map(renderProdCard).join("")}</div>`;
+  }else{
+    const groups=[...new Set([...baseCats,...filtered.map(p=>p.cat||"General")])];
+    gridEl.innerHTML=groups.map(cat=>{
+      const items=filtered.filter(p=>(p.cat||"General")===cat);
+      if(!items.length)return"";
+      return`<div class="cat-section"><div class="cat-heading">${escapeHtml(cat)}</div><div class="prod-grid">${items.map(renderProdCard).join("")}</div></div>`;
+    }).join("");
+  }
   renderCartBar();
 }
 function addToCart(id){
@@ -581,10 +650,42 @@ async function confirmRestock(id){
   const p=state.products.find(x=>x.id===id),add=parseInt(document.getElementById("restockQty").value,10)||0;
   if(p&&add>0){p.stock=(p.stock||0)+add;if(await guardarDatos()){closeModal();renderProducts()}}
 }
+function openCategoriesModal(){
+  if(!isAdmin())return;
+  const cats=getCategories();
+  const rows=cats.length
+    ? cats.map(c=>{
+        const count=state.products.filter(p=>(p.cat||"General")===c).length;
+        const enc=encodeURIComponent(c);
+        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-weight:800;font-size:14px">${escapeHtml(c)}</div><div style="font-size:11px;color:var(--muted)">${count} producto${count===1?"":"s"}</div></div><button class="pill-btn danger-soft" type="button" onclick="removeCategory(decodeURIComponent('${enc}'))">Eliminar</button></div>`;
+      }).join("")
+    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">No hay categorías configuradas.</div>`;
+  openModal(`<div class="modal-head"><div class="modal-title">Categorías del Colmado</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl" style="margin-top:0">Nueva categoría</label><div style="display:flex;gap:8px;margin-bottom:12px"><input type="text" id="newCatName" class="input-box" placeholder="Ej. Lácteos"><button class="pill-btn primary" type="button" onclick="addCategory()">Agregar</button></div>${rows}`);
+}
+async function addCategory(){
+  if(!isAdmin())return;
+  const input=document.getElementById("newCatName");
+  const name=input?.value.trim();
+  if(!name)return;
+  const next=[...new Set([...getCategories(),name])];
+  state.categories=next;
+  if(await guardarDatos())openCategoriesModal();
+}
+async function removeCategory(catName){
+  if(!isAdmin())return;
+  const remaining=getCategories().filter(c=>c!==catName);
+  const fallback=remaining[0]||"General";
+  state.categories=remaining;
+  state.products.forEach(p=>{if((p.cat||"General")===catName)p.cat=fallback});
+  if(selectedCat===catName)selectedCat="Todo";
+  if(await guardarDatos()){renderProducts();openCategoriesModal()}
+}
 function openProductModal(id=null){
   if(!isAdmin())return;
   const prod=id?state.products.find(p=>p.id===id):null;
-  openModal(`<div class="modal-head"><div class="modal-title">${prod?"Editar Producto":"Nuevo Producto"}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">Nombre</label><input type="text" id="pName" class="input-box" value="${prod?escapeHtml(prod.name):""}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">Venta (RD$)</label><input type="number" id="pPrice" class="input-box" value="${prod?prod.price:""}"></div><div><label class="field-lbl">Costo (RD$)</label><input type="number" id="pCost" class="input-box" value="${prod?prod.cost||0:""}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr 80px;gap:8px"><div><label class="field-lbl">Stock</label><input type="number" id="pStock" class="input-box" value="${prod?prod.stock||0:"10"}"></div><div><label class="field-lbl">Mínimo</label><input type="number" id="pMinStock" class="input-box" value="${prod?prod.minStock||5:"5"}"></div><div><label class="field-lbl">Icono</label><input type="text" id="pEmoji" class="input-box" value="${prod?escapeHtml(prod.emoji):"📦"}" style="text-align:center"></div></div><label class="field-lbl">Categoría</label><select id="pCat" class="input-box">${["Bebidas","Despensa","Picadera","Otros"].map(c=>`<option value="${c}" ${prod&&prod.cat===c?"selected":""}>${c}</option>`).join("")}</select><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:16px" onclick="saveProduct(${id||"null"})">Guardar</button>${prod?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteProduct(${Number(prod.id)})">Eliminar</button>`:""}`);
+  const cats=getCategories();
+  const options=cats.length?cats:["General"];
+  openModal(`<div class="modal-head"><div class="modal-title">${prod?"Editar Producto":"Nuevo Producto"}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">Nombre</label><input type="text" id="pName" class="input-box" value="${prod?escapeHtml(prod.name):""}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">Venta (RD$)</label><input type="number" id="pPrice" class="input-box" value="${prod?prod.price:""}"></div><div><label class="field-lbl">Costo (RD$)</label><input type="number" id="pCost" class="input-box" value="${prod?prod.cost||0:""}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr 80px;gap:8px"><div><label class="field-lbl">Stock</label><input type="number" id="pStock" class="input-box" value="${prod?prod.stock||0:"10"}"></div><div><label class="field-lbl">Mínimo</label><input type="number" id="pMinStock" class="input-box" value="${prod?prod.minStock||5:"5"}"></div><div><label class="field-lbl">Icono</label><input type="text" id="pEmoji" class="input-box" value="${prod?escapeHtml(prod.emoji):"📦"}" style="text-align:center"></div></div><label class="field-lbl">Categoría</label><select id="pCat" class="input-box">${options.map(c=>`<option value="${escapeHtml(c)}" ${prod&&prod.cat===c?"selected":""}>${escapeHtml(c)}</option>`).join("")}</select><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:16px" onclick="saveProduct(${id||"null"})">Guardar</button>${prod?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteProduct(${Number(prod.id)})">Eliminar</button>`:""}`);
 }
 async function saveProduct(id){
   if(!isAdmin())return;
@@ -644,7 +745,7 @@ function renderHotels(){
     const subLine=r.status==="ocupada"
       ? `${escapeHtml(r.guest||"Huésped")} • Debe: <b>${fmt(pending)}</b>`
       : (r.status==="limpieza"?"En limpieza • Tocar para habilitar":"Disponible • Tocar para entrada");
-    return`<div class="room-row ${r.status}"><button class="room-main" type="button" onclick="openRoomModal(${activeHotelIdx},${rIdx})"><div class="room-top"><span class="room-num">Hab. ${escapeHtml(r.num)}</span><span class="status-tag st-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span></div><div class="room-sub">${subLine}</div><div class="room-meta-line">Tarifa: ${fmt(r.rate||1500)} • Hoy: ${fmt(roomRev)}</div></button><button class="room-cal-btn" type="button" onclick="openSingleRoomCalendar(${activeHotelIdx},${rIdx})"><span>📅 Cal.</span><span class="room-cal-count">${activeBks.length?activeBks.length+" res.":"Libre"}</span></button></div>`;
+    return`<div class="room-row ${r.status}"><button class="room-main" type="button" onclick="openRoomModal(${activeHotelIdx},${rIdx})"><div class="room-top"><span class="room-num">${hotel.id===4?"Apt.":"Hab."} ${escapeHtml(r.num)}</span><span class="status-tag st-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span></div><div class="room-sub">${subLine}</div><div class="room-meta-line">Tarifa: ${fmt(r.rate||1500)} • Hoy: ${fmt(roomRev)}</div></button><button class="room-cal-btn" type="button" onclick="openSingleRoomCalendar(${activeHotelIdx},${rIdx})"><span>📅 Cal.</span><span class="room-cal-count">${activeBks.length?activeBks.length+" res.":"Libre"}</span></button></div>`;
   }).join("");
 }
 
@@ -842,7 +943,7 @@ async function saveHotelsConfig(){
 function switchCajaTab(tab){
   if(tab==="seguridad"&&!isAdmin())return;
   document.querySelectorAll(".sub-tab").forEach(t=>t.classList.toggle("active",t.dataset.sub===tab));
-  ["hoy","historial","seguridad"].forEach(k=>document.getElementById("caja-"+k).style.display=k===tab?"block":"none");
+  ["hoy","historial"].forEach(k=>document.getElementById("caja-"+k).style.display=k===tab?"block":"none");
   renderCaja();
 }
 function calcResumenMovs(movs){
@@ -865,35 +966,30 @@ function calcResumenMovs(movs){
   return{total,efectivo,tarjeta,colmado,hotelesTotal,byHotel,byHotelRoom};
 }
 function renderCaja(){
-  const seg=document.getElementById("tabSeguridadBtn"),backup=document.getElementById("adminBackupRow"),tabs=document.getElementById("cajaSubTabs");
-  if(isAdmin()){seg.style.display="block";backup.style.display="grid";tabs.style.gridTemplateColumns="repeat(3,1fr)"}
-  else{seg.style.display="none";backup.style.display="none";tabs.style.gridTemplateColumns="repeat(2,1fr)"}
+  const backup=document.getElementById("adminBackupRow");
+  if(backup)backup.style.display=isAdmin()?"grid":"none";
 
-  const opts=[{key:"ALL",label:"Todo"},{key:"Colmado",label:"🏪 Colmado"},...state.hotels.map(h=>({key:h.name,label:`🏨 ${h.name}`}))];
+  const opts=[{key:"ALL",label:"Todo"},{key:"Colmado",label:"Colmado"},...state.hotels.map(h=>({key:h.name,label:h.name}))];
   document.getElementById("cajaAreaFilterBar").innerHTML=opts.map(o=>`<button class="cat-chip ${cajaAreaFilter===o.key?"active":""}" type="button" onclick="cajaAreaFilter='${escapeHtml(o.key)}';renderCaja()">${escapeHtml(o.label)}</button>`).join("");
 
   const filtered=cajaAreaFilter==="ALL"?state.movements:state.movements.filter(m=>m.area===cajaAreaFilter);
   const resAll=calcResumenMovs(state.movements),resF=calcResumenMovs(filtered);
 
-  document.getElementById("kpiTotalLabel").textContent=cajaAreaFilter==="ALL"?"Total General Hoy":`Ingresos Hoy • ${cajaAreaFilter}`;
+  document.getElementById("kpiTotalLabel").textContent=cajaAreaFilter==="ALL"?"Total Hoy":cajaAreaFilter;
   document.getElementById("kpiTotalHoy").textContent=fmt(resF.total);
   document.getElementById("kpiEfectivo").textContent="Efectivo: "+fmt(resF.efectivo);
   document.getElementById("kpiTarjeta").textContent="Tarj/Transf: "+fmt(resF.tarjeta);
 
-  const hotelCards=state.hotels.map(h=>`<div class="kpi-box" style="border-left:3px solid var(--indigo)"><div class="k-lbl">🏨 ${escapeHtml(h.name)}</div><div class="k-val" style="color:#c7d2fe">${fmt(resAll.byHotel[h.name]||0)}</div></div>`).join("");
-  document.getElementById("kpiBreakdown").innerHTML=`<div class="kpi-box" style="border-left:3px solid var(--green)"><div class="k-lbl">🏪 Colmado</div><div class="k-val" style="color:var(--green)">${fmt(resAll.colmado)}</div></div><div class="kpi-box" style="border-left:3px solid #818cf8"><div class="k-lbl">🏨 Total Hoteles</div><div class="k-val" style="color:#e0e7ff">${fmt(resAll.hotelesTotal)}</div></div>${hotelCards}`;
+  const areaCards=[
+    `<div class="kpi-box"><div class="k-lbl">Colmado</div><div class="k-val" style="color:var(--green)">${fmt(resAll.colmado)}</div></div>`,
+    ...state.hotels.map(h=>`<div class="kpi-box"><div class="k-lbl">${escapeHtml(h.name)}</div><div class="k-val" style="color:#c7d2fe">${fmt(resAll.byHotel[h.name]||0)}</div></div>`)
+  ].join("");
+  document.getElementById("kpiBreakdown").innerHTML=areaCards;
 
-  const hotelsToShow=cajaAreaFilter==="Colmado"?[]:(cajaAreaFilter==="ALL"?state.hotels:state.hotels.filter(h=>h.name===cajaAreaFilter));
-  document.getElementById("hotelRoomBreakdownWrap").innerHTML=hotelsToShow.map(h=>{
-    const rMap=resAll.byHotelRoom[h.name]||{},rKeys=Object.keys(rMap);
-    const items=rKeys.length?rKeys.map(rk=>`<span class="pill-btn" style="background:var(--indigo-soft);border-color:rgba(99,102,241,.35);color:#e0e7ff">Hab. ${escapeHtml(rk)}: <b>${fmt(rMap[rk])}</b></span>`).join(" "):`<span style="font-size:12px;color:var(--muted)">Sin cobros hoy</span>`;
-    return`<div class="section-card"><div class="section-head"><span style="font-weight:800;font-size:13px">🏨 ${escapeHtml(h.name)}</span><span style="font-weight:900;color:#c7d2fe;font-size:13px">${fmt(resAll.byHotel[h.name]||0)}</span></div><div style="display:flex;flex-wrap:wrap;gap:6px">${items}</div></div>`;
-  }).join("");
-
-  document.getElementById("movsListTitle").textContent=cajaAreaFilter==="ALL"?"Movimientos de Hoy":`Movimientos Hoy • ${cajaAreaFilter}`;
+  document.getElementById("movsListTitle").textContent=cajaAreaFilter==="ALL"?"Movimientos":`Movimientos • ${cajaAreaFilter}`;
   document.getElementById("movimientosHoyList").innerHTML=filtered.length
-    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-left:3px solid ${m.area==="Colmado"?"var(--green)":"var(--indigo)"}"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(m.method)}</span></div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} (${escapeHtml(m.time)} • ${escapeHtml(m.user||"Caja")})</div></div><div style="font-weight:900;color:${m.area==="Colmado"?"var(--green)":"#c7d2fe"};flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
-    : '<div style="color:var(--muted);font-size:13px;text-align:center;padding:14px">Sin cobros en esta sección hoy.</div>';
+    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(m.method)}</span></div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:900;color:var(--green);flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
+    : '<div style="color:var(--muted);font-size:13px;text-align:center;padding:14px">Sin movimientos hoy.</div>';
 
   document.getElementById("historialList").innerHTML=state.history.length
     ? state.history.map((day,idx)=>{
