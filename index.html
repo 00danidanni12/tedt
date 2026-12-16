@@ -59,6 +59,9 @@
   .pill-btn.soft-green{background:var(--green-soft);border-color:rgba(16,185,129,.45);color:var(--green)}
   .pill-btn.danger-soft{background:var(--red-soft);border-color:rgba(239,68,68,.35);color:#fca5a5}
   .role-badge{padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);font-size:11px;font-weight:800;color:var(--muted)}
+  .lang-switch{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:2px;gap:2px}
+  .lang-opt{padding:5px 8px;border-radius:8px;font-size:11px;font-weight:900;color:var(--muted)}
+  .lang-opt.active{background:var(--green);color:var(--green-ink)}
 
   /* VIEWS */
   .view{display:none;padding:12px 14px}
@@ -205,10 +208,16 @@
 <body>
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button class="lang-opt active" data-lang="es" type="button" onclick="setLang('es')">ES</button>
+        <button class="lang-opt" data-lang="ht" type="button" onclick="setLang('ht')">HT</button>
+      </div>
+    </div>
     <div class="brand">
       <img class="brand-logo" src="assets/manager-logo.svg" alt="Logo">
       <div class="brand-name">HOTEL &amp; COLMADO<br>MANAGER</div>
-      <div class="brand-sub">Accede con tu PIN</div>
+      <div class="brand-sub" id="loginSub">Accede con tu PIN</div>
     </div>
     <form onsubmit="submitCredentials(event)">
       <div class="role-switch">
@@ -229,15 +238,19 @@
     <div class="sub" id="headerSub">Productos y stock</div>
   </div>
   <div class="topbar-actions">
+    <div class="lang-switch" role="group" aria-label="Idioma">
+      <button class="lang-opt active" data-lang="es" type="button" onclick="setLang('es')">ES</button>
+      <button class="lang-opt" data-lang="ht" type="button" onclick="setLang('ht')">HT</button>
+    </div>
     <div id="headerRight"></div>
-    <button class="pill-btn danger-soft" type="button" onclick="cerrarSesion()">Salir</button>
+    <button class="pill-btn danger-soft" id="logoutBtn" type="button" onclick="cerrarSesion()">Salir</button>
   </div>
 </div>
 
 <div id="view-colmado" class="view active">
   <div class="search-row">
     <input type="text" id="searchInput" class="input-box" placeholder="Buscar..." oninput="renderProducts()">
-    <button class="pill-btn soft-green" type="button" onclick="openLibreModal()">+ Libre</button>
+    <button class="pill-btn soft-green" id="libreBtn" type="button" onclick="openLibreModal()">+ Libre</button>
     <button class="pill-btn" id="manageCatsBtn" type="button" onclick="openCategoriesModal()" style="display:none">Categorías</button>
   </div>
   <div class="cats" id="catBar"></div>
@@ -248,12 +261,12 @@
         <div style="font-size:12px;color:var(--muted);font-weight:700" id="cartCount">0 artículos ▲</div>
         <div class="cart-total" id="cartTotal">RD$ 0</div>
       </button>
-      <button class="pill-btn danger-soft" type="button" onclick="clearCart()">Vaciar</button>
+      <button class="pill-btn danger-soft" id="clearCartBtn" type="button" onclick="clearCart()">Vaciar</button>
     </div>
     <div class="cart-items-list" id="cartItemsList"></div>
     <div class="cart-actions">
-      <button class="pay-btn btn-cash" type="button" onclick="openCashModal('colmado')">Efectivo</button>
-      <button class="pay-btn btn-card" type="button" onclick="registrarVenta('Tarjeta/Transf')">Tarjeta / Transf</button>
+      <button class="pay-btn btn-cash" id="cartCashBtn" type="button" onclick="openCashModal('colmado')">Efectivo</button>
+      <button class="pay-btn btn-card" id="cartCardBtn" type="button" onclick="registrarVenta('Tarjeta/Transf')">Tarjeta / Transf</button>
     </div>
   </div>
 </div>
@@ -266,9 +279,9 @@
 
 <div id="view-caja" class="view">
   <div class="sub-tabs" id="cajaSubTabs" style="grid-template-columns:repeat(2,1fr)">
-    <button class="sub-tab active" data-sub="hoy" type="button" onclick="switchCajaTab('hoy')">Cuadre Hoy</button>
-    <button class="sub-tab" data-sub="historial" type="button" onclick="switchCajaTab('historial')">Historial</button>
-    </div>
+    <button class="sub-tab active" data-sub="hoy" id="subTabHoy" type="button" onclick="switchCajaTab('hoy')">Cuadre Hoy</button>
+    <button class="sub-tab" data-sub="historial" id="subTabHist" type="button" onclick="switchCajaTab('historial')">Historial</button>
+  </div>
   <div id="caja-hoy">
     <div class="caja-filter-bar" id="cajaAreaFilterBar"></div>
     <div class="kpi-big">
@@ -277,23 +290,22 @@
       <div class="kpi-split"><span id="kpiEfectivo">Efectivo: RD$ 0</span><span>•</span><span id="kpiTarjeta">Tarj/Transf: RD$ 0</span></div>
     </div>
     <div class="kpi-grid" id="kpiBreakdown"></div>
-    <button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarCuadreHoy()">Copiar Cuadre</button>
-    <button class="action-btn" type="button" style="background:var(--indigo);color:#fff" onclick="cerrarDia()">Cerrar Día</button>
+    <button class="action-btn" id="copyCuadreBtn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarCuadreHoy()">Copiar Cuadre</button>
+    <button class="action-btn" id="closeDayBtn" type="button" style="background:var(--indigo);color:#fff" onclick="cerrarDia()">Cerrar Día</button>
     <div id="adminBackupRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
-      <button class="pill-btn" type="button" style="padding:11px" onclick="exportarBackup()">Copia (.json)</button>
-      <button class="pill-btn" type="button" style="padding:11px" onclick="openRestoreModal()">Restaurar</button>
+      <button class="pill-btn" id="backupBtn" type="button" style="padding:11px" onclick="exportarBackup()">Copia (.json)</button>
+      <button class="pill-btn" id="restoreBtn" type="button" style="padding:11px" onclick="openRestoreModal()">Restaurar</button>
     </div>
     <div class="field-lbl" style="margin-top:14px" id="movsListTitle">Movimientos</div>
     <div id="movimientosHoyList"></div>
   </div>
   <div id="caja-historial" style="display:none"><div id="historialList"></div></div>
-  
 </div>
 
 <div class="bottom-nav">
-  <button class="nav-item active" data-tab="colmado" type="button" onclick="switchView('colmado')"><div class="nav-ico">🏪</div><div>Colmado</div></button>
-  <button class="nav-item" data-tab="hoteles" type="button" onclick="switchView('hoteles')"><div class="nav-ico">🏨</div><div>Hoteles</div></button>
-  <button class="nav-item" data-tab="caja" type="button" onclick="switchView('caja')"><div class="nav-ico">💵</div><div>Caja</div></button>
+  <button class="nav-item active" data-tab="colmado" type="button" onclick="switchView('colmado')"><div class="nav-ico">🏪</div><div id="navColmado">Colmado</div></button>
+  <button class="nav-item" data-tab="hoteles" type="button" onclick="switchView('hoteles')"><div class="nav-ico">🏨</div><div id="navHoteles">Hoteles</div></button>
+  <button class="nav-item" data-tab="caja" type="button" onclick="switchView('caja')"><div class="nav-ico">💵</div><div id="navCaja">Caja</div></button>
 </div>
 
 <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal-sheet" id="modalContent"></div></div>
@@ -378,6 +390,352 @@ const DEFAULT_STATE={
   categories:["Bebidas","Despensa","Picadera","Otros"],bookings:[],movements:[],history:[]
 };
 
+const I18N={
+  es:{
+    loginSub:"Accede con tu PIN",
+    admin:"Administrador",
+    operator:"Operador",
+    enter:"Entrar",
+    logout:"Salir",
+    invalidLicense:"Licencia inactiva o PIN no válido.",
+    wrongPin:"PIN incorrecto.",
+    licenseDisabled:"Licencia desactivada.",
+    initRequired:"El administrador debe inicializar los datos antes del primer acceso.",
+    onlyAdminSave:"Solo el administrador puede guardar cambios.",
+    notice:"Aviso",
+    colmado:"Colmado",
+    hoteles:"Hoteles",
+    caja:"Caja",
+    productsAndStock:"Productos y stock",
+    lowStockSub:"Stock bajo",
+    prodsShort:"prod.",
+    newBtn:"+ Nuevo",
+    roomsAndCal:"Habitaciones y calendario por habitación",
+    configure:"Configurar",
+    searchPlaceholder:"Buscar...",
+    freeAmountBtn:"+ Libre",
+    categoriesBtn:"Categorías",
+    allCat:"Todo",
+    outOfStock:"Sin stock",
+    addStockBtn:"+ Stock",
+    editBtn:"Editar",
+    article:"artículo",
+    articles:"artículos",
+    clearBtn:"Vaciar",
+    eachUnit:"c/u",
+    cash:"Efectivo",
+    cardTransf:"Tarjeta / Transf",
+    cardTransfShort:"Tarj/Transf",
+    freeAmountTitle:"Monto Libre",
+    descPlaceholder:"Descripción...",
+    miscItem:"Artículo Varios",
+    addStockTitle:"Sumar Stock",
+    currentStock:"Stock actual",
+    unitsShort:"und.",
+    qtyToAdd:"Cantidad a sumar (+)",
+    saveStockBtn:"Guardar Stock",
+    catsTitle:"Categorías del Colmado",
+    newCat:"Nueva categoría",
+    catPlaceholder:"Ej. Lácteos",
+    addBtn:"Agregar",
+    deleteBtn:"Eliminar",
+    noCats:"No hay categorías configuradas.",
+    product:"producto",
+    products:"productos",
+    editProd:"Editar Producto",
+    newProd:"Nuevo Producto",
+    nameLbl:"Nombre",
+    salePriceLbl:"Venta (RD$)",
+    costPriceLbl:"Costo (RD$)",
+    stockLbl:"Stock",
+    minStockLbl:"Mínimo",
+    iconLbl:"Icono",
+    catLbl:"Categoría",
+    saveBtn:"Guardar",
+    occupiedShort:"ocup.",
+    freePlural:"Libres",
+    occPlural:"Ocup.",
+    cleanPlural:"Limp.",
+    status_libre:"libre",
+    status_ocupada:"ocupada",
+    status_limpieza:"limpieza",
+    guestDefault:"Huésped",
+    owes:"Debe",
+    cleaningTap:"En limpieza • Tocar para habilitar",
+    availTap:"Disponible • Tocar para entrada",
+    rateLbl:"Tarifa",
+    todayLbl:"Hoy",
+    calShort:"Cal.",
+    resShort:"res.",
+    freeSingle:"Libre",
+    prevShort:"Ant.",
+    nextShort:"Sig.",
+    weekdays:["Lu","Ma","Mi","Ju","Vi","Sá","Do"],
+    months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+    roomBookingsOf:"Reservas de",
+    tapDayToBook:"Toca cualquier día disponible (hoy o futuro) para agendar.",
+    bookTitle:"Reservar",
+    checkInLbl:"Entrada",
+    checkOutLbl:"Salida",
+    rateNightLbl:"Tarifa / noche",
+    depositTodayLbl:"Abono hoy",
+    methodLbl:"Método",
+    methodCash:"Efectivo",
+    methodCard:"Tarjeta / Transferencia",
+    saveBookingBtn:"Guardar Reserva",
+    backToCal:"← Volver al calendario",
+    errCheckoutAfter:"La fecha de salida debe ser posterior a la entrada.",
+    errNoPastDays:"No se pueden reservar días anteriores.",
+    errRoomOccupied:"Habitación ocupada en esa fecha.",
+    errOverlap:"Ya hay una reserva en esas fechas.",
+    nightsUnit:"noche/s",
+    totalLbl:"Total",
+    paidLbl:"Pagado",
+    pendingLbl:"Pendiente",
+    settled:"Saldado",
+    chargeCash:"Cobrar Efectivo",
+    chargeCard:"Cobrar Tarj/Transf",
+    deleteBooking:"Eliminar Reserva",
+    modalityLbl:"Modalidad",
+    byNight:"Por Noche",
+    byHour:"Por Hora / Rato",
+    quantityLbl:"Cantidad",
+    initialDeposit:"Abono inicial",
+    registerCheckIn:"Registrar Entrada",
+    roomInCleaning:"Habitación en limpieza.",
+    markAvailable:"Marcar Disponible",
+    paidDeposit:"Abonado",
+    checkOutCash:"Salida Efectivo",
+    checkOutCard:"Salida Tarj/Transf",
+    cashPaymentTitle:"Cobro en Efectivo",
+    receivedLbl:"Recibido (RD$)",
+    changeLbl:"Devuelta",
+    confirmPayment:"Confirmar Cobro",
+    configHotelsTitle:"Configurar Hoteles",
+    hotelNameLbl:"Nombre Hotel",
+    roomsRangeLbl:"Habitaciones (1–30)",
+    editRoomNames:"Editar nombres de habitaciones",
+    saveChanges:"Guardar Cambios",
+    roomsOf:"Habitaciones",
+    roomLbl:"Habitación",
+    saveNames:"Guardar nombres",
+    cuadreHoy:"Cuadre Hoy",
+    historial:"Historial",
+    totalToday:"Total Hoy",
+    copyCuadre:"Copiar Cuadre",
+    closeDay:"Cerrar Día",
+    backupJson:"Copia (.json)",
+    restoreBtn:"Restaurar",
+    movementsLbl:"Movimientos",
+    noMovsToday:"Sin movimientos hoy.",
+    noClosings:"Sin cierres guardados.",
+    cuadreCopied:"Cuadre copiado",
+    readyToPaste:"Resumen listo para pegar.",
+    cashSummaryTitle:"Resumen de caja",
+    closedAt:"Cerrado",
+    copySummary:"Copiar resumen",
+    deleteRecord:"Eliminar Registro",
+    restoreTitle:"Restaurar Copia",
+    pasteJson:"Pega el JSON",
+    loadData:"Cargar Datos",
+    invalidFormat:"Formato no válido.",
+    mode_Noche:"Noche",
+    mode_Hora:"Hora"
+  },
+  ht:{
+    loginSub:"Antre ak PIN ou",
+    admin:"Administratè",
+    operator:"Operatè",
+    enter:"Antre",
+    logout:"Soti",
+    invalidLicense:"Lisans pa aktif oswa PIN pa bon.",
+    wrongPin:"PIN pa kòrèk.",
+    licenseDisabled:"Lisans dezaktive.",
+    initRequired:"Administratè a dwe prepare done yo anvan premye aksè.",
+    onlyAdminSave:"Se sèlman administratè a ki ka sove chanjman.",
+    notice:"Avi",
+    colmado:"Boutik",
+    hoteles:"Otèl",
+    caja:"Kès",
+    productsAndStock:"Pwodwi ak estòk",
+    lowStockSub:"Estòk ba",
+    prodsShort:"pwod.",
+    newBtn:"+ Nouvo",
+    roomsAndCal:"Chanm ak kalandriye pou chak chanm",
+    configure:"Konfigire",
+    searchPlaceholder:"Chèche...",
+    freeAmountBtn:"+ Lib",
+    categoriesBtn:"Kategori",
+    allCat:"Tout",
+    outOfStock:"Pa gen estòk",
+    addStockBtn:"+ Estòk",
+    editBtn:"Modifye",
+    article:"atik",
+    articles:"atik",
+    clearBtn:"Vide",
+    eachUnit:"chak",
+    cash:"Kach",
+    cardTransf:"Kat / Transfè",
+    cardTransfShort:"Kat/Transfè",
+    freeAmountTitle:"Montan Lib",
+    descPlaceholder:"Deskripsyon...",
+    miscItem:"Atik Divès",
+    addStockTitle:"Ajoute Estòk",
+    currentStock:"Estòk aktyèl",
+    unitsShort:"inite",
+    qtyToAdd:"Kantite pou ajoute (+)",
+    saveStockBtn:"Sove Estòk",
+    catsTitle:"Kategori Boutik la",
+    newCat:"Nouvo kategori",
+    catPlaceholder:"Egz. Lèt ak fwomaj",
+    addBtn:"Ajoute",
+    deleteBtn:"Efase",
+    noCats:"Pa gen kategori konfigire.",
+    product:"pwodwi",
+    products:"pwodwi",
+    editProd:"Modifye Pwodwi",
+    newProd:"Nouvo Pwodwi",
+    nameLbl:"Non",
+    salePriceLbl:"Pri Vant (RD$)",
+    costPriceLbl:"Pri Achte (RD$)",
+    stockLbl:"Estòk",
+    minStockLbl:"Minimòm",
+    iconLbl:"Ikòn",
+    catLbl:"Kategori",
+    saveBtn:"Sove",
+    occupiedShort:"okipe",
+    freePlural:"Lib",
+    occPlural:"Okipe",
+    cleanPlural:"Netwayaj",
+    status_libre:"lib",
+    status_ocupada:"okipe",
+    status_limpieza:"netwayaj",
+    guestDefault:"Kliyan",
+    owes:"Dwe",
+    cleaningTap:"Nan netwayaj • Peze pou libere",
+    availTap:"Disponib • Peze pou antre kliyan",
+    rateLbl:"Tarif",
+    todayLbl:"Jodi a",
+    calShort:"Kal.",
+    resShort:"rez.",
+    freeSingle:"Lib",
+    prevShort:"Anvan",
+    nextShort:"Suivan",
+    weekdays:["Le","Ma","Mè","Je","Va","Sa","Di"],
+    months:["janvye","fevriye","mas","avril","me","jen","jiyè","out","septanm","oktòb","novanm","desanm"],
+    roomBookingsOf:"Rezèvasyon pou",
+    tapDayToBook:"Peze nenpòt jou ki disponib (jodi a oswa pita) pou rezève.",
+    bookTitle:"Rezève",
+    checkInLbl:"Antre",
+    checkOutLbl:"Soti",
+    rateNightLbl:"Tarif / nwit",
+    depositTodayLbl:"Avans jodi a",
+    methodLbl:"Metòd",
+    methodCash:"Kach",
+    methodCard:"Kat / Transfè",
+    saveBookingBtn:"Sove Rezèvasyon",
+    backToCal:"← Tounen nan kalandriye",
+    errCheckoutAfter:"Dat soti a dwe apre dat antre a.",
+    errNoPastDays:"Ou pa ka rezève jou ki pase deja.",
+    errRoomOccupied:"Chanm nan okipe nan dat sa a.",
+    errOverlap:"Gen yon rezèvasyon deja nan dat sa yo.",
+    nightsUnit:"nwit",
+    totalLbl:"Total",
+    paidLbl:"Peye",
+    pendingLbl:"Rès pou peye",
+    settled:"Peye nèt",
+    chargeCash:"Kobre Kach",
+    chargeCard:"Kobre Kat/Transfè",
+    deleteBooking:"Efase Rezèvasyon",
+    modalityLbl:"Modalite",
+    byNight:"Pa Nwit",
+    byHour:"Pa Lè / Moman",
+    quantityLbl:"Kantite",
+    initialDeposit:"Premye avans",
+    registerCheckIn:"Anrejistre Antre",
+    roomInCleaning:"Chanm nan nan netwayaj.",
+    markAvailable:"Make Disponib",
+    paidDeposit:"Avanse",
+    checkOutCash:"Soti Kach",
+    checkOutCard:"Soti Kat/Transfè",
+    cashPaymentTitle:"Peman Kach",
+    receivedLbl:"Kòb Resevwa (RD$)",
+    changeLbl:"Monnen",
+    confirmPayment:"Konfime Peman",
+    configHotelsTitle:"Konfigire Otèl",
+    hotelNameLbl:"Non Otèl",
+    roomsRangeLbl:"Chanm (1–30)",
+    editRoomNames:"Modifye non chanm yo",
+    saveChanges:"Sove Chanjman",
+    roomsOf:"Chanm yo",
+    roomLbl:"Chanm",
+    saveNames:"Sove non yo",
+    cuadreHoy:"Kès Jodi a",
+    historial:"Istorik",
+    totalToday:"Total Jodi a",
+    copyCuadre:"Kopye Rapò Kès",
+    closeDay:"Fèmen Jounen",
+    backupJson:"Kopi (.json)",
+    restoreBtn:"Restore",
+    movementsLbl:"Mouvman",
+    noMovsToday:"Pa gen mouvman jodi a.",
+    noClosings:"Pa gen fèmti sove.",
+    cuadreCopied:"Rapò kopye",
+    readyToPaste:"Rezime a prè pou kole.",
+    cashSummaryTitle:"Rezime kès",
+    closedAt:"Fèmen",
+    copySummary:"Kopye rezime",
+    deleteRecord:"Efase Dosye",
+    restoreTitle:"Restore Kopi",
+    pasteJson:"Kole JSON la",
+    loadData:"Chaje Done",
+    invalidFormat:"Fòma a pa bon.",
+    mode_Noche:"Nwit",
+    mode_Hora:"Lè"
+  }
+};
+
+let currentLang=(()=>{try{return localStorage.getItem("hcm_lang")==="ht"?"ht":"es"}catch{return"es"}})();
+const t=k=>(I18N[currentLang]&&I18N[currentLang][k])||I18N.es[k]||k;
+const trStatus=st=>t("status_"+st)||st;
+const trMode=m=>t("mode_"+m)||m;
+const trMethod=m=>m==="Efectivo"?t("cash"):t("cardTransfShort");
+const unitShortLabel=hotel=>hotel&&hotel.id===4?"Apt.":"Hab.";
+
+function applyStaticTranslations(){
+  document.documentElement.lang=currentLang;
+  document.querySelectorAll(".lang-opt").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===currentLang));
+  const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
+  setTxt("loginSub",t("loginSub"));
+  setTxt("adminLoginRole",t("admin"));
+  setTxt("employeeLoginRole",t("operator"));
+  setTxt("loginSubmit",t("enter"));
+  setTxt("logoutBtn",t("logout"));
+  const sInp=document.getElementById("searchInput");
+  if(sInp)sInp.placeholder=t("searchPlaceholder");
+  setTxt("libreBtn",t("freeAmountBtn"));
+  setTxt("manageCatsBtn",t("categoriesBtn"));
+  setTxt("clearCartBtn",t("clearBtn"));
+  setTxt("cartCashBtn",t("cash"));
+  setTxt("cartCardBtn",t("cardTransf"));
+  setTxt("subTabHoy",t("cuadreHoy"));
+  setTxt("subTabHist",t("historial"));
+  setTxt("copyCuadreBtn",t("copyCuadre"));
+  setTxt("closeDayBtn",t("closeDay"));
+  setTxt("backupBtn",t("backupJson"));
+  setTxt("restoreBtn",t("restoreBtn"));
+  setTxt("navColmado",t("colmado"));
+  setTxt("navHoteles",t("hoteles"));
+  setTxt("navCaja",t("caja"));
+}
+
+function setLang(lang){
+  currentLang=lang==="ht"?"ht":"es";
+  try{localStorage.setItem("hcm_lang",currentLang)}catch{}
+  applyStaticTranslations();
+  if(state)switchView(currentView);
+}
+
 let state=null,currentRole=null,supabaseSession=null,selectedLoginRole="admin",currentView="colmado",selectedCat="Todo",cart=[],cartExpanded=false,activeHotelIdx=0,roomCalCtx=null,cajaAreaFilter="ALL",libreBuffer="",licenseCheckTimer=null,licenseCheckPending=false;
 
 const clone=v=>JSON.parse(JSON.stringify(v));
@@ -385,7 +743,7 @@ const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const isAdmin=()=>currentRole==="admin";
 const fmt=n=>"RD$ "+Number(n||0).toLocaleString("es-DO");
 const nowStr=()=>new Date().toLocaleTimeString("es-DO",{hour:"2-digit",minute:"2-digit"});
-const todayDateStr=()=>new Date().toLocaleDateString("es-DO",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+const todayDateStr=()=>new Date().toLocaleDateString(currentLang==="ht"?"fr-HT":"es-DO",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
 const todayIso=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const dateStrFromParts=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 const addDaysIso=(ds,days)=>{const[y,m,d]=ds.split("-").map(Number);const dt=new Date(y,m-1,d+days);return dateStrFromParts(dt.getFullYear(),dt.getMonth(),dt.getDate())};
@@ -448,7 +806,7 @@ async function supabaseRequest(path,{method="GET",body=null,useAuth=true,retry=t
     supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:supabaseSession.refresh_token},useAuth:false,retry:false});
     return supabaseRequest(path,{method,body,useAuth,retry:false});
   }
-  if(!res.ok){const err=new Error(data?.message||data?.msg||`Error de servidor (${res.status}).`);err.code=data?.code||data?.error_code||"";throw err}
+  if(!res.ok){const err=new Error(data?.message||data?.msg||`Error (${res.status}).`);err.code=data?.code||data?.error_code||"";throw err}
   return data;
 }
 const appRpc=(name,params={})=>supabaseRequest(`/rest/v1/rpc/${name}`,{method:"POST",body:params});
@@ -459,7 +817,7 @@ async function loadBusinessState(){
     return mergeServerState(saved,null);
   }catch(err){
     if(err.code!=="P0002"&&!err.message.includes("not been initialized"))throw err;
-    if(!isAdmin())throw new Error("El administrador debe inicializar los datos antes del primer acceso.");
+    if(!isAdmin())throw new Error(t("initRequired"));
     const saved=await appRpc("app_initialize_state",{p_state:cleanState(DEFAULT_STATE)});
     return mergeServerState(saved,DEFAULT_STATE);
   }
@@ -481,7 +839,7 @@ async function submitCredentials(e){
   try{
     supabaseSession=await supabaseRequest("/auth/v1/token?grant_type=password",{method:"POST",body:{email:cred.email,password:cred.prefix+pin},useAuth:false});
     currentRole=await appRpc("app_current_role");
-    if(currentRole!==selectedLoginRole)throw new Error("Licencia inactiva o PIN no válido.");
+    if(currentRole!==selectedLoginRole)throw new Error(t("invalidLicense"));
     state=await loadBusinessState();
     document.getElementById("loginScreen").style.display="none";
     if(licenseCheckTimer)clearInterval(licenseCheckTimer);
@@ -489,7 +847,7 @@ async function submitCredentials(e){
     switchView("colmado");
   }catch(err){
     supabaseSession=null;currentRole=null;state=null;
-    errEl.textContent=err.code==="invalid_credentials"?"PIN incorrecto.":err.message;
+    errEl.textContent=err.code==="invalid_credentials"?t("wrongPin"):err.message;
   }finally{document.getElementById("loginPin").value="";btn.disabled=false}
 }
 async function checkAppLicense(){
@@ -502,7 +860,7 @@ async function checkAppLicense(){
       supabaseSession=null;currentRole=null;state=null;cart=[];
       closeModal();
       document.getElementById("loginScreen").style.display="flex";
-      document.getElementById("loginError").textContent="Licencia desactivada.";
+      document.getElementById("loginError").textContent=t("licenseDisabled");
     }
   }catch{}finally{licenseCheckPending=false}
 }
@@ -515,7 +873,7 @@ async function cerrarSesion(){
 
 function openModal(html){document.getElementById("modalContent").innerHTML=html;document.getElementById("modalBg").classList.add("open")}
 function closeModal(){roomCalCtx=null;document.getElementById("modalBg").classList.remove("open")}
-function showApiError(err){openModal(`<div class="modal-head"><div class="modal-title">Aviso</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:#fca5a5">${escapeHtml(err.message)}</p>`)}
+function showApiError(err){openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("notice"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:#fca5a5">${escapeHtml(err.message)}</p>`)}
 
 function renderCurrentView(){
   if(!state)return;
@@ -527,7 +885,7 @@ function renderCurrentView(){
 }
 
 async function guardarDatos(){
-  if(!isAdmin()){showApiError(new Error("Solo el administrador puede guardar cambios."));return false}
+  if(!isAdmin()){showApiError(new Error(t("onlyAdminSave")));return false}
   const snapshot=clone(state);
   try{
     const saved=await appRpc("app_save_admin_state",{p_state:cleanState(state)});
@@ -553,23 +911,24 @@ async function applyServerMutation(name,params,onSuccess){
 
 function switchView(view){
   currentView=view;
+  applyStaticTranslations();
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   document.getElementById("view-"+view).classList.add("active");
   document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.tab===view));
-  const titleEl=document.getElementById("headerTitle"),subEl=document.getElementById("headerSub"),rightEl=document.getElementById("headerRight"),roleLabel=isAdmin()?"Admin":"Operador";
+  const titleEl=document.getElementById("headerTitle"),subEl=document.getElementById("headerSub"),rightEl=document.getElementById("headerRight"),roleLabel=isAdmin()?"Admin":t("operator");
   if(view==="colmado"){
     const lowCount=state?state.products.filter(p=>(p.stock||0)<=(p.minStock||5)).length:0;
-    titleEl.textContent="Colmado";
-    subEl.textContent=lowCount>0?`Stock bajo: ${lowCount} prod. • ${roleLabel}`:`Productos y stock • ${roleLabel}`;
-    rightEl.innerHTML=isAdmin()?`<button class="pill-btn primary" type="button" onclick="openProductModal()">+ Nuevo</button>`:`<span class="role-badge">${roleLabel}</span>`;
+    titleEl.textContent=t("colmado");
+    subEl.textContent=lowCount>0?`${t("lowStockSub")}: ${lowCount} ${t("prodsShort")} • ${roleLabel}`:`${t("productsAndStock")} • ${roleLabel}`;
+    rightEl.innerHTML=isAdmin()?`<button class="pill-btn primary" type="button" onclick="openProductModal()">${escapeHtml(t("newBtn"))}</button>`:`<span class="role-badge">${escapeHtml(roleLabel)}</span>`;
     renderProducts();
   }else if(view==="hoteles"){
-    titleEl.textContent="Hoteles";
-    subEl.textContent=`Habitaciones y calendario por habitación • ${roleLabel}`;
-    rightEl.innerHTML=isAdmin()?'<button class="pill-btn" type="button" onclick="openHotelConfigModal()">Configurar</button>':`<span class="role-badge">${roleLabel}</span>`;
+    titleEl.textContent=t("hoteles");
+    subEl.textContent=`${t("roomsAndCal")} • ${roleLabel}`;
+    rightEl.innerHTML=isAdmin()?`<button class="pill-btn" type="button" onclick="openHotelConfigModal()">${escapeHtml(t("configure"))}</button>`:`<span class="role-badge">${escapeHtml(roleLabel)}</span>`;
     renderHotels();
   }else{
-    titleEl.textContent="Caja";
+    titleEl.textContent=t("caja");
     subEl.textContent=`${todayDateStr()} • ${roleLabel}`;
     rightEl.innerHTML="";
     renderCaja();
@@ -588,10 +947,10 @@ function selectCategory(cat){
 }
 function renderProdCard(p){
   const inCart=cart.find(i=>i.id===p.id),out=(p.stock||0)<=0,low=!out&&(p.stock||0)<=(p.minStock||5);
-  const stockBadge=out?'<span class="stock-tag zero">Sin stock</span>':`<span class="stock-tag ${low?"low":""}">${p.stock}</span>`;
+  const stockBadge=out?`<span class="stock-tag zero">${escapeHtml(t("outOfStock"))}</span>`:`<span class="stock-tag ${low?"low":""}">${p.stock}</span>`;
   const topRight=inCart?`<span class="prod-badge">${inCart.qty}</span>`:stockBadge;
   const adminControls=isAdmin()
-    ? `<div class="prod-actions"><button class="mini-btn stock-add" type="button" onclick="openRestockModal(${Number(p.id)})">+ Stock</button><button class="mini-btn edit-btn" type="button" onclick="openProductModal(${Number(p.id)})">Editar</button></div>`
+    ? `<div class="prod-actions"><button class="mini-btn stock-add" type="button" onclick="openRestockModal(${Number(p.id)})">${escapeHtml(t("addStockBtn"))}</button><button class="mini-btn edit-btn" type="button" onclick="openProductModal(${Number(p.id)})">${escapeHtml(t("editBtn"))}</button></div>`
     : "";
   return`<div class="prod-card ${out?"out-stock":""}"><button class="prod-tap-area" type="button" onclick="addToCart(${Number(p.id)})"><div class="prod-top"><span class="prod-emoji">${escapeHtml(p.emoji||"📦")}</span>${topRight}</div><div class="prod-name">${escapeHtml(p.name)}</div><div class="prod-price">${fmt(p.price)}</div></button>${adminControls}</div>`;
 }
@@ -603,7 +962,8 @@ function renderProducts(){
   if(selectedCat!=="Todo"&&!cats.includes(selectedCat))selectedCat="Todo";
   document.getElementById("catBar").innerHTML=cats.map(c=>{
     const encoded=encodeURIComponent(c);
-    return`<button class="cat-chip ${selectedCat===c?"active":""}" type="button" onclick="selectCategory(decodeURIComponent('${encoded}'))">${escapeHtml(c)}</button>`;
+    const label=c==="Todo"?t("allCat"):c;
+    return`<button class="cat-chip ${selectedCat===c?"active":""}" type="button" onclick="selectCategory(decodeURIComponent('${encoded}'))">${escapeHtml(label)}</button>`;
   }).join("");
   const q=document.getElementById("searchInput").value.trim().toLowerCase();
   const filtered=state.products.filter(p=>(selectedCat==="Todo"||(p.cat||"General")===selectedCat)&&p.name.toLowerCase().includes(q));
@@ -643,21 +1003,21 @@ function renderCartBar(){
   if(!cart.length){bar.style.display="none";return}
   bar.style.display="block";
   const count=cart.reduce((s,i)=>s+i.qty,0);
-  document.getElementById("cartCount").textContent=`${count} artículo${count>1?"s":""} ${cartExpanded?"▼":"▲"}`;
+  document.getElementById("cartCount").textContent=`${count} ${count>1?t("articles"):t("article")} ${cartExpanded?"▼":"▲"}`;
   document.getElementById("cartTotal").textContent=fmt(cartTotalAmount());
   const list=document.getElementById("cartItemsList");
   list.classList.toggle("open",cartExpanded);
-  list.innerHTML=cart.map((item,idx)=>`<div class="cart-row"><div><div style="font-weight:700">${escapeHtml(item.name)}</div><div style="font-size:11px;color:var(--muted)">${fmt(item.price)} c/u</div></div><div class="qty-ctrl"><button class="qty-btn" type="button" onclick="updateCartQty(${idx},-1)">-</button><span style="font-weight:800;min-width:18px;text-align:center">${item.qty}</span><button class="qty-btn" type="button" onclick="updateCartQty(${idx},1)">+</button></div></div>`).join("");
+  list.innerHTML=cart.map((item,idx)=>`<div class="cart-row"><div><div style="font-weight:700">${escapeHtml(item.name)}</div><div style="font-size:11px;color:var(--muted)">${fmt(item.price)} ${escapeHtml(t("eachUnit"))}</div></div><div class="qty-ctrl"><button class="qty-btn" type="button" onclick="updateCartQty(${idx},-1)">-</button><span style="font-weight:800;min-width:18px;text-align:center">${item.qty}</span><button class="qty-btn" type="button" onclick="updateCartQty(${idx},1)">+</button></div></div>`).join("");
 }
 function openLibreModal(){
   libreBuffer="";
-  openModal(`<div class="modal-head"><div class="modal-title">Monto Libre</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><input type="text" id="libreDesc" class="input-box" placeholder="Descripción..." style="margin-bottom:10px"><div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:right;font-size:28px;font-weight:900;color:var(--green)" id="libreDisplay">RD$ 0</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,"C",0,"OK"].map(k=>`<button class="key-btn" type="button" style="${k==="OK"?"background:var(--green);color:var(--green-ink)":""}" onclick="pressLibreKey('${k}')">${k}</button>`).join("")}</div>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("freeAmountTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><input type="text" id="libreDesc" class="input-box" placeholder="${escapeHtml(t("descPlaceholder"))}" style="margin-bottom:10px"><div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:right;font-size:28px;font-weight:900;color:var(--green)" id="libreDisplay">RD$ 0</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,"C",0,"OK"].map(k=>`<button class="key-btn" type="button" style="${k==="OK"?"background:var(--green);color:var(--green-ink)":""}" onclick="pressLibreKey('${k}')">${k}</button>`).join("")}</div>`);
 }
 function pressLibreKey(k){
   if(k==="C")libreBuffer="";
   else if(k==="OK"){
     const val=parseInt(libreBuffer||"0",10);
-    if(val>0){const desc=document.getElementById("libreDesc").value.trim()||"Artículo Varios";cart.push({id:"libre_"+Date.now(),name:desc,price:val,qty:1});closeModal();renderProducts()}
+    if(val>0){const desc=document.getElementById("libreDesc").value.trim()||t("miscItem");cart.push({id:"libre_"+Date.now(),name:desc,price:val,qty:1});closeModal();renderProducts()}
     return;
   }else if(libreBuffer.length<7)libreBuffer+=k;
   document.getElementById("libreDisplay").textContent=fmt(parseInt(libreBuffer||"0",10));
@@ -671,7 +1031,7 @@ async function registrarVenta(method){
 function openRestockModal(id){
   if(!isAdmin())return;
   const p=state.products.find(x=>x.id===id);if(!p)return;
-  openModal(`<div class="modal-head"><div class="modal-title">Sumar Stock</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div style="font-weight:800;font-size:15px;margin-bottom:4px">${escapeHtml(p.emoji||"📦")} ${escapeHtml(p.name)}</div><div style="font-size:12px;color:var(--muted);margin-bottom:10px">Stock actual: ${p.stock||0} und.</div><label class="field-lbl">Cantidad a sumar (+)</label><input type="number" id="restockQty" class="input-box" min="1" value="10"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:14px" onclick="confirmRestock(${Number(p.id)})">Guardar Stock</button>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("addStockTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div style="font-weight:800;font-size:15px;margin-bottom:4px">${escapeHtml(p.emoji||"📦")} ${escapeHtml(p.name)}</div><div style="font-size:12px;color:var(--muted);margin-bottom:10px">${escapeHtml(t("currentStock"))}: ${p.stock||0} ${escapeHtml(t("unitsShort"))}.</div><label class="field-lbl">${escapeHtml(t("qtyToAdd"))}</label><input type="number" id="restockQty" class="input-box" min="1" value="10"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:14px" onclick="confirmRestock(${Number(p.id)})">${escapeHtml(t("saveStockBtn"))}</button>`);
 }
 async function confirmRestock(id){
   if(!isAdmin())return;
@@ -685,10 +1045,10 @@ function openCategoriesModal(){
     ? cats.map(c=>{
         const count=state.products.filter(p=>(p.cat||"General")===c).length;
         const enc=encodeURIComponent(c);
-        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-weight:800;font-size:14px">${escapeHtml(c)}</div><div style="font-size:11px;color:var(--muted)">${count} producto${count===1?"":"s"}</div></div><button class="pill-btn danger-soft" type="button" onclick="removeCategory(decodeURIComponent('${enc}'))">Eliminar</button></div>`;
+        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-weight:800;font-size:14px">${escapeHtml(c)}</div><div style="font-size:11px;color:var(--muted)">${count} ${escapeHtml(count===1?t("product"):t("products"))}</div></div><button class="pill-btn danger-soft" type="button" onclick="removeCategory(decodeURIComponent('${enc}'))">${escapeHtml(t("deleteBtn"))}</button></div>`;
       }).join("")
-    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">No hay categorías configuradas.</div>`;
-  openModal(`<div class="modal-head"><div class="modal-title">Categorías del Colmado</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl" style="margin-top:0">Nueva categoría</label><div style="display:flex;gap:8px;margin-bottom:12px"><input type="text" id="newCatName" class="input-box" placeholder="Ej. Lácteos"><button class="pill-btn primary" type="button" onclick="addCategory()">Agregar</button></div>${rows}`);
+    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">${escapeHtml(t("noCats"))}</div>`;
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("catsTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl" style="margin-top:0">${escapeHtml(t("newCat"))}</label><div style="display:flex;gap:8px;margin-bottom:12px"><input type="text" id="newCatName" class="input-box" placeholder="${escapeHtml(t("catPlaceholder"))}"><button class="pill-btn primary" type="button" onclick="addCategory()">${escapeHtml(t("addBtn"))}</button></div>${rows}`);
 }
 async function addCategory(){
   if(!isAdmin())return;
@@ -713,7 +1073,7 @@ function openProductModal(id=null){
   const prod=id?state.products.find(p=>p.id===id):null;
   const cats=getCategories();
   const options=cats.length?cats:["General"];
-  openModal(`<div class="modal-head"><div class="modal-title">${prod?"Editar Producto":"Nuevo Producto"}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">Nombre</label><input type="text" id="pName" class="input-box" value="${prod?escapeHtml(prod.name):""}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">Venta (RD$)</label><input type="number" id="pPrice" class="input-box" value="${prod?prod.price:""}"></div><div><label class="field-lbl">Costo (RD$)</label><input type="number" id="pCost" class="input-box" value="${prod?prod.cost||0:""}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr 80px;gap:8px"><div><label class="field-lbl">Stock</label><input type="number" id="pStock" class="input-box" value="${prod?prod.stock||0:"10"}"></div><div><label class="field-lbl">Mínimo</label><input type="number" id="pMinStock" class="input-box" value="${prod?prod.minStock||5:"5"}"></div><div><label class="field-lbl">Icono</label><input type="text" id="pEmoji" class="input-box" value="${prod?escapeHtml(prod.emoji):"📦"}" style="text-align:center"></div></div><label class="field-lbl">Categoría</label><select id="pCat" class="input-box">${options.map(c=>`<option value="${escapeHtml(c)}" ${prod&&prod.cat===c?"selected":""}>${escapeHtml(c)}</option>`).join("")}</select><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:16px" onclick="saveProduct(${id||"null"})">Guardar</button>${prod?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteProduct(${Number(prod.id)})">Eliminar</button>`:""}`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(prod?t("editProd"):t("newProd"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("nameLbl"))}</label><input type="text" id="pName" class="input-box" value="${prod?escapeHtml(prod.name):""}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("salePriceLbl"))}</label><input type="number" id="pPrice" class="input-box" value="${prod?prod.price:""}"></div><div><label class="field-lbl">${escapeHtml(t("costPriceLbl"))}</label><input type="number" id="pCost" class="input-box" value="${prod?prod.cost||0:""}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr 80px;gap:8px"><div><label class="field-lbl">${escapeHtml(t("stockLbl"))}</label><input type="number" id="pStock" class="input-box" value="${prod?prod.stock||0:"10"}"></div><div><label class="field-lbl">${escapeHtml(t("minStockLbl"))}</label><input type="number" id="pMinStock" class="input-box" value="${prod?prod.minStock||5:"5"}"></div><div><label class="field-lbl">${escapeHtml(t("iconLbl"))}</label><input type="text" id="pEmoji" class="input-box" value="${prod?escapeHtml(prod.emoji):"📦"}" style="text-align:center"></div></div><label class="field-lbl">${escapeHtml(t("catLbl"))}</label><select id="pCat" class="input-box">${options.map(c=>`<option value="${escapeHtml(c)}" ${prod&&prod.cat===c?"selected":""}>${escapeHtml(c)}</option>`).join("")}</select><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:16px" onclick="saveProduct(${id||"null"})">${escapeHtml(t("saveBtn"))}</button>${prod?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteProduct(${Number(prod.id)})">${escapeHtml(t("deleteBtn"))}</button>`:""}`);
 }
 async function saveProduct(id){
   if(!isAdmin())return;
@@ -749,7 +1109,7 @@ function renderHotels(){
   document.getElementById("hotelTabs").innerHTML=state.hotels.map((h,idx)=>{
     const occ=h.rooms.filter(r=>r.status==="ocupada").length;
     const hStats=getHotelTodayStats(h.name);
-    return`<button class="hotel-tab ${activeHotelIdx===idx?"active":""}" type="button" onclick="activeHotelIdx=${idx};renderHotels()"><div class="ht-name">${escapeHtml(h.name)}</div><div class="ht-occ">${occ}/${h.rooms.length} ocup.</div><div class="ht-rev">${fmt(hStats.total)}</div></button>`;
+    return`<button class="hotel-tab ${activeHotelIdx===idx?"active":""}" type="button" onclick="activeHotelIdx=${idx};renderHotels()"><div class="ht-name">${escapeHtml(h.name)}</div><div class="ht-occ">${occ}/${h.rooms.length} ${escapeHtml(t("occupiedShort"))}</div><div class="ht-rev">${fmt(hStats.total)}</div></button>`;
   }).join("");
 
   const hotel=state.hotels[activeHotelIdx];
@@ -759,7 +1119,7 @@ function renderHotels(){
   const limpieza=hotel.rooms.filter(r=>r.status==="limpieza").length;
   const todayStr=todayIso();
 
-  document.getElementById("hotelSummaryBar").innerHTML=`<div class="hotel-pills"><span style="color:var(--green)">● ${libres} Libres</span><span style="color:#c7d2fe">● ${ocupadas} Ocup.</span><span style="color:var(--amber)">● ${limpieza} Limp.</span></div><div style="font-weight:900;color:#c7d2fe">${fmt(hStats.total)}</div>`;
+  document.getElementById("hotelSummaryBar").innerHTML=`<div class="hotel-pills"><span style="color:var(--green)">● ${libres} ${escapeHtml(t("freePlural"))}</span><span style="color:#c7d2fe">● ${ocupadas} ${escapeHtml(t("occPlural"))}</span><span style="color:var(--amber)">● ${limpieza} ${escapeHtml(t("cleanPlural"))}</span></div><div style="font-weight:900;color:#c7d2fe">${fmt(hStats.total)}</div>`;
 
   const ordered=[...hotel.rooms.map((r,idx)=>({r,idx}))].sort((a,b)=>{
     const rank=s=>s==="ocupada"?0:s==="libre"?1:2;
@@ -771,9 +1131,9 @@ function renderHotels(){
     const pending=Math.max(0,roomTotal(r)-(r.paid||0)),roomRev=hStats.byRoom[String(r.num)]||0;
     const activeBks=(state.bookings||[]).filter(b=>String(b.hotelId)===String(hotel.id)&&String(b.roomNum)===String(r.num)&&b.checkOut>=todayStr);
     const subLine=r.status==="ocupada"
-      ? `${escapeHtml(r.guest||"Huésped")} • Debe: <b>${fmt(pending)}</b>`
-      : (r.status==="limpieza"?"En limpieza • Tocar para habilitar":"Disponible • Tocar para entrada");
-    return`<div class="room-row ${r.status}"><button class="room-main" type="button" onclick="openRoomModal(${activeHotelIdx},${rIdx})"><div class="room-top"><span class="room-num">${hotel.id===4?"Apt.":"Hab."} ${escapeHtml(r.num)}</span><span class="status-tag st-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span></div><div class="room-sub">${subLine}</div><div class="room-meta-line">Tarifa: ${fmt(r.rate||1500)} • Hoy: ${fmt(roomRev)}</div></button><button class="room-cal-btn" type="button" onclick="openSingleRoomCalendar(${activeHotelIdx},${rIdx})"><span>📅 Cal.</span><span class="room-cal-count">${activeBks.length?activeBks.length+" res.":"Libre"}</span></button></div>`;
+      ? `${escapeHtml(r.guest||t("guestDefault"))} • ${escapeHtml(t("owes"))}: <b>${fmt(pending)}</b>`
+      : (r.status==="limpieza"?escapeHtml(t("cleaningTap")):escapeHtml(t("availTap")));
+    return`<div class="room-row ${r.status}"><button class="room-main" type="button" onclick="openRoomModal(${activeHotelIdx},${rIdx})"><div class="room-top"><span class="room-num">${unitShortLabel(hotel)} ${escapeHtml(r.num)}</span><span class="status-tag st-${escapeHtml(r.status)}">${escapeHtml(trStatus(r.status))}</span></div><div class="room-sub">${subLine}</div><div class="room-meta-line">${escapeHtml(t("rateLbl"))}: ${fmt(r.rate||1500)} • ${escapeHtml(t("todayLbl"))}: ${fmt(roomRev)}</div></button><button class="room-cal-btn" type="button" onclick="openSingleRoomCalendar(${activeHotelIdx},${rIdx})"><span>📅 ${escapeHtml(t("calShort"))}</span><span class="room-cal-count">${activeBks.length?activeBks.length+" "+escapeHtml(t("resShort")):escapeHtml(t("freeSingle"))}</span></button></div>`;
   }).join("");
 }
 
@@ -805,7 +1165,8 @@ function renderSingleRoomCalendar(){
   if(!roomCalCtx)return;
   const{hIdx,rIdx,year,month}=roomCalCtx;
   const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
-  const months=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const months=t("months");
+  const wdays=t("weekdays");
   const firstDay=(new Date(year,month,1).getDay()+6)%7;
   const daysInMonth=new Date(year,month+1,0).getDate();
   const todayStr=todayIso(),prefix=`${year}-${String(month+1).padStart(2,"0")}`;
@@ -822,13 +1183,13 @@ function renderSingleRoomCalendar(){
       cells+=`<div class="rcal-day past" aria-disabled="true"><span class="rcal-num">${d}</span></div>`;
     }else if(bk){
       const paidFull=Number(bk.paid||0)>=Number(bk.total||0)&&Number(bk.total||0)>0;
-      const tag=(bk.guest||"Ocup").trim().slice(0,5);
+      const tag=(bk.guest||t("occPlural")).trim().slice(0,5);
       cells+=`<button class="rcal-day ${paidFull?"paid":"booked"} ${isToday?"today":""}" type="button" onclick="openBookingDetailModal('${escapeHtml(bk.id)}')"><span class="rcal-num">${d}</span><span class="rcal-dot">${escapeHtml(tag)}</span></button>`;
     }else if(r.status==="ocupada"&&isToday){
-      const tag=(r.guest||"Ocup").trim().slice(0,5);
+      const tag=(r.guest||t("occPlural")).trim().slice(0,5);
       cells+=`<button class="rcal-day booked today" type="button" onclick="openRoomModal(${hIdx},${rIdx})"><span class="rcal-num">${d}</span><span class="rcal-dot">${escapeHtml(tag)}</span></button>`;
     }else if(r.status==="limpieza"&&isToday){
-      cells+=`<button class="rcal-day clean today" type="button" onclick="openRoomModal(${hIdx},${rIdx})"><span class="rcal-num">${d}</span><span class="rcal-dot">Limp</span></button>`;
+      cells+=`<button class="rcal-day clean today" type="button" onclick="openRoomModal(${hIdx},${rIdx})"><span class="rcal-num">${d}</span><span class="rcal-dot">${escapeHtml(t("cleanPlural").slice(0,4))}</span></button>`;
     }else{
       cells+=`<button class="rcal-day ${isToday?"today":""}" type="button" onclick="openCalendarBookingModal(${hIdx},${rIdx},'${ds}')"><span class="rcal-num">${d}</span><span class="rcal-dot" style="color:var(--green)">+</span></button>`;
     }
@@ -838,11 +1199,11 @@ function renderSingleRoomCalendar(){
   const bookingsHtml=roomBookings.length
     ? roomBookings.map(b=>{
         const pending=Math.max(0,Number(b.total||0)-Number(b.paid||0));
-        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openBookingDetailModal('${escapeHtml(b.id)}')"><div><div style="font-size:13px;font-weight:800">${escapeHtml(b.guest||"Huésped")}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(b.checkIn)} → ${escapeHtml(b.checkOut)}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:900;color:var(--green)">Pagado: ${fmt(b.paid||0)}</div><div style="font-size:11px;color:${pending>0?"var(--amber)":"var(--muted)"}">${pending>0?"Debe: "+fmt(pending):"Saldado"}</div></div></div>`;
+        return`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openBookingDetailModal('${escapeHtml(b.id)}')"><div><div style="font-size:13px;font-weight:800">${escapeHtml(b.guest||t("guestDefault"))}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(b.checkIn)} → ${escapeHtml(b.checkOut)}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:900;color:var(--green)">${escapeHtml(t("paidLbl"))}: ${fmt(b.paid||0)}</div><div style="font-size:11px;color:${pending>0?"var(--amber)":"var(--muted)"}">${pending>0?escapeHtml(t("owes"))+": "+fmt(pending):escapeHtml(t("settled"))}</div></div></div>`;
       }).join("")
-    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">Toca cualquier día disponible (hoy o futuro) para agendar.</div>`;
+    : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">${escapeHtml(t("tapDayToBook"))}</div>`;
 
-  openModal(`<div class="modal-head"><div class="modal-title">📅 ${escapeHtml(hotel.name)} • Hab. ${escapeHtml(r.num)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="rcal-nav"><button class="pill-btn" type="button" ${canGoPrev?'onclick="changeSingleRoomMonth(-1)"':'disabled style="opacity:.35;pointer-events:none"'}>◀ Ant.</button><div class="rcal-month">${months[month]} ${year}</div><button class="pill-btn" type="button" onclick="changeSingleRoomMonth(1)">Sig. ▶</button></div><div class="rcal-weekdays"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div><div class="rcal-grid">${cells}</div><div class="field-lbl">Reservas de Hab. ${escapeHtml(r.num)}</div>${bookingsHtml}`);
+  openModal(`<div class="modal-head"><div class="modal-title">📅 ${escapeHtml(hotel.name)} • ${unitShortLabel(hotel)} ${escapeHtml(r.num)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="rcal-nav"><button class="pill-btn" type="button" ${canGoPrev?'onclick="changeSingleRoomMonth(-1)"':'disabled style="opacity:.35;pointer-events:none"'}>◀ ${escapeHtml(t("prevShort"))}</button><div class="rcal-month">${escapeHtml(months[month])} ${year}</div><button class="pill-btn" type="button" onclick="changeSingleRoomMonth(1)">${escapeHtml(t("nextShort"))} ▶</button></div><div class="rcal-weekdays">${wdays.map(w=>`<span>${escapeHtml(w)}</span>`).join("")}</div><div class="rcal-grid">${cells}</div><div class="field-lbl">${escapeHtml(t("roomBookingsOf"))} ${unitShortLabel(hotel)} ${escapeHtml(r.num)}</div>${bookingsHtml}`);
 }
 
 function syncBookingOutMin(){
@@ -859,15 +1220,15 @@ function openCalendarBookingModal(hIdx,rIdx,startDate){
   const todayStr=todayIso(),hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
   const safeStart=startDate<todayStr?todayStr:startDate;
   if(safeStart===todayStr&&(r.status==="ocupada"||r.status==="limpieza")){openRoomModal(hIdx,rIdx);return}
-  openModal(`<div class="modal-head"><div class="modal-title">Reservar • ${escapeHtml(hotel.name)} Hab. ${escapeHtml(r.num)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">Huésped</label><input type="text" id="bkGuest" class="input-box" placeholder="Nombre"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">Entrada</label><input type="date" id="bkIn" class="input-box" value="${safeStart}" min="${todayStr}" onchange="syncBookingOutMin()"></div><div><label class="field-lbl">Salida</label><input type="date" id="bkOut" class="input-box" value="${addDaysIso(safeStart,1)}" min="${addDaysIso(safeStart,1)}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">Tarifa / noche</label><input type="number" id="bkRate" class="input-box" value="${r.rate||1500}" min="1"></div><div><label class="field-lbl">Abono hoy</label><input type="number" id="bkPaid" class="input-box" value="0" min="0"></div></div><label class="field-lbl">Método</label><select id="bkMethod" class="input-box"><option value="Efectivo">Efectivo</option><option value="Tarjeta/Transf">Tarjeta / Transferencia</option></select><button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:16px" onclick="saveCalendarBooking(${hIdx},${rIdx})">Guardar Reserva</button><button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">← Volver al calendario</button>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("bookTitle"))} • ${escapeHtml(hotel.name)} ${unitShortLabel(hotel)} ${escapeHtml(r.num)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("guestDefault"))}</label><input type="text" id="bkGuest" class="input-box" placeholder="${escapeHtml(t("nameLbl"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("checkInLbl"))}</label><input type="date" id="bkIn" class="input-box" value="${safeStart}" min="${todayStr}" onchange="syncBookingOutMin()"></div><div><label class="field-lbl">${escapeHtml(t("checkOutLbl"))}</label><input type="date" id="bkOut" class="input-box" value="${addDaysIso(safeStart,1)}" min="${addDaysIso(safeStart,1)}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("rateNightLbl"))}</label><input type="number" id="bkRate" class="input-box" value="${r.rate||1500}" min="1"></div><div><label class="field-lbl">${escapeHtml(t("depositTodayLbl"))}</label><input type="number" id="bkPaid" class="input-box" value="0" min="0"></div></div><label class="field-lbl">${escapeHtml(t("methodLbl"))}</label><select id="bkMethod" class="input-box"><option value="Efectivo">${escapeHtml(t("methodCash"))}</option><option value="Tarjeta/Transf">${escapeHtml(t("methodCard"))}</option></select><button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:16px" onclick="saveCalendarBooking(${hIdx},${rIdx})">${escapeHtml(t("saveBookingBtn"))}</button><button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">${escapeHtml(t("backToCal"))}</button>`);
 }
 async function saveCalendarBooking(hIdx,rIdx){
   const todayStr=todayIso(),hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
-  const guest=document.getElementById("bkGuest").value.trim()||"Huésped",checkIn=document.getElementById("bkIn").value,checkOut=document.getElementById("bkOut").value,rate=parseFloat(document.getElementById("bkRate").value)||1500,paid=Math.max(0,parseFloat(document.getElementById("bkPaid").value)||0),method=document.getElementById("bkMethod").value;
-  if(!checkIn||!checkOut||checkOut<=checkIn){showApiError(new Error("La fecha de salida debe ser posterior a la entrada."));return}
-  if(checkIn<todayStr||checkOut<=todayStr){showApiError(new Error("No se pueden reservar días anteriores."));return}
-  if(r.status==="ocupada"&&checkIn<=todayStr){showApiError(new Error("Habitación ocupada en esa fecha."));return}
-  if(hasOverlap(hotel.id,r.num,checkIn,checkOut)){showApiError(new Error("Ya hay una reserva en esas fechas."));return}
+  const guest=document.getElementById("bkGuest").value.trim()||t("guestDefault"),checkIn=document.getElementById("bkIn").value,checkOut=document.getElementById("bkOut").value,rate=parseFloat(document.getElementById("bkRate").value)||1500,paid=Math.max(0,parseFloat(document.getElementById("bkPaid").value)||0),method=document.getElementById("bkMethod").value;
+  if(!checkIn||!checkOut||checkOut<=checkIn){showApiError(new Error(t("errCheckoutAfter")));return}
+  if(checkIn<todayStr||checkOut<=todayStr){showApiError(new Error(t("errNoPastDays")));return}
+  if(r.status==="ocupada"&&checkIn<=todayStr){showApiError(new Error(t("errRoomOccupied")));return}
+  if(hasOverlap(hotel.id,r.num,checkIn,checkOut)){showApiError(new Error(t("errOverlap")));return}
   const nights=nightsBetween(checkIn,checkOut);
   state.bookings.push({id:"bk_"+Date.now(),hotelId:hotel.id,hotelName:hotel.name,roomNum:String(r.num),guest,checkIn,checkOut,nights,rate,total:nights*rate,paid});
   if(checkIn===todayStr&&r.status==="libre")Object.assign(r,{status:"ocupada",guest,mode:"Noche",units:nights,rate,paid});
@@ -880,8 +1241,9 @@ function openBookingDetailModal(bkId){
   const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));if(!bk)return;
   const pending=Math.max(0,Number(bk.total||0)-Number(bk.paid||0));
   const hIdx=state.hotels.findIndex(h=>String(h.id)===String(bk.hotelId));
+  const hotel=hIdx>=0?state.hotels[hIdx]:null;
   const rIdx=hIdx>=0?state.hotels[hIdx].rooms.findIndex(r=>String(r.num)===String(bk.roomNum)):-1;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(bk.hotelName)} • Hab. ${escapeHtml(bk.roomNum)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:900;font-size:15px">${escapeHtml(bk.guest)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${escapeHtml(bk.checkIn)} → ${escapeHtml(bk.checkOut)} (${bk.nights||1} noche/s)</div><div style="font-size:12px;color:var(--green);margin-top:4px">Total: ${fmt(bk.total)} • Pagado: ${fmt(bk.paid||0)}</div></div>${pending>0?`<div class="kpi-big" style="padding:12px"><div class="lbl">Pendiente</div><div class="val" style="font-size:22px">${fmt(pending)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="payBookingBalance('${escapeHtml(bk.id)}','Efectivo')">Cobrar Efectivo</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="payBookingBalance('${escapeHtml(bk.id)}','Tarjeta/Transf')">Cobrar Tarj/Transf</button></div>`:""}${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5;margin-top:4px" onclick="deleteBooking('${escapeHtml(bk.id)}')">Eliminar Reserva</button>`:""}${hIdx>=0&&rIdx>=0?`<button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">← Volver al calendario</button>`:""}`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(bk.hotelName)} • ${unitShortLabel(hotel)} ${escapeHtml(bk.roomNum)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:900;font-size:15px">${escapeHtml(bk.guest)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${escapeHtml(bk.checkIn)} → ${escapeHtml(bk.checkOut)} (${bk.nights||1} ${escapeHtml(t("nightsUnit"))})</div><div style="font-size:12px;color:var(--green);margin-top:4px">${escapeHtml(t("totalLbl"))}: ${fmt(bk.total)} • ${escapeHtml(t("paidLbl"))}: ${fmt(bk.paid||0)}</div></div>${pending>0?`<div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("pendingLbl"))}</div><div class="val" style="font-size:22px">${fmt(pending)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="payBookingBalance('${escapeHtml(bk.id)}','Efectivo')">${escapeHtml(t("chargeCash"))}</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="payBookingBalance('${escapeHtml(bk.id)}','Tarjeta/Transf')">${escapeHtml(t("chargeCard"))}</button></div>`:""}${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5;margin-top:4px" onclick="deleteBooking('${escapeHtml(bk.id)}')">${escapeHtml(t("deleteBooking"))}</button>`:""}${hIdx>=0&&rIdx>=0?`<button class="pill-btn" type="button" style="width:100%;padding:10px" onclick="openSingleRoomCalendar(${hIdx},${rIdx})">${escapeHtml(t("backToCal"))}</button>`:""}`);
 }
 async function payBookingBalance(bkId,method){
   const bk=(state.bookings||[]).find(b=>String(b.id)===String(bkId));if(!bk)return;
@@ -905,19 +1267,19 @@ async function deleteBooking(bkId){
 }
 
 function openRoomModal(hIdx,rIdx){
-  const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx],hName=escapeHtml(hotel.name),rNum=escapeHtml(r.num);
+  const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx],hName=escapeHtml(hotel.name),rNum=escapeHtml(r.num),uLbl=unitShortLabel(hotel);
   if(r.status==="libre"){
-    openModal(`<div class="modal-head"><div class="modal-title">${hName} • Hab. ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">Huésped</label><input type="text" id="ciGuest" class="input-box" maxlength="120" placeholder="Nombre"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">Modalidad</label><select id="ciMode" class="input-box"><option value="Noche">Por Noche</option><option value="Hora">Por Hora / Rato</option></select></div><div><label class="field-lbl">Cantidad</label><input type="number" id="ciUnits" class="input-box" value="1" min="1" max="100"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">Tarifa (RD$)</label><input type="number" id="ciRate" class="input-box" value="${r.rate||1500}" min="1"></div><div><label class="field-lbl">Abono inicial</label><input type="number" id="ciPaid" class="input-box" value="0" min="0"></div></div><label class="field-lbl">Método</label><select id="ciPayMethod" class="input-box"><option value="Efectivo">Efectivo</option><option value="Tarjeta/Transf">Tarjeta / Transferencia</option></select><button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:16px" onclick="doCheckIn(${hIdx},${rIdx})">Registrar Entrada</button>`);
+    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("guestDefault"))}</label><input type="text" id="ciGuest" class="input-box" maxlength="120" placeholder="${escapeHtml(t("nameLbl"))}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("modalityLbl"))}</label><select id="ciMode" class="input-box"><option value="Noche">${escapeHtml(t("byNight"))}</option><option value="Hora">${escapeHtml(t("byHour"))}</option></select></div><div><label class="field-lbl">${escapeHtml(t("quantityLbl"))}</label><input type="number" id="ciUnits" class="input-box" value="1" min="1" max="100"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("rateLbl"))} (RD$)</label><input type="number" id="ciRate" class="input-box" value="${r.rate||1500}" min="1"></div><div><label class="field-lbl">${escapeHtml(t("initialDeposit"))}</label><input type="number" id="ciPaid" class="input-box" value="0" min="0"></div></div><label class="field-lbl">${escapeHtml(t("methodLbl"))}</label><select id="ciPayMethod" class="input-box"><option value="Efectivo">${escapeHtml(t("methodCash"))}</option><option value="Tarjeta/Transf">${escapeHtml(t("methodCard"))}</option></select><button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:16px" onclick="doCheckIn(${hIdx},${rIdx})">${escapeHtml(t("registerCheckIn"))}</button>`);
   }else if(r.status==="limpieza"){
-    openModal(`<div class="modal-head"><div class="modal-title">${hName} • Hab. ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--muted);margin-bottom:14px">Habitación en limpieza.</p><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="applyServerMutation('app_set_room_available',{p_hotel_idx:${hIdx},p_room_idx:${rIdx}},closeModal)">Marcar Disponible</button>`);
+    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--muted);margin-bottom:14px">${escapeHtml(t("roomInCleaning"))}</p><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="applyServerMutation('app_set_room_available',{p_hotel_idx:${hIdx},p_room_idx:${rIdx}},closeModal)">${escapeHtml(t("markAvailable"))}</button>`);
   }else{
     const total=roomTotal(r),due=Math.max(0,total-(r.paid||0));
-    openModal(`<div class="modal-head"><div class="modal-title">${hName} • Hab. ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:800;font-size:15px">${escapeHtml(r.guest||"Huésped")}</div><div style="font-size:12px;color:var(--muted);margin-top:2px">${r.units} ${escapeHtml(r.mode)}(s) x ${fmt(r.rate)} = ${fmt(total)}</div><div style="font-size:12px;color:var(--green);margin-top:2px">Abonado: ${fmt(r.paid||0)}</div></div><div class="kpi-big" style="padding:12px;margin-top:10px"><div class="lbl">Pendiente</div><div class="val" style="font-size:24px">${fmt(due)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="openCashModal('hotel',{hotelIdx:${hIdx},roomIdx:${rIdx},due:${due}})">Salida Efectivo</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="applyServerMutation('app_check_out',{p_hotel_idx:${hIdx},p_room_idx:${rIdx},p_method:'Tarjeta/Transf'},closeModal)">Salida Tarj/Transf</button></div>`);
+    openModal(`<div class="modal-head"><div class="modal-title">${hName} • ${uLbl} ${rNum}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="list-card"><div style="font-weight:800;font-size:15px">${escapeHtml(r.guest||t("guestDefault"))}</div><div style="font-size:12px;color:var(--muted);margin-top:2px">${r.units} ${escapeHtml(trMode(r.mode))}(s) x ${fmt(r.rate)} = ${fmt(total)}</div><div style="font-size:12px;color:var(--green);margin-top:2px">${escapeHtml(t("paidDeposit"))}: ${fmt(r.paid||0)}</div></div><div class="kpi-big" style="padding:12px;margin-top:10px"><div class="lbl">${escapeHtml(t("pendingLbl"))}</div><div class="val" style="font-size:24px">${fmt(due)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="openCashModal('hotel',{hotelIdx:${hIdx},roomIdx:${rIdx},due:${due}})">${escapeHtml(t("checkOutCash"))}</button><button class="action-btn" type="button" style="background:var(--blue);color:#fff" onclick="applyServerMutation('app_check_out',{p_hotel_idx:${hIdx},p_room_idx:${rIdx},p_method:'Tarjeta/Transf'},closeModal)">${escapeHtml(t("checkOutCard"))}</button></div>`);
   }
 }
 async function doCheckIn(hIdx,rIdx){
   const hotel=state.hotels[hIdx],r=hotel.rooms[rIdx];
-  const guest=document.getElementById("ciGuest").value.trim()||"Huésped",mode=document.getElementById("ciMode").value,units=parseInt(document.getElementById("ciUnits").value,10)||1,rate=parseFloat(document.getElementById("ciRate").value)||1500,paid=parseFloat(document.getElementById("ciPaid").value)||0,method=document.getElementById("ciPayMethod").value;
+  const guest=document.getElementById("ciGuest").value.trim()||t("guestDefault"),mode=document.getElementById("ciMode").value,units=parseInt(document.getElementById("ciUnits").value,10)||1,rate=parseFloat(document.getElementById("ciRate").value)||1500,paid=parseFloat(document.getElementById("ciPaid").value)||0,method=document.getElementById("ciPayMethod").value;
   const ok=await applyServerMutation("app_check_in",{p_hotel_idx:hIdx,p_room_idx:rIdx,p_guest:guest,p_mode:mode,p_units:units,p_rate:rate,p_paid:paid,p_method:method},closeModal);
   if(ok){
     const today=todayIso();
@@ -928,7 +1290,7 @@ async function doCheckIn(hIdx,rIdx){
 function openCashModal(source,roomInfo=null){
   const total=source==="colmado"?cartTotalAmount():roomInfo.due;
   const action=source==="colmado"?"registrarVenta('Efectivo')":`applyServerMutation('app_check_out',{p_hotel_idx:${roomInfo.hotelIdx},p_room_idx:${roomInfo.roomIdx},p_method:'Efectivo'},closeModal)`;
-  openModal(`<div class="modal-head"><div class="modal-title">Cobro en Efectivo</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div style="text-align:center;margin-bottom:10px"><div style="font-size:12px;color:var(--muted)">Total</div><div style="font-size:28px;font-weight:900;color:var(--green)">${fmt(total)}</div></div><label class="field-lbl">Recibido (RD$)</label><input type="number" id="cashRecInput" class="input-box" oninput="calcDevuelta(${total})"><div class="bills-row">${[100,200,500,1000,2000].map(b=>`<button class="bill-btn" type="button" onclick="document.getElementById('cashRecInput').value=${b};calcDevuelta(${total})">${b}</button>`).join("")}</div><div class="devuelta-box"><div style="font-size:12px;color:var(--muted)">Devuelta</div><div style="font-size:24px;font-weight:900;color:var(--green)" id="devueltaVal">RD$ 0</div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="${action}">Confirmar Cobro</button>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cashPaymentTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div style="text-align:center;margin-bottom:10px"><div style="font-size:12px;color:var(--muted)">${escapeHtml(t("totalLbl"))}</div><div style="font-size:28px;font-weight:900;color:var(--green)">${fmt(total)}</div></div><label class="field-lbl">${escapeHtml(t("receivedLbl"))}</label><input type="number" id="cashRecInput" class="input-box" oninput="calcDevuelta(${total})"><div class="bills-row">${[100,200,500,1000,2000].map(b=>`<button class="bill-btn" type="button" onclick="document.getElementById('cashRecInput').value=${b};calcDevuelta(${total})">${b}</button>`).join("")}</div><div class="devuelta-box"><div style="font-size:12px;color:var(--muted)">${escapeHtml(t("changeLbl"))}</div><div style="font-size:24px;font-weight:900;color:var(--green)" id="devueltaVal">RD$ 0</div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink)" onclick="${action}">${escapeHtml(t("confirmPayment"))}</button>`);
 }
 function calcDevuelta(total){
   const rec=parseFloat(document.getElementById("cashRecInput").value)||0;
@@ -936,12 +1298,12 @@ function calcDevuelta(total){
 }
 function openHotelConfigModal(){
   if(!isAdmin())return;
-  openModal(`<div class="modal-head"><div class="modal-title">Configurar Hoteles</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div>${state.hotels.map((h,i)=>`<div class="list-card"><label class="field-lbl" style="margin-top:0">Nombre Hotel ${i+1}</label><input type="text" id="hName_${i}" class="input-box" value="${escapeHtml(h.name)}"><label class="field-lbl">Habitaciones (1–30)</label><input type="number" id="hCount_${i}" class="input-box" value="${h.rooms.length}" min="1" max="30"><button class="pill-btn" type="button" style="margin-top:10px;width:100%" onclick="openRoomsNamesModal(${i})">Editar nombres de habitaciones (${h.rooms.length})</button></div>`).join("")}<button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:8px" onclick="saveHotelsConfig()">Guardar Cambios</button>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("configHotelsTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div>${state.hotels.map((h,i)=>`<div class="list-card"><label class="field-lbl" style="margin-top:0">${escapeHtml(t("hotelNameLbl"))} ${i+1}</label><input type="text" id="hName_${i}" class="input-box" value="${escapeHtml(h.name)}"><label class="field-lbl">${escapeHtml(t("roomsRangeLbl"))}</label><input type="number" id="hCount_${i}" class="input-box" value="${h.rooms.length}" min="1" max="30"><button class="pill-btn" type="button" style="margin-top:10px;width:100%" onclick="openRoomsNamesModal(${i})">${escapeHtml(t("editRoomNames"))} (${h.rooms.length})</button></div>`).join("")}<button class="action-btn" type="button" style="background:var(--indigo);color:#fff;margin-top:8px" onclick="saveHotelsConfig()">${escapeHtml(t("saveChanges"))}</button>`);
 }
 function openRoomsNamesModal(hIdx){
   if(!isAdmin())return;
   const hotel=state.hotels[hIdx];
-  openModal(`<div class="modal-head"><div class="modal-title">Habitaciones • ${escapeHtml(hotel.name)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div>${hotel.rooms.map((r,rIdx)=>`<div style="margin-bottom:8px"><label class="field-lbl" style="margin-top:0">Habitación #${rIdx+1}</label><input type="text" id="rNum_${hIdx}_${rIdx}" class="input-box" value="${escapeHtml(r.num)}"></div>`).join("")}<button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:12px" onclick="saveRoomsNames(${hIdx})">Guardar nombres</button>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("roomsOf"))} • ${escapeHtml(hotel.name)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div>${hotel.rooms.map((r,rIdx)=>`<div style="margin-bottom:8px"><label class="field-lbl" style="margin-top:0">${escapeHtml(t("roomLbl"))} #${rIdx+1}</label><input type="text" id="rNum_${hIdx}_${rIdx}" class="input-box" value="${escapeHtml(r.num)}"></div>`).join("")}<button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:12px" onclick="saveRoomsNames(${hIdx})">${escapeHtml(t("saveNames"))}</button>`);
 }
 async function saveRoomsNames(hIdx){
   if(!isAdmin())return;
@@ -997,34 +1359,35 @@ function renderCaja(){
   const backup=document.getElementById("adminBackupRow");
   if(backup)backup.style.display=isAdmin()?"grid":"none";
 
-  const opts=[{key:"ALL",label:"Todo"},{key:"Colmado",label:"Colmado"},...state.hotels.map(h=>({key:h.name,label:h.name}))];
+  const opts=[{key:"ALL",label:t("allCat")},{key:"Colmado",label:t("colmado")},...state.hotels.map(h=>({key:h.name,label:h.name}))];
   document.getElementById("cajaAreaFilterBar").innerHTML=opts.map(o=>`<button class="cat-chip ${cajaAreaFilter===o.key?"active":""}" type="button" onclick="cajaAreaFilter='${escapeHtml(o.key)}';renderCaja()">${escapeHtml(o.label)}</button>`).join("");
 
   const filtered=cajaAreaFilter==="ALL"?state.movements:state.movements.filter(m=>m.area===cajaAreaFilter);
   const resAll=calcResumenMovs(state.movements),resF=calcResumenMovs(filtered);
 
-  document.getElementById("kpiTotalLabel").textContent=cajaAreaFilter==="ALL"?"Total Hoy":cajaAreaFilter;
+  document.getElementById("kpiTotalLabel").textContent=cajaAreaFilter==="ALL"?t("totalToday"):(cajaAreaFilter==="Colmado"?t("colmado"):cajaAreaFilter);
   document.getElementById("kpiTotalHoy").textContent=fmt(resF.total);
-  document.getElementById("kpiEfectivo").textContent="Efectivo: "+fmt(resF.efectivo);
-  document.getElementById("kpiTarjeta").textContent="Tarj/Transf: "+fmt(resF.tarjeta);
+  document.getElementById("kpiEfectivo").textContent=t("cash")+": "+fmt(resF.efectivo);
+  document.getElementById("kpiTarjeta").textContent=t("cardTransfShort")+": "+fmt(resF.tarjeta);
 
   const areaCards=[
-    `<div class="kpi-box"><div class="k-lbl">Colmado</div><div class="k-val" style="color:var(--green)">${fmt(resAll.colmado)}</div></div>`,
+    `<div class="kpi-box"><div class="k-lbl">${escapeHtml(t("colmado"))}</div><div class="k-val" style="color:var(--green)">${fmt(resAll.colmado)}</div></div>`,
     ...state.hotels.map(h=>`<div class="kpi-box"><div class="k-lbl">${escapeHtml(h.name)}</div><div class="k-val" style="color:#c7d2fe">${fmt(resAll.byHotel[h.name]||0)}</div></div>`)
   ].join("");
   document.getElementById("kpiBreakdown").innerHTML=areaCards;
 
-  document.getElementById("movsListTitle").textContent=cajaAreaFilter==="ALL"?"Movimientos":`Movimientos • ${cajaAreaFilter}`;
+  const filterLabel=cajaAreaFilter==="Colmado"?t("colmado"):cajaAreaFilter;
+  document.getElementById("movsListTitle").textContent=cajaAreaFilter==="ALL"?t("movementsLbl"):`${t("movementsLbl")} • ${filterLabel}`;
   document.getElementById("movimientosHoyList").innerHTML=filtered.length
-    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(m.method)}</span></div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:900;color:var(--green);flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
-    : '<div style="color:var(--muted);font-size:13px;text-align:center;padding:14px">Sin movimientos hoy.</div>';
+    ? filtered.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-size:13px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} • <span style="color:var(--muted);font-weight:600">${escapeHtml(trMethod(m.method))}</span></div><div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:900;color:var(--green);flex-shrink:0">${fmt(m.amount)}</div></div>`).join("")
+    : `<div style="color:var(--muted);font-size:13px;text-align:center;padding:14px">${escapeHtml(t("noMovsToday"))}</div>`;
 
   document.getElementById("historialList").innerHTML=state.history.length
     ? state.history.map((day,idx)=>{
         const dRes=calcResumenMovs(day.movements||[]);
-        return`<div class="list-card" style="cursor:pointer" onclick="openHistoryDetail(${idx})"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:14px">${escapeHtml(day.date)}</div><div style="font-size:11px;color:var(--muted)">Colmado: ${fmt(dRes.colmado)} • Hoteles: ${fmt(dRes.hotelesTotal)}</div></div><div style="font-weight:900;color:var(--green);font-size:16px">${fmt(day.summary.total)}</div></div></div>`;
+        return`<div class="list-card" style="cursor:pointer" onclick="openHistoryDetail(${idx})"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:14px">${escapeHtml(day.date)}</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(t("colmado"))}: ${fmt(dRes.colmado)} • ${escapeHtml(t("hoteles"))}: ${fmt(dRes.hotelesTotal)}</div></div><div style="font-weight:900;color:var(--green);font-size:16px">${fmt(day.summary.total)}</div></div></div>`;
       }).join("")
-    : '<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">Sin cierres guardados.</div>';
+    : `<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">${escapeHtml(t("noClosings"))}</div>`;
 }
 
 function buildCuadreText(dateLabel,res){
@@ -1035,7 +1398,8 @@ function buildCuadreText(dateLabel,res){
     Object.keys(rMap).forEach(rk=>lines.push(`   - Hab. ${rk}: ${fmt(rMap[rk])}`));
   });
   lines.push(`========================`,`Efectivo: ${fmt(res.efectivo)}`,`Tarj/Transf: ${fmt(res.tarjeta)}`,`*TOTAL GENERAL: ${fmt(res.total)}*`);
-  return lines.join("\n");
+  return lines.join("
+");
 }
 const copiarCuadreHoy=()=>copiarTexto(buildCuadreText(todayDateStr(),calcResumenMovs(state.movements)));
 const copiarResumenHistorial=idx=>copiarTexto(buildCuadreText(state.history[idx].date,calcResumenMovs(state.history[idx].movements||[])));
@@ -1045,28 +1409,30 @@ async function copiarTexto(text){
   try{
     if(!navigator.clipboard?.writeText)throw new Error("unavailable");
     await navigator.clipboard.writeText(text);
-    openModal('<div class="modal-head"><div class="modal-title">Cuadre copiado</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--green)">Resumen listo para pegar.</p>');
+    openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cuadreCopied"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><p style="color:var(--green)">${escapeHtml(t("readyToPaste"))}</p>`);
   }catch{
-    openModal(`<div class="modal-head"><div class="modal-title">Resumen de caja</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><textarea class="input-box" rows="10" readonly>${escapeHtml(text)}</textarea>`);
+    openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("cashSummaryTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><textarea class="input-box" rows="10" readonly>${escapeHtml(text)}</textarea>`);
   }
 }
 function openHistoryDetail(idx){
   const day=state.history[idx],res=calcResumenMovs(day.movements||[]);
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(day.date)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="kpi-big" style="padding:12px"><div class="lbl">Cerrado (${escapeHtml(day.closedAt)})</div><div class="val" style="font-size:24px">${fmt(day.summary.total)}</div><div class="kpi-split"><span>Colmado: ${fmt(res.colmado)}</span><span>•</span><span>Hoteles: ${fmt(res.hotelesTotal)}</span></div></div><button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarResumenHistorial(${idx})">Copiar resumen</button>${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteHistoryDay(${idx})">Eliminar Registro</button>`:""}<div class="field-lbl">Movimientos</div><div style="max-height:220px;overflow-y:auto">${day.movements.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;padding:9px"><div><div style="font-size:12px;font-weight:800">${escapeHtml(m.area)} (${escapeHtml(m.method)})</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:800;color:var(--green)">${fmt(m.amount)}</div></div>`).join("")}</div>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(day.date)}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div class="kpi-big" style="padding:12px"><div class="lbl">${escapeHtml(t("closedAt"))} (${escapeHtml(day.closedAt)})</div><div class="val" style="font-size:24px">${fmt(day.summary.total)}</div><div class="kpi-split"><span>${escapeHtml(t("colmado"))}: ${fmt(res.colmado)}</span><span>•</span><span>${escapeHtml(t("hoteles"))}: ${fmt(res.hotelesTotal)}</span></div></div><button class="action-btn" type="button" style="background:#25D366;color:var(--green-ink)" onclick="copiarResumenHistorial(${idx})">${escapeHtml(t("copySummary"))}</button>${isAdmin()?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteHistoryDay(${idx})">${escapeHtml(t("deleteRecord"))}</button>`:""}<div class="field-lbl">${escapeHtml(t("movementsLbl"))}</div><div style="max-height:220px;overflow-y:auto">${day.movements.map(m=>`<div class="list-card" style="display:flex;justify-content:space-between;padding:9px"><div><div style="font-size:12px;font-weight:800">${escapeHtml(m.area==="Colmado"?t("colmado"):m.area)} (${escapeHtml(trMethod(m.method))})</div><div style="font-size:11px;color:var(--muted)">${escapeHtml(m.desc)} • ${escapeHtml(m.time)}</div></div><div style="font-weight:800;color:var(--green)">${fmt(m.amount)}</div></div>`).join("")}</div>`);
 }
 async function deleteHistoryDay(idx){if(!isAdmin())return;state.history.splice(idx,1);if(await guardarDatos()){closeModal();renderCaja()}}
 function exportarBackup(){if(!isAdmin())return;const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`respaldo-${todayIso()}.json`;a.click()}
-function openRestoreModal(){if(!isAdmin())return;openModal(`<div class="modal-head"><div class="modal-title">Restaurar Copia</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">Pega el JSON</label><textarea id="restoreJsonArea" class="input-box" rows="5"></textarea><button class="action-btn" type="button" style="background:var(--amber);color:#1a1002;margin-top:12px" onclick="confirmRestore()">Cargar Datos</button>`)}
+function openRestoreModal(){if(!isAdmin())return;openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("restoreTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("pasteJson"))}</label><textarea id="restoreJsonArea" class="input-box" rows="5"></textarea><button class="action-btn" type="button" style="background:var(--amber);color:#1a1002;margin-top:12px" onclick="confirmRestore()">${escapeHtml(t("loadData"))}</button>`)}
 async function confirmRestore(){
   if(!isAdmin())return;
   try{
     const parsed=JSON.parse(document.getElementById("restoreJsonArea").value);
-    if(!parsed||!Array.isArray(parsed.products)||!Array.isArray(parsed.hotels)||!Array.isArray(parsed.movements)||!Array.isArray(parsed.history))throw new Error("Formato no válido.");
+    if(!parsed||!Array.isArray(parsed.products)||!Array.isArray(parsed.hotels)||!Array.isArray(parsed.movements)||!Array.isArray(parsed.history))throw new Error(t("invalidFormat"));
     parsed.revision=state.revision;
     state=cleanState(parsed);
     if(await guardarDatos()){closeModal();switchView("colmado")}
   }catch(err){showApiError(err)}
 }
+
+applyStaticTranslations();
 </script>
 </body>
 </html>
