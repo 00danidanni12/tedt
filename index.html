@@ -390,6 +390,34 @@ const todayIso=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getM
 const dateStrFromParts=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 const addDaysIso=(ds,days)=>{const[y,m,d]=ds.split("-").map(Number);const dt=new Date(y,m-1,d+days);return dateStrFromParts(dt.getFullYear(),dt.getMonth(),dt.getDate())};
 
+function syncHotelsWithDefaults(savedHotels){
+  const defs=DEFAULT_STATE.hotels;
+  if(!Array.isArray(savedHotels)||!savedHotels.length)return clone(defs);
+  const byId={},byName={};
+  savedHotels.forEach(h=>{
+    if(h&&h.id!=null)byId[String(h.id)]=h;
+    if(h&&h.name)byName[String(h.name).trim().toLowerCase()]=h;
+  });
+  const merged=defs.map(def=>{
+    const ex=byId[String(def.id)]||byName[def.name.toLowerCase()];
+    if(!ex)return clone(def);
+    const exRooms=Array.isArray(ex.rooms)?ex.rooms:[];
+    const rooms=def.rooms.map(dr=>{
+      const match=exRooms.find(r=>String(r.num)===String(dr.num));
+      if(!match)return clone(dr);
+      const isFree=match.status==="libre"||!match.guest;
+      return{...clone(dr),...match,rate:isFree?dr.rate:(match.rate||dr.rate)};
+    });
+    return{...clone(def),...ex,name:ex.name||def.name,rooms};
+  });
+  savedHotels.forEach(h=>{
+    if(!h)return;
+    const exists=merged.some(m=>String(m.id)===String(h.id)||m.name.toLowerCase()===String(h.name||"").trim().toLowerCase());
+    if(!exists)merged.push(clone(h));
+  });
+  return merged;
+}
+
 function mergeServerState(saved,prev){
   const base=saved&&typeof saved==="object"?saved:{};
   const fallbackCats=prev?.categories||DEFAULT_STATE.categories;
@@ -397,7 +425,7 @@ function mergeServerState(saved,prev){
   return{
     products:Array.isArray(base.products)?base.products:(prev?.products||clone(DEFAULT_STATE.products)),
     categories:mergedCats,
-    hotels:Array.isArray(base.hotels)&&base.hotels.length?base.hotels:(prev?.hotels||clone(DEFAULT_STATE.hotels)),
+    hotels:syncHotelsWithDefaults(base.hotels),
     bookings:Array.isArray(base.bookings)?base.bookings:(prev?.bookings||[]),
     movements:Array.isArray(base.movements)?base.movements:(prev?.movements||[]),
     history:Array.isArray(base.history)?base.history:(prev?.history||[]),
