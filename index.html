@@ -90,6 +90,11 @@
   .prod-tap-area:active{opacity:.84}
   .prod-name{font-size:13.5px;font-weight:800;line-height:1.25;margin-top:8px}
   .prod-price{font-size:15px;font-weight:900;color:var(--green);margin-top:4px}
+  .sort-select{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;color:var(--text);outline:none;max-width:165px}
+  .sort-select:focus{border-color:var(--green)}
+  .avail-tag{font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px}
+  .avail-tag.yes{background:var(--green-soft);color:var(--green)}
+  .avail-tag.no{background:var(--red-soft);color:#fca5a5}
   .prod-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:7px;border-top:1px solid var(--line)}
   .mini-btn{background:var(--card-2);border:1px solid var(--border);border-radius:9px;padding:6px 4px;font-size:11px;font-weight:800;text-align:center}
   .mini-btn:active{transform:scale(.96)}
@@ -249,6 +254,14 @@
 <div id="view-colmado" class="view active">
   <div class="search-row">
     <input type="text" id="searchInput" class="input-box" placeholder="Buscar..." oninput="renderProducts()">
+    <select id="sortSelect" class="sort-select" aria-label="Ordenar" onchange="setSortMode(this.value)">
+      <option value="default">Orden</option>
+      <option value="name_asc">A → Z</option>
+      <option value="name_desc">Z → A</option>
+      <option value="price_asc">Precio ↑</option>
+      <option value="price_desc">Precio ↓</option>
+      <option value="avail_first">Disponibles</option>
+    </select>
     <button class="pill-btn soft-green" id="libreBtn" type="button" onclick="openLibreModal()">+ Libre</button>
     <button class="pill-btn" id="manageCatsBtn" type="button" onclick="openCategoriesModal()" style="display:none">Categorías</button>
   </div>
@@ -422,8 +435,15 @@ const I18N={
     freeAmountBtn:"+ Libre",
     categoriesBtn:"Categorías",
     allCat:"Todo",
-    outOfStock:"Sin stock",
-    addStockBtn:"+ Stock",
+    sortDefault:"Orden",
+    sortNameAsc:"Nombre (A–Z)",
+    sortNameDesc:"Nombre (Z–A)",
+    sortPriceAsc:"Precio: menor a mayor",
+    sortPriceDesc:"Precio: mayor a menor",
+    sortAvailFirst:"Disponibles primero",
+    availableLbl:"Disponible",
+    unavailableLbl:"No disponible",
+    toggleAvailBtn:"Disp. / No",
     editBtn:"Editar",
     article:"artículo",
     articles:"artículos",
@@ -451,10 +471,8 @@ const I18N={
     editProd:"Editar Producto",
     newProd:"Nuevo Producto",
     nameLbl:"Nombre",
-    salePriceLbl:"Venta (RD$)",
-    costPriceLbl:"Costo (RD$)",
-    stockLbl:"Stock",
-    minStockLbl:"Mínimo",
+    salePriceLbl:"Precio de venta (RD$)",
+    availLbl:"Disponibilidad",
     iconLbl:"Icono",
     catLbl:"Categoría",
     saveBtn:"Guardar",
@@ -589,8 +607,15 @@ const I18N={
     freeAmountBtn:"+ Lib",
     categoriesBtn:"Kategori",
     allCat:"Tout",
-    outOfStock:"Pa gen estòk",
-    addStockBtn:"+ Estòk",
+    sortDefault:"Lòd",
+    sortNameAsc:"Non (A–Z)",
+    sortNameDesc:"Non (Z–A)",
+    sortPriceAsc:"Pri: pi ba a pi wo",
+    sortPriceDesc:"Pri: pi wo a pi ba",
+    sortAvailFirst:"Disponib an premye",
+    availableLbl:"Disponib",
+    unavailableLbl:"Pa disponib",
+    toggleAvailBtn:"Disp. / Non",
     editBtn:"Modifye",
     article:"atik",
     articles:"atik",
@@ -618,10 +643,8 @@ const I18N={
     editProd:"Modifye Pwodwi",
     newProd:"Nouvo Pwodwi",
     nameLbl:"Non",
-    salePriceLbl:"Pri Vant (RD$)",
-    costPriceLbl:"Pri Achte (RD$)",
-    stockLbl:"Estòk",
-    minStockLbl:"Minimòm",
+    salePriceLbl:"Pri vant (RD$)",
+    availLbl:"Disponibilite",
     iconLbl:"Ikòn",
     catLbl:"Kategori",
     saveBtn:"Sove",
@@ -748,6 +771,12 @@ function applyStaticTranslations(){
   setTxt("logoutBtn",t("logout"));
   const sInp=document.getElementById("searchInput");
   if(sInp)sInp.placeholder=t("searchPlaceholder");
+  const sortEl=document.getElementById("sortSelect");
+  if(sortEl){
+    const curVal=sortEl.value||sortMode||"default";
+    sortEl.innerHTML=`<option value="default">${escapeHtml(t("sortDefault"))}</option><option value="name_asc">${escapeHtml(t("sortNameAsc"))}</option><option value="name_desc">${escapeHtml(t("sortNameDesc"))}</option><option value="price_asc">${escapeHtml(t("sortPriceAsc"))}</option><option value="price_desc">${escapeHtml(t("sortPriceDesc"))}</option><option value="avail_first">${escapeHtml(t("sortAvailFirst"))}</option>`;
+    sortEl.value=curVal;
+  }
   setTxt("libreBtn",t("freeAmountBtn"));
   setTxt("manageCatsBtn",t("categoriesBtn"));
   setTxt("clearCartBtn",t("clearBtn"));
@@ -772,7 +801,7 @@ function setLang(lang){
   if(state)switchView(currentView);
 }
 
-let state=null,currentRole=null,currentUserName="",supabaseSession=null,currentView="colmado",selectedCat="Todo",cart=[],cartExpanded=false,activeHotelIdx=0,roomCalCtx=null,cajaAreaFilter="ALL",libreBuffer="",licenseCheckTimer=null,licenseCheckPending=false;
+let state=null,currentRole=null,currentUserName="",supabaseSession=null,currentView="colmado",selectedCat="Todo",sortMode="default",cart=[],cartExpanded=false,activeHotelIdx=0,roomCalCtx=null,cajaAreaFilter="ALL",libreBuffer="",licenseCheckTimer=null,licenseCheckPending=false;
 
 const clone=v=>JSON.parse(JSON.stringify(v));
 const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1005,9 +1034,8 @@ function switchView(view){
   const userTag=currentUserName?`${currentUserName} (${trRole(currentRole)})`:trRole(currentRole);
 
   if(view==="colmado"){
-    const lowCount=state?state.products.filter(p=>(p.stock||0)<=(p.minStock||5)).length:0;
     titleEl.textContent=t("colmado");
-    subEl.textContent=lowCount>0?`${t("lowStockSub")}: ${lowCount} ${t("prodsShort")} • ${userTag}`:`${t("productsAndStock")} • ${userTag}`;
+    subEl.textContent=`${t("colmado")} • ${userTag}`;
     rightEl.innerHTML=isAdmin()?`<button class="pill-btn primary" type="button" onclick="openProductModal()">${escapeHtml(t("newBtn"))}</button>`:`<span class="role-badge">${escapeHtml(userTag)}</span>`;
     renderProducts();
   }else if(view==="hoteles"){
@@ -1080,28 +1108,49 @@ async function deleteUser(idx){
   }
 }
 
-/* COLMADO + STOCK INTEGRADO */
+/* COLMADO + DISPONIBILIDAD + ORDENAMIENTO */
 const getCategories=()=>{
   const saved=Array.isArray(state?.categories)&&state.categories.length?state.categories:[];
   const fromProds=(state?.products||[]).map(p=>p.cat).filter(Boolean);
   return[...new Set([...saved,...fromProds])];
 };
+const isAvailable=p=>{
+  if(typeof p?.available==="boolean")return p.available;
+  if(typeof p?.stock==="number")return p.stock>0;
+  return true;
+};
+function setSortMode(mode){
+  sortMode=mode||"default";
+  renderProducts();
+}
+function sortProductList(items){
+  if(sortMode==="default")return[...items];
+  const arr=[...items];
+  if(sortMode==="name_asc")return arr.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),undefined,{sensitivity:"base"}));
+  if(sortMode==="name_desc")return arr.sort((a,b)=>String(b.name||"").localeCompare(String(a.name||""),undefined,{sensitivity:"base"}));
+  if(sortMode==="price_asc")return arr.sort((a,b)=>Number(a.price||0)-Number(b.price||0));
+  if(sortMode==="price_desc")return arr.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+  if(sortMode==="avail_first")return arr.sort((a,b)=>(isAvailable(b)?1:0)-(isAvailable(a)?1:0));
+  return arr;
+}
 function selectCategory(cat){
   selectedCat=cat;
   renderProducts();
 }
 function renderProdCard(p){
-  const inCart=cart.find(i=>i.id===p.id),out=(p.stock||0)<=0,low=!out&&(p.stock||0)<=(p.minStock||5);
-  const stockBadge=out?`<span class="stock-tag zero">${escapeHtml(t("outOfStock"))}</span>`:`<span class="stock-tag ${low?"low":""}">${p.stock}</span>`;
-  const topRight=inCart?`<span class="prod-badge">${inCart.qty}</span>`:stockBadge;
+  const inCart=cart.find(i=>i.id===p.id),avail=isAvailable(p);
+  const availBadge=`<span class="avail-tag ${avail?"yes":"no"}">${escapeHtml(avail?t("availableLbl"):t("unavailableLbl"))}</span>`;
+  const topRight=inCart?`<span class="prod-badge">${inCart.qty}</span>`:availBadge;
   const adminControls=isAdmin()
-    ? `<div class="prod-actions"><button class="mini-btn stock-add" type="button" onclick="openRestockModal(${Number(p.id)})">${escapeHtml(t("addStockBtn"))}</button><button class="mini-btn edit-btn" type="button" onclick="openProductModal(${Number(p.id)})">${escapeHtml(t("editBtn"))}</button></div>`
+    ? `<div class="prod-actions"><button class="mini-btn stock-add" type="button" onclick="toggleProductAvailability(${Number(p.id)})">${escapeHtml(t("toggleAvailBtn"))}</button><button class="mini-btn edit-btn" type="button" onclick="openProductModal(${Number(p.id)})">${escapeHtml(t("editBtn"))}</button></div>`
     : "";
-  return`<div class="prod-card ${out?"out-stock":""}"><button class="prod-tap-area" type="button" onclick="addToCart(${Number(p.id)})"><div class="prod-top"><span class="prod-emoji">${escapeHtml(p.emoji||"📦")}</span>${topRight}</div><div class="prod-name">${escapeHtml(p.name)}</div><div class="prod-price">${fmt(p.price)}</div></button>${adminControls}</div>`;
+  return`<div class="prod-card ${avail?"":"out-stock"}"><button class="prod-tap-area" type="button" onclick="addToCart(${Number(p.id)})"><div class="prod-top"><span class="prod-emoji">${escapeHtml(p.emoji||"📦")}</span>${topRight}</div><div class="prod-name">${escapeHtml(p.name)}</div><div class="prod-price">${fmt(p.price)}</div></button>${adminControls}</div>`;
 }
 function renderProducts(){
   const catBtn=document.getElementById("manageCatsBtn");
   if(catBtn)catBtn.style.display=isAdmin()?"inline-flex":"none";
+  const sortEl=document.getElementById("sortSelect");
+  if(sortEl&&sortEl.value!==sortMode)sortEl.value=sortMode;
   const baseCats=getCategories();
   const cats=["Todo",...baseCats];
   if(selectedCat!=="Todo"&&!cats.includes(selectedCat))selectedCat="Todo";
@@ -1111,14 +1160,14 @@ function renderProducts(){
     return`<button class="cat-chip ${selectedCat===c?"active":""}" type="button" onclick="selectCategory(decodeURIComponent('${encoded}'))">${escapeHtml(label)}</button>`;
   }).join("");
   const q=document.getElementById("searchInput").value.trim().toLowerCase();
-  const filtered=state.products.filter(p=>(selectedCat==="Todo"||(p.cat||"General")===selectedCat)&&p.name.toLowerCase().includes(q));
+  const filtered=sortProductList(state.products.filter(p=>(selectedCat==="Todo"||(p.cat||"General")===selectedCat)&&p.name.toLowerCase().includes(q)));
   const gridEl=document.getElementById("prodGrid");
   if(selectedCat!=="Todo"||q){
     gridEl.innerHTML=`<div class="prod-grid">${filtered.map(renderProdCard).join("")}</div>`;
   }else{
     const groups=[...new Set([...baseCats,...filtered.map(p=>p.cat||"General")])];
     gridEl.innerHTML=groups.map(cat=>{
-      const items=filtered.filter(p=>(p.cat||"General")===cat);
+      const items=sortProductList(filtered.filter(p=>(p.cat||"General")===cat));
       if(!items.length)return"";
       return`<div class="cat-section"><div class="cat-heading">${escapeHtml(cat)}</div><div class="prod-grid">${items.map(renderProdCard).join("")}</div></div>`;
     }).join("");
@@ -1127,15 +1176,16 @@ function renderProducts(){
 }
 function addToCart(id){
   const p=state.products.find(x=>x.id===id);
-  if(!p||(p.stock||0)<=0)return;
+  if(!p||!isAvailable(p))return;
   const existing=cart.find(i=>i.id===id);
-  if(existing){if(existing.qty<(p.stock||0))existing.qty++}
+  if(existing)existing.qty++;
   else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
   renderProducts();
 }
 function updateCartQty(idx,delta){
-  const item=cart[idx],prod=state.products.find(p=>p.id===item.id),max=prod?(prod.stock||0):9999,next=item.qty+delta;
-  if(next>max)return;
+  const item=cart[idx];
+  if(!item)return;
+  const next=item.qty+delta;
   item.qty=next;
   if(item.qty<=0)cart.splice(idx,1);
   renderProducts();
@@ -1173,15 +1223,13 @@ async function registrarVenta(method){
   await applyServerMutation("app_record_sale",{p_items:items,p_method:method},()=>{clearCart();closeModal()});
 }
 
-function openRestockModal(id){
+async function toggleProductAvailability(id){
   if(!isAdmin())return;
   const p=state.products.find(x=>x.id===id);if(!p)return;
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("addStockTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><div style="font-weight:800;font-size:15px;margin-bottom:4px">${escapeHtml(p.emoji||"📦")} ${escapeHtml(p.name)}</div><div style="font-size:12px;color:var(--muted);margin-bottom:10px">${escapeHtml(t("currentStock"))}: ${p.stock||0} ${escapeHtml(t("unitsShort"))}.</div><label class="field-lbl">${escapeHtml(t("qtyToAdd"))}</label><input type="number" id="restockQty" class="input-box" min="1" value="10"><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:14px" onclick="confirmRestock(${Number(p.id)})">${escapeHtml(t("saveStockBtn"))}</button>`);
-}
-async function confirmRestock(id){
-  if(!isAdmin())return;
-  const p=state.products.find(x=>x.id===id),add=parseInt(document.getElementById("restockQty").value,10)||0;
-  if(p&&add>0){p.stock=(p.stock||0)+add;if(await guardarDatos()){closeModal();renderProducts()}}
+  const nextAvail=!isAvailable(p);
+  p.available=nextAvail;
+  if(typeof p.stock==="number")p.stock=nextAvail?Math.max(1,p.stock):0;
+  if(await guardarDatos())renderProducts();
 }
 function openCategoriesModal(){
   if(!isAdmin())return;
@@ -1218,14 +1266,15 @@ function openProductModal(id=null){
   const prod=id?state.products.find(p=>p.id===id):null;
   const cats=getCategories();
   const options=cats.length?cats:["General"];
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(prod?t("editProd"):t("newProd"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("nameLbl"))}</label><input type="text" id="pName" class="input-box" value="${prod?escapeHtml(prod.name):""}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("salePriceLbl"))}</label><input type="number" id="pPrice" class="input-box" value="${prod?prod.price:""}"></div><div><label class="field-lbl">${escapeHtml(t("costPriceLbl"))}</label><input type="number" id="pCost" class="input-box" value="${prod?prod.cost||0:""}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr 80px;gap:8px"><div><label class="field-lbl">${escapeHtml(t("stockLbl"))}</label><input type="number" id="pStock" class="input-box" value="${prod?prod.stock||0:"10"}"></div><div><label class="field-lbl">${escapeHtml(t("minStockLbl"))}</label><input type="number" id="pMinStock" class="input-box" value="${prod?prod.minStock||5:"5"}"></div><div><label class="field-lbl">${escapeHtml(t("iconLbl"))}</label><input type="text" id="pEmoji" class="input-box" value="${prod?escapeHtml(prod.emoji):"📦"}" style="text-align:center"></div></div><label class="field-lbl">${escapeHtml(t("catLbl"))}</label><select id="pCat" class="input-box">${options.map(c=>`<option value="${escapeHtml(c)}" ${prod&&prod.cat===c?"selected":""}>${escapeHtml(c)}</option>`).join("")}</select><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:16px" onclick="saveProduct(${id||"null"})">${escapeHtml(t("saveBtn"))}</button>${prod?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteProduct(${Number(prod.id)})">${escapeHtml(t("deleteBtn"))}</button>`:""}`);
+  const avail=prod?isAvailable(prod):true;
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(prod?t("editProd"):t("newProd"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><label class="field-lbl">${escapeHtml(t("nameLbl"))}</label><input type="text" id="pName" class="input-box" value="${prod?escapeHtml(prod.name):""}"><div style="display:grid;grid-template-columns:1fr 80px;gap:8px"><div><label class="field-lbl">${escapeHtml(t("salePriceLbl"))}</label><input type="number" id="pPrice" class="input-box" value="${prod?prod.price:""}"></div><div><label class="field-lbl">${escapeHtml(t("iconLbl"))}</label><input type="text" id="pEmoji" class="input-box" value="${prod?escapeHtml(prod.emoji):"📦"}" style="text-align:center"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="field-lbl">${escapeHtml(t("catLbl"))}</label><select id="pCat" class="input-box">${options.map(c=>`<option value="${escapeHtml(c)}" ${prod&&prod.cat===c?"selected":""}>${escapeHtml(c)}</option>`).join("")}</select></div><div><label class="field-lbl">${escapeHtml(t("availLbl"))}</label><select id="pAvail" class="input-box"><option value="1" ${avail?"selected":""}>${escapeHtml(t("availableLbl"))}</option><option value="0" ${!avail?"selected":""}>${escapeHtml(t("unavailableLbl"))}</option></select></div></div><button class="action-btn" type="button" style="background:var(--green);color:var(--green-ink);margin-top:16px" onclick="saveProduct(${id||"null"})">${escapeHtml(t("saveBtn"))}</button>${prod?`<button class="action-btn" type="button" style="background:var(--red-soft);color:#fca5a5" onclick="deleteProduct(${Number(prod.id)})">${escapeHtml(t("deleteBtn"))}</button>`:""}`);
 }
 async function saveProduct(id){
   if(!isAdmin())return;
-  const name=document.getElementById("pName").value.trim(),price=parseFloat(document.getElementById("pPrice").value),cost=parseFloat(document.getElementById("pCost").value)||0,stock=parseInt(document.getElementById("pStock").value,10)||0,minStock=parseInt(document.getElementById("pMinStock").value,10)||0,emoji=document.getElementById("pEmoji").value.trim()||"📦",cat=document.getElementById("pCat").value;
+  const name=document.getElementById("pName").value.trim(),price=parseFloat(document.getElementById("pPrice").value),emoji=document.getElementById("pEmoji").value.trim()||"📦",cat=document.getElementById("pCat").value,available=document.getElementById("pAvail").value==="1";
   if(!name||isNaN(price)||price<=0)return;
-  if(id){const p=state.products.find(x=>x.id===id);if(p)Object.assign(p,{name,price,cost,stock,minStock,emoji,cat})}
-  else state.products.push({id:Date.now(),name,price,cost,stock,minStock,emoji,cat});
+  if(id){const p=state.products.find(x=>x.id===id);if(p)Object.assign(p,{name,price,emoji,cat,available})}
+  else state.products.push({id:Date.now(),name,price,emoji,cat,available});
   if(await guardarDatos()){closeModal();renderCurrentView()}
 }
 async function deleteProduct(id){
