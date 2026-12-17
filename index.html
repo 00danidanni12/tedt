@@ -388,6 +388,7 @@
   .key-btn{background:var(--surface);border:1px solid var(--border);padding:14px;border-radius:12px;font-size:18px;font-weight:900}
   .key-btn:active{background:var(--green);color:var(--green-ink)}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="login-screen" id="loginScreen">
@@ -855,6 +856,60 @@ const TRANSLATIONS={
 };
 
 const STORAGE_KEY="hcm_local_state_v1";
+const SUPABASE_URL="https://ncuecimodcslmwngqirg.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_a_iq4OEtYKzQn9lbqDhsLQ_JFKVzCTe";
+const CLOUD_ROW_ID="main";
+
+function getSupabaseClient(){
+  try{
+    if(window.__hcmSupabaseClient)return window.__hcmSupabaseClient;
+    let url=window.SUPABASE_URL||SUPABASE_URL||"";
+    if(!url){
+      try{url=localStorage.getItem("hcm_supabase_url")||""}catch{}
+    }
+    if(url&&url.startsWith("https://")&&window.supabase&&typeof window.supabase.createClient==="function"){
+      window.__hcmSupabaseClient=window.supabase.createClient(url,SUPABASE_PUBLISHABLE_KEY);
+      return window.__hcmSupabaseClient;
+    }
+  }catch{}
+  return null;
+}
+
+async function syncStateToCloud(cleaned){
+  const client=getSupabaseClient();
+  if(!client)return;
+  try{
+    await client.from("hcm_state").upsert({
+      id:CLOUD_ROW_ID,
+      data:cleaned,
+      updated_at:new Date().toISOString()
+    });
+  }catch(err){
+    console.warn("Cloud sync error:",err);
+  }
+}
+
+async function refreshStateFromCloud(){
+  const client=getSupabaseClient();
+  if(!client)return;
+  try{
+    const{data,error}=await client.from("hcm_state").select("data").eq("id",CLOUD_ROW_ID).maybeSingle();
+    if(error||!data||!data.data)return;
+    const localCur=readLocalState();
+    const merged=mergeServerState(data.data,localCur);
+    const cleaned=cleanState(merged);
+    try{
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(cleaned));
+      localStorage.setItem(STORAGE_KEY+"_backup",JSON.stringify(cleaned));
+    }catch{}
+    if(state){
+      state=cleaned;
+      renderCurrentView();
+    }
+  }catch(err){
+    console.warn("Cloud load error:",err);
+  }
+}
 const SESSION_KEY="hcm_local_session_v1";
 const LANG_KEY="hcm_lang_v1";
 
@@ -947,6 +1002,34 @@ const todayIso=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getM
 const dateStrFromParts=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 const addDaysIso=(ds,days)=>{const[y,m,d]=ds.split("-").map(Number);const dt=new Date(y,m-1,d+days);return dateStrFromParts(dt.getFullYear(),dt.getMonth(),dt.getDate())};
 
+function syncProductsWithDefaults(savedProducts){
+  const defs=DEFAULT_STATE.products;
+  if(!Array.isArray(savedProducts)||!savedProducts.length)return clone(defs);
+  const byId={},byName={};
+  savedProducts.forEach(p=>{
+    if(!p)return;
+    if(p.id!=null)byId[String(p.id)]=p;
+    if(p.name)byName[String(p.name).trim().toLowerCase()]=p;
+  });
+  const merged=defs.map(def=>{
+    const ex=byId[String(def.id)]||byName[String(def.name).trim().toLowerCase()];
+    if(!ex)return clone(def);
+    return{...clone(def),...ex,id:ex.id!=null?ex.id:def.id,name:ex.name||def.name};
+  });
+  savedProducts.forEach(p=>{
+    if(!p)return;
+    const exists=merged.some(m=>String(m.id)===String(p.id)||(p.name&&String(m.name).trim().toLowerCase()===String(p.name).trim().toLowerCase()));
+    if(!exists)merged.push(clone(p));
+  });
+  return merged;
+}
+
+function syncCategoriesWithDefaults(savedCats){
+  const defs=DEFAULT_STATE.categories;
+  if(!Array.isArray(savedCats)||!savedCats.length)return clone(defs);
+  return[...new Set([...defs,...savedCats.filter(Boolean)])];
+}
+
 function syncHotelsWithDefaults(savedHotels){
   const defs=DEFAULT_STATE.hotels;
   if(!Array.isArray(savedHotels)||!savedHotels.length)return clone(defs);
@@ -978,10 +1061,10 @@ function syncHotelsWithDefaults(savedHotels){
 function mergeServerState(saved,prev){
   const base=saved&&typeof saved==="object"?saved:{};
   const fallbackCats=prev?.categories||DEFAULT_STATE.categories;
-  const mergedCats=Array.isArray(base.categories)&&base.categories.length?base.categories:fallbackCats;
+  const mergedCats=syncCategoriesWithDefaults(Array.isArray(base.categories)&&base.categories.length?base.categories:fallbackCats);
   const mergedUsers=Array.isArray(base.users)&&base.users.length?base.users:clone(DEFAULT_STATE.users);
   return{
-    products:Array.isArray(base.products)?base.products:(prev?.products||clone(DEFAULT_STATE.products)),
+    products:syncProductsWithDefaults(Array.isArray(base.products)&&base.products.length?base.products:(prev?.products||clone(DEFAULT_STATE.products))),
     categories:mergedCats,
     users:mergedUsers,
     hotels:syncHotelsWithDefaults(base.hotels),
@@ -995,8 +1078,8 @@ const cleanState=v=>{
   const c=clone(v||DEFAULT_STATE);
   delete c.auth;
   return{
-    products:Array.isArray(c.products)?c.products:clone(DEFAULT_STATE.products),
-    categories:Array.isArray(c.categories)&&c.categories.length?c.categories:clone(DEFAULT_STATE.categories),
+    products:syncProductsWithDefaults(c.products),
+    categories:syncCategoriesWithDefaults(c.categories),
     users:Array.isArray(c.users)&&c.users.length?c.users:clone(DEFAULT_STATE.users),
     hotels:syncHotelsWithDefaults(c.hotels),
     bookings:Array.isArray(c.bookings)?c.bookings:[],
@@ -1021,7 +1104,11 @@ function readLocalState(){
 
 function writeLocalState(nextState){
   const cleaned=cleanState(nextState);
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cleaned))}catch{}
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(cleaned));
+    localStorage.setItem(STORAGE_KEY+"_backup",JSON.stringify(cleaned));
+  }catch{}
+  syncStateToCloud(cleaned);
   return cleaned;
 }
 
@@ -1069,6 +1156,7 @@ function submitCredentials(e){
   document.getElementById("loginPin").value="";
   applyRoleNavigationRules();
   switchView("colmado");
+  refreshStateFromCloud();
 }
 
 function cerrarSesion(){
@@ -1778,6 +1866,7 @@ applyStaticTranslations();
       document.getElementById("loginScreen").style.display="none";
       applyRoleNavigationRules();
       switchView("colmado");
+      refreshStateFromCloud();
     }
   }catch{}
 })();
