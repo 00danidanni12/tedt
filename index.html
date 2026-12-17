@@ -153,12 +153,6 @@
       background: var(--surface-3);
     }
 
-    button.danger {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -272,6 +266,7 @@
       font-size: 0.85rem;
       margin-bottom: 10px;
       min-height: 18px;
+      word-break: break-word;
     }
 
     .notice {
@@ -300,7 +295,7 @@
 
         <form id="loginForm" autocomplete="off">
           <label for="username">Utente</label>
-          <input id="username" name="username" type="text" required />
+          <input id="username" name="username" type="text" required autocapitalize="none" autocorrect="off" />
 
           <label for="pin">PIN</label>
           <input id="pin" name="pin" type="password" inputmode="numeric" required />
@@ -401,7 +396,7 @@
 
   <script>
     const SUPABASE_URL = "https://ncuecimodcslmwngqirg.supabase.co";
-    const SUPABASE_ANON_KEY = "Sb_publishable_a_iq4OEtYKzQn9lbqDhsLQ_JFKVzCTe";
+    const SUPABASE_ANON_KEY = "sb_publishable_a_iq4OEtYKzQn9lbqDhsLQ_JFKVzCTe";
 
     const ALLOWED_RANKS = ["Administrador", "Operador", "Colmadero"];
     const SESSION_KEY = "staff_session";
@@ -490,7 +485,7 @@
       loginError.textContent = "";
       loginBtn.disabled = true;
 
-      const username = document.getElementById("username").value.trim();
+      const username = document.getElementById("username").value.trim().toLowerCase();
       const pin = document.getElementById("pin").value.trim();
 
       try {
@@ -499,21 +494,26 @@
           p_pin: pin
         });
 
-        if (error || !data || data.length === 0) {
-          loginError.textContent = "Credenziali non valide o utente non attivo.";
+        if (error) {
+          loginError.textContent = "Errore Supabase: " + (error.message || JSON.stringify(error));
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          loginError.textContent = "Utente o PIN non validi.";
           return;
         }
 
         const user = data[0];
         if (!ALLOWED_RANKS.includes(user.role)) {
-          loginError.textContent = "Rank non autorizzato.";
+          loginError.textContent = "Rank non autorizzato: " + user.role;
           return;
         }
 
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
         applyPermissions(user);
       } catch (err) {
-        loginError.textContent = "Errore di connessione al database.";
+        loginError.textContent = "Errore di connessione: " + (err.message || err);
       } finally {
         loginBtn.disabled = false;
       }
