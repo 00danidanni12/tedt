@@ -3,36 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#05070b">
+<meta name="theme-color" content="#050507">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Hotel &amp; Colmado Manager</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2334d399'/><stop offset='100%' stop-color='%236366f1'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%23111827'/><path d='M14 44V22l18-10 18 10v22H38V31H26v13H14z' fill='url(%23g)'/><circle cx='32' cy='21' r='3' fill='%23f8fafc'/></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2334d399'/><stop offset='100%' stop-color='%236366f1'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%230d0f14'/><path d='M14 44V22l18-10 18 10v22H38V31H26v13H14z' fill='url(%23g)'/><circle cx='32' cy='21' r='3' fill='%23f8fafc'/></svg>">
 <style>
   :root {
-    --bg:#090d11;
-    --surface:#0c1117;
-    --card:#111820;
-    --card-hover:#161f29;
-    --card-2:#17212c;
-    --border:#1e2a36;
-    --border-strong:#263445;
+    --bg:#050507;
+    --surface:#090b0f;
+    --card:#0d0f14;
+    --card-hover:#13161e;
+    --card-2:#141821;
+    --border:#1b1f2a;
+    --border-strong:#262c3b;
     --line:rgba(255,255,255,.06);
     --text:#f1f5f9;
-    --muted:#8b9bb0;
+    --muted:#8b95a5;
     --green:#10b981;
     --green-bright:#34d399;
     --green-ink:#052e1e;
-    --green-soft:rgba(16,185,129,.14);
+    --green-soft:rgba(16,185,129,.13);
     --indigo:#6366f1;
     --indigo-bright:#818cf8;
-    --indigo-soft:rgba(99,102,241,.16);
+    --indigo-soft:rgba(99,102,241,.15);
     --amber:#f59e0b;
-    --amber-soft:rgba(245,158,11,.15);
+    --amber-soft:rgba(245,158,11,.14);
     --red:#ef4444;
-    --red-soft:rgba(239,68,68,.15);
+    --red-soft:rgba(239,68,68,.14);
     --blue:#3b82f6;
-    --blue-soft:rgba(59,130,246,.16);
+    --blue-soft:rgba(59,130,246,.15);
   }
   *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
   html,body{
@@ -52,7 +52,7 @@
   ::-webkit-scrollbar-track{background:transparent}
   ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
 
-  /* LOGIN (TUTTE LE PAGINE - 1. LOGIN) */
+  /* LOGIN */
   .login-screen{
     position:fixed;inset:0;z-index:100;
     background:var(--bg);
@@ -66,8 +66,8 @@
   }
   .brand{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
   .brand-logo{
-    width:62px;height:62px;border-radius:16px;
-    background:#0d131a;border:1px solid var(--border);
+    width:60px;height:60px;border-radius:16px;
+    background:var(--surface);border:1px solid var(--border);
     padding:8px;object-fit:contain;
   }
   .brand-name{font-size:18px;font-weight:900;letter-spacing:.3px;color:var(--text)}
@@ -77,7 +77,7 @@
   /* TOPBAR */
   .topbar{
     position:sticky;top:0;z-index:30;
-    background:rgba(9,13,17,.94);
+    background:rgba(5,5,7,.94);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--border);
     padding:12px 14px;
@@ -100,11 +100,11 @@
   .pill-btn.danger-soft{background:var(--red-soft);border-color:rgba(239,68,68,.35);color:#fca5a5}
   .role-badge{
     padding:6px 10px;border-radius:99px;
-    background:#0d131a;border:1px solid var(--border);
+    background:var(--surface);border:1px solid var(--border);
     font-size:11px;font-weight:800;color:var(--muted);
   }
   .lang-switch{
-    display:inline-flex;background:var(--card);
+    display:inline-flex;background:var(--surface);
     border:1px solid var(--border);border-radius:99px;padding:2px;gap:2px;
   }
   .lang-opt{padding:4px 8px;border-radius:99px;font-size:11px;font-weight:900;color:var(--muted)}
@@ -116,7 +116,7 @@
   @keyframes fadeSlide{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
   .search-row{display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
   .input-box{
-    width:100%;background:#0d131a;
+    width:100%;background:var(--surface);
     border:1px solid var(--border);border-radius:12px;
     padding:10px 12px;font-size:14px;outline:none;
     transition:border-color .15s ease,background-color .15s ease;
@@ -140,7 +140,7 @@
   .search-wrap .input-box{width:100%;height:42px;padding:10px 12px 10px 38px;border-radius:12px}
   .colmado-toolbar .sort-select{
     flex:1 1 calc(34% - 6px);max-width:none;min-width:90px;height:36px;padding:0 8px;
-    background:#0d131a;border:1px solid var(--border);border-radius:10px;
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
     font-size:12px;font-weight:800;color:var(--text);outline:none;
   }
   .colmado-toolbar #libreBtn,.colmado-toolbar #manageCatsBtn{
@@ -152,7 +152,7 @@
   .cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
   .cats::-webkit-scrollbar{display:none}
   .cat-chip{
-    background:#0d131a;border:1px solid var(--border);
+    background:var(--surface);border:1px solid var(--border);
     padding:7px 14px;border-radius:99px;font-size:12px;font-weight:800;
     white-space:nowrap;color:var(--muted);
   }
@@ -183,7 +183,7 @@
   .prod-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
   .prod-emoji{
     font-size:20px;line-height:1;width:38px;height:38px;border-radius:10px;
-    background:#0d131a;border:1px solid var(--border);
+    background:var(--surface);border:1px solid var(--border);
     display:inline-flex;align-items:center;justify-content:center;
   }
   .prod-badge{
@@ -207,7 +207,7 @@
   .avail-tag.no{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(239,68,68,.25)}
   .prod-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
   .mini-btn{
-    background:#0d131a;border:1px solid var(--border);
+    background:var(--surface);border:1px solid var(--border);
     border-radius:8px;padding:6px 4px;font-size:11px;font-weight:800;text-align:center;
   }
   .mini-btn:active{transform:scale(.95)}
@@ -217,7 +217,7 @@
   /* CART */
   .cart-bar{
     position:fixed;left:12px;right:12px;bottom:76px;
-    background:rgba(17,24,32,.96);
+    background:rgba(13,15,20,.96);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     border:1px solid var(--green);
     border-radius:18px;padding:13px 15px;z-index:25;
@@ -237,11 +237,11 @@
   .qty-ctrl{display:flex;align-items:center;gap:8px}
   .qty-btn{
     width:30px;height:30px;border-radius:9px;
-    border:1px solid var(--border);background:#0d131a;
+    border:1px solid var(--border);background:var(--surface);
     font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center;
   }
 
-  /* HOTELES (GRAFICA PULITA UNIFORME) */
+  /* HOTELES */
   .hotel-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:10px}
   .hotel-tab{
     background:var(--card);border:1px solid var(--border);
@@ -282,7 +282,7 @@
   .room-sub b{color:var(--text)}
   .room-meta-line{font-size:11.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
   .room-cal-btn{
-    background:#0d131a;border:1px solid var(--border);
+    background:var(--surface);border:1px solid var(--border);
     border-radius:12px;padding:9px 11px;font-size:11.5px;font-weight:800;color:var(--text);
     display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;
   }
@@ -290,11 +290,11 @@
   .room-cal-count{font-size:10px;color:var(--green-bright)}
 
   /* CALENDARIO SINGOLA STANZA */
-  .rcal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0d131a;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .rcal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px}
   .rcal-month{font-size:14px;font-weight:900;text-transform:capitalize}
   .rcal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px}
   .rcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
-  .rcal-day{height:44px;border-radius:10px;border:1px solid var(--border);background:#0d131a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:800}
+  .rcal-day{height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:800}
   .rcal-day:active{transform:scale(.94)}
   .rcal-day.empty{background:transparent;border-color:transparent;pointer-events:none}
   .rcal-day.past{opacity:.3;pointer-events:none}
@@ -304,10 +304,10 @@
   .rcal-day.clean{background:var(--amber-soft);border-color:rgba(245,158,11,.5);color:var(--amber)}
   .rcal-dot{font-size:9px;font-weight:800;line-height:1;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
 
-  /* CAJA (GRAFICA PULITA UNIFORME) */
+  /* CAJA */
   .sub-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--card);padding:4px;border-radius:14px;border:1px solid var(--border);margin-bottom:12px}
   .sub-tab{padding:9px 4px;text-align:center;font-size:12.5px;font-weight:800;border-radius:10px;color:var(--muted)}
-  .sub-tab.active{background:#0d131a;color:var(--text);border:1px solid var(--border)}
+  .sub-tab.active{background:var(--surface);color:var(--text);border:1px solid var(--border)}
   .caja-filter-bar{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
   .caja-filter-bar::-webkit-scrollbar{display:none}
   .kpi-big{
@@ -341,7 +341,7 @@
   /* NAV 3 SEZIONI */
   .bottom-nav{
     position:fixed;bottom:0;left:0;right:0;height:66px;
-    background:#0c1117;
+    background:var(--surface);
     border-top:1px solid var(--border);
     display:grid;grid-template-columns:repeat(3,1fr);z-index:30;
     padding-bottom:env(safe-area-inset-bottom,0px);
@@ -360,7 +360,7 @@
 
   /* MODAL */
   .modal-bg{
-    position:fixed;inset:0;background:rgba(4,7,11,.82);
+    position:fixed;inset:0;background:rgba(2,3,5,.84);
     backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
     z-index:50;display:none;align-items:flex-end;justify-content:center;
   }
@@ -376,16 +376,16 @@
   .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
   .modal-title{font-size:16px;font-weight:900;letter-spacing:-.2px}
   .close-x{
-    background:#0d131a;border:1px solid var(--border);
+    background:var(--surface);border:1px solid var(--border);
     width:32px;height:32px;border-radius:99px;font-size:14px;
     display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
   }
   .field-lbl{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;font-weight:800}
   .bills-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
-  .bill-btn{background:#0d131a;border:1px solid var(--border);padding:10px 2px;border-radius:10px;font-size:12px;font-weight:900}
+  .bill-btn{background:var(--surface);border:1px solid var(--border);padding:10px 2px;border-radius:10px;font-size:12px;font-weight:900}
   .devuelta-box{background:var(--green-soft);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:12px;text-align:center;margin:11px 0}
   .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-  .key-btn{background:#0d131a;border:1px solid var(--border);padding:14px;border-radius:12px;font-size:18px;font-weight:900}
+  .key-btn{background:var(--surface);border:1px solid var(--border);padding:14px;border-radius:12px;font-size:18px;font-weight:900}
   .key-btn:active{background:var(--green);color:var(--green-ink)}
 </style>
 </head>
@@ -399,7 +399,7 @@
       </div>
     </div>
     <div class="brand">
-      <img class="brand-logo" src="assets/manager-logo.svg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2334d399'/><stop offset='100%' stop-color='%236366f1'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%23111827'/><path d='M14 44V22l18-10 18 10v22H38V31H26v13H14z' fill='url(%23g)'/><circle cx='32' cy='21' r='3' fill='%23f8fafc'/></svg>'" alt="Logo">
+      <img class="brand-logo" src="assets/manager-logo.svg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2334d399'/><stop offset='100%' stop-color='%236366f1'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%230d0f14'/><path d='M14 44V22l18-10 18 10v22H38V31H26v13H14z' fill='url(%23g)'/><circle cx='32' cy='21' r='3' fill='%23f8fafc'/></svg>'" alt="Logo">
       <div class="brand-name">HOTEL &amp; COLMADO<br>MANAGER</div>
       <div class="brand-sub" id="loginSub">Ingresa tu usuario y PIN de 6 dígitos</div>
     </div>
@@ -508,25 +508,433 @@
 
 <script>
 const DEFAULT_PRODUCTS=[
-  {id:1,name:"Presidente Pequeña",price:150,cost:110,stock:48,minStock:12,cat:"Bebidas",emoji:"🍺"},
-  {id:2,name:"Presidente Jumbo",price:275,cost:215,stock:36,minStock:10,cat:"Bebidas",emoji:"🍻"},
-  {id:3,name:"Bohemia Pequeña",price:140,cost:105,stock:24,minStock:8,cat:"Bebidas",emoji:"🍺"},
-  {id:4,name:"Refresco 20oz",price:50,cost:32,stock:30,minStock:10,cat:"Bebidas",emoji:"🥤"},
-  {id:5,name:"Agua Botella",price:25,cost:12,stock:60,minStock:15,cat:"Bebidas",emoji:"💧"},
-  {id:6,name:"Funda de Hielo",price:60,cost:30,stock:20,minStock:5,cat:"Bebidas",emoji:"🧊"},
-  {id:7,name:"Plátano Verde",price:30,cost:18,stock:50,minStock:15,cat:"Despensa",emoji:"🍌"},
-  {id:8,name:"Libra de Arroz",price:45,cost:34,stock:80,minStock:20,cat:"Despensa",emoji:"🍚"},
-  {id:9,name:"Huevo (Unidad)",price:10,cost:6,stock:90,minStock:30,cat:"Despensa",emoji:"🥚"},
-  {id:10,name:"Aceite Sopera",price:75,cost:55,stock:25,minStock:6,cat:"Despensa",emoji:"🫗"},
-  {id:11,name:"Salami 1/2 lb",price:95,cost:68,stock:18,minStock:5,cat:"Picadera",emoji:"🥩"},
-  {id:12,name:"Pan de Agua",price:15,cost:8,stock:40,minStock:10,cat:"Picadera",emoji:"🥖"},
-  {id:13,name:"Queso Freír",price:120,cost:88,stock:14,minStock:4,cat:"Picadera",emoji:"🧀"},
-  {id:14,name:"Papitas / Masita",price:35,cost:22,stock:35,minStock:10,cat:"Picadera",emoji:"🍟"},
-  {id:15,name:"Recarga Claro/Altice",price:100,cost:94,stock:999,minStock:0,cat:"Otros",emoji:"📱"},
-  {id:16,name:"Cigarrillo (Unidad)",price:25,cost:16,stock:40,minStock:10,cat:"Otros",emoji:"🚬"}
+  {id:1,name:"Presidente Pequeña",price:150,cost:110,stock:48,minStock:12,cat:"Bebidas",emoji:"🍺",available:true},
+  {id:2,name:"Presidente Jumbo",price:275,cost:215,stock:36,minStock:10,cat:"Bebidas",emoji:"🍻",available:true},
+  {id:3,name:"Bohemia Pequeña",price:140,cost:105,stock:24,minStock:8,cat:"Bebidas",emoji:"🍺",available:true},
+  {id:4,name:"Refresco 20oz",price:50,cost:32,stock:30,minStock:10,cat:"Bebidas",emoji:"🥤",available:true},
+  {id:5,name:"Agua Botella",price:25,cost:12,stock:60,minStock:15,cat:"Bebidas",emoji:"💧",available:true},
+  {id:6,name:"Funda de Hielo",price:60,cost:30,stock:20,minStock:5,cat:"Bebidas",emoji:"🧊",available:true},
+  {id:7,name:"Plátano Verde",price:30,cost:18,stock:50,minStock:15,cat:"Despensa",emoji:"🍌",available:true},
+  {id:8,name:"Libra de Arroz",price:45,cost:34,stock:80,minStock:20,cat:"Despensa",emoji:"🍚",available:true},
+  {id:9,name:"Huevo (Unidad)",price:10,cost:6,stock:90,minStock:30,cat:"Despensa",emoji:"🥚",available:true},
+  {id:10,name:"Aceite Sopera",price:75,cost:55,stock:25,minStock:6,cat:"Despensa",emoji:"🫗",available:true},
+  {id:11,name:"Salami 1/2 lb",price:95,cost:68,stock:18,minStock:5,cat:"Picadera",emoji:"🥩",available:true},
+  {id:12,name:"Pan de Agua",price:15,cost:8,stock:40,minStock:10,cat:"Picadera",emoji:"🥖",available:true},
+  {id:13,name:"Queso Freír",price:120,cost:88,stock:14,minStock:4,cat:"Picadera",emoji:"🧀",available:true},
+  {id:14,name:"Papitas / Masita",price:35,cost:22,stock:35,minStock:10,cat:"Picadera",emoji:"🍟",available:true},
+  {id:15,name:"Recarga Claro/Altice",price:100,cost:94,stock:999,minStock:0,cat:"Otros",emoji:"📱",available:true},
+  {id:16,name:"Cigarrillo (Unidad)",price:25,cost:16,stock:40,minStock:10,cat:"Otros",emoji:"🚬",available:true}
 ];
+
+const DEFAULT_STATE={
+  products:DEFAULT_PRODUCTS,
+  categories:["Bebidas","Despensa","Picadera","Otros"],
+  users:[
+    {id:"usr_admin",username:"Admin",pin:"123456",role:"admin",active:true},
+    {id:"usr_op",username:"Operador",pin:"112233",role:"empleado",active:true},
+    {id:"usr_col",username:"Colmadero",pin:"223344",role:"colmadero",active:true}
+  ],
+  hotels:[
+    {id:"h1",name:"La Española",rooms:Array.from({length:10},(_,i)=>({id:101+i,num:String(101+i),status:"libre",guest:"",rate:1500,units:1,mode:"Noche",paid:0}))},
+    {id:"h2",name:"El Español",rooms:Array.from({length:9},(_,i)=>({id:201+i,num:String(201+i),status:"libre",guest:"",rate:1500,units:1,mode:"Noche",paid:0}))},
+    {id:"h3",name:"La Europea",rooms:Array.from({length:12},(_,i)=>({id:301+i,num:String(301+i),status:"libre",guest:"",rate:1600,units:1,mode:"Noche",paid:0}))},
+    {id:"h4",name:"Apartamentos",isApartment:true,rooms:Array.from({length:6},(_,i)=>({id:401+i,num:"A"+(i+1),status:"libre",guest:"",rate:2500,units:1,mode:"Noche",paid:0}))}
+  ],
+  bookings:[],
+  movements:[],
+  history:[]
+};
+
+const TRANSLATIONS={
+  es:{
+    loginSub:"Ingresa tu usuario y PIN de 6 dígitos",
+    userLbl:"Usuario",
+    userPlaceholder:"Ej. Admin, Operador, Colmadero",
+    pinLbl:"PIN (6 dígitos)",
+    enterBtn:"Entrar",
+    logoutBtn:"Salir",
+    pinSixDigits:"Ingresa un usuario y un PIN numérico de exactamente 6 dígitos.",
+    colmado:"Colmado",
+    hoteles:"Hoteles",
+    caja:"Caja",
+    newBtn:"+ Nuevo",
+    roomsAndCal:"Habitaciones y calendario",
+    configure:"Configurar",
+    usersBtn:"Usuarios",
+    searchPlaceholder:"Buscar producto...",
+    sortDefault:"Orden",
+    sortNameAsc:"A → Z",
+    sortNameDesc:"Z → A",
+    sortPriceAsc:"Precio ↑",
+    sortPriceDesc:"Precio ↓",
+    sortAvail:"Disponibles",
+    libreBtn:"+ Libre",
+    catsBtn:"Categorías",
+    allCat:"Todo",
+    article:"artículo",
+    articles:"artículos",
+    clearBtn:"Vaciar",
+    cash:"Efectivo",
+    cardTransf:"Tarjeta / Transf",
+    cardTransfShort:"Tarj/Transf",
+    eachUnit:"c/u",
+    availableLbl:"Disponible",
+    unavailableLbl:"Agotado",
+    toggleAvailBtn:"Estado",
+    editBtn:"Editar",
+    deleteBtn:"Eliminar",
+    product:"producto",
+    products:"productos",
+    noCats:"No hay categorías registradas.",
+    catsTitle:"Categorías del Colmado",
+    newCat:"Nueva categoría",
+    catPlaceholder:"Ej. Licores",
+    addBtn:"Agregar",
+    editProd:"Editar producto",
+    newProd:"Nuevo producto",
+    nameLbl:"Nombre",
+    salePriceLbl:"Precio de venta (RD$)",
+    iconLbl:"Emoji",
+    catLbl:"Categoría",
+    availLbl:"Disponibilidad",
+    saveBtn:"Guardar",
+    freeAmountTitle:"Monto Libre",
+    descPlaceholder:"Descripción (opcional)",
+    miscItem:"Venta varia",
+    occupiedShort:"ocup.",
+    freePlural:"Libres",
+    occPlural:"Ocupadas",
+    cleanPlural:"Limpieza",
+    freeSingle:"Libre",
+    guestDefault:"Huésped",
+    owes:"Debe",
+    cleaningTap:"En limpieza • Toca para liberar",
+    availTap:"Disponible • Toca para check-in",
+    rateLbl:"Tarifa",
+    todayLbl:"Hoy",
+    calShort:"Cal",
+    resShort:"res.",
+    months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+    weekdays:["Lu","Ma","Mi","Ju","Vi","Sa","Do"],
+    paidLbl:"Pagado",
+    settled:"Al día",
+    tapDayToBook:"Toca un día libre del calendario para agendar una reserva.",
+    prevShort:"Ant",
+    nextShort:"Sig",
+    roomBookingsOf:"Reservas de",
+    bookTitle:"Nueva Reserva",
+    checkInLbl:"Entrada (Check-in)",
+    checkOutLbl:"Salida (Check-out)",
+    rateNightLbl:"Tarifa noche (RD$)",
+    depositTodayLbl:"Abono hoy (RD$)",
+    methodLbl:"Método de pago",
+    methodCash:"Efectivo",
+    methodCard:"Tarjeta / Transferencia",
+    saveBookingBtn:"Guardar Reserva",
+    backToCal:"Volver al calendario",
+    errCheckoutAfter:"La fecha de salida debe ser posterior a la entrada.",
+    errNoPastDays:"No puedes agendar en fechas pasadas.",
+    errRoomOccupied:"La habitación está ocupada en esa fecha.",
+    errOverlap:"Ya existe una reserva en ese rango de fechas.",
+    nightsUnit:"noche(s)",
+    totalLbl:"Total",
+    pendingLbl:"Pendiente",
+    chargeCash:"Cobrar Efectivo",
+    chargeCard:"Cobrar Tarjeta/Transf",
+    deleteBooking:"Eliminar reserva",
+    modalityLbl:"Modalidad",
+    byNight:"Por Noche",
+    byHour:"Por Hora",
+    quantityLbl:"Cantidad",
+    initialDeposit:"Abono inicial (RD$)",
+    registerCheckIn:"Registrar Check-in",
+    roomInCleaning:"Esta unidad está en limpieza.",
+    markAvailable:"Marcar Disponible",
+    paidDeposit:"Abono pagado",
+    checkOutCash:"Check-out Efectivo",
+    checkOutCard:"Check-out Tarjeta",
+    cashPaymentTitle:"Pago en Efectivo",
+    receivedLbl:"Recibido (RD$)",
+    changeLbl:"Devuelta",
+    confirmPayment:"Confirmar Pago",
+    configHotelsTitle:"Configurar Hoteles y Apartamentos",
+    hotelNameLbl:"Nombre de propiedad",
+    roomsRangeLbl:"Cantidad de unidades",
+    editRoomNames:"Editar números/nombres",
+    saveChanges:"Guardar cambios",
+    roomsOf:"Unidades de",
+    roomLbl:"Unidad",
+    saveNames:"Guardar números",
+    cuadreHoy:"Cuadre Hoy",
+    historial:"Historial",
+    totalToday:"Total Hoy",
+    copyCuadreBtn:"Copiar Cuadre",
+    closeDayBtn:"Cerrar Día",
+    backupBtn:"Copia (.json)",
+    restoreBtn:"Restaurar",
+    movementsLbl:"Movimientos",
+    noMovsToday:"Sin movimientos registrados todavía.",
+    noClosings:"Sin cierres guardados.",
+    cuadreCopied:"Cuadre copiado",
+    readyToPaste:"Listo para pegar en WhatsApp o notas.",
+    cashSummaryTitle:"Resumen de Caja",
+    closedAt:"Cerrado a las",
+    copySummary:"Copiar Resumen",
+    deleteRecord:"Eliminar registro",
+    restoreTitle:"Restaurar Respaldo",
+    pasteJson:"Pega aquí el contenido JSON de respaldo",
+    loadData:"Cargar Datos",
+    invalidFormat:"Formato de respaldo JSON inválido.",
+    notice:"Aviso",
+    onlyAdminSave:"Solo el administrador puede guardar cambios de configuración.",
+    usersTitle:"Usuarios y PINs (6 dígitos)",
+    newUserTitle:"Crear o actualizar usuario",
+    saveUserBtn:"Guardar Usuario",
+    noUsers:"No hay usuarios configurados.",
+    roleLbl:"Rol",
+    admin:"Administrador",
+    operator:"Operador",
+    colmadero:"Colmadero",
+    roleDescColmadero:"Colmadero: acceso directo solo al Colmado.",
+    roleDescOperador:"Operador: Colmado, Hoteles y Caja.",
+    roleDescAdmin:"Administrador: acceso total, gestión de usuarios, productos, hoteles y respaldos."
+  },
+  ht:{
+    loginSub:"Antre non itilizatè w ak PIN 6 chif ou",
+    userLbl:"Itilizatè",
+    userPlaceholder:"Eg. Admin, Operador, Colmadero",
+    pinLbl:"PIN (6 chif)",
+    enterBtn:"Antre",
+    logoutBtn:"Soti",
+    pinSixDigits:"Antre yon itilizatè ak yon PIN 6 chif egzakteman.",
+    colmado:"Boutik / Colmado",
+    hoteles:"Otèl",
+    caja:"Kès",
+    newBtn:"+ Nouvo",
+    roomsAndCal:"Chanm ak kalandriye",
+    configure:"Konfigire",
+    usersBtn:"Itilizatè",
+    searchPlaceholder:"Chèche pwodui...",
+    sortDefault:"Lòd",
+    sortNameAsc:"A → Z",
+    sortNameDesc:"Z → A",
+    sortPriceAsc:"Pri ↑",
+    sortPriceDesc:"Pri ↓",
+    sortAvail:"Disponib",
+    libreBtn:"+ Lib",
+    catsBtn:"Kategori",
+    allCat:"Tout",
+    article:"atik",
+    articles:"atik",
+    clearBtn:"Vide",
+    cash:"Kach",
+    cardTransf:"Kat / Transfè",
+    cardTransfShort:"Kat/Transf",
+    eachUnit:"chak",
+    availableLbl:"Disponib",
+    unavailableLbl:"Fini",
+    toggleAvailBtn:"Eta",
+    editBtn:"Modifye",
+    deleteBtn:"Efase",
+    product:"pwodui",
+    products:"pwodui",
+    noCats:"Pa gen kategori.",
+    catsTitle:"Kategori Boutik la",
+    newCat:"Nouvo kategori",
+    catPlaceholder:"Eg. Bwason",
+    addBtn:"Ajoute",
+    editProd:"Modifye pwodui",
+    newProd:"Nouvo pwodui",
+    nameLbl:"Non",
+    salePriceLbl:"Pri vant (RD$)",
+    iconLbl:"Emoj",
+    catLbl:"Kategori",
+    availLbl:"Disponibilite",
+    saveBtn:"Anrejistre",
+    freeAmountTitle:"Montan Lib",
+    descPlaceholder:"Deskripsyon (opsyonèl)",
+    miscItem:"Vant divès",
+    occupiedShort:"okipe",
+    freePlural:"Lib",
+    occPlural:"Okipe",
+    cleanPlural:"Netwayaj",
+    freeSingle:"Lib",
+    guestDefault:"Kliyan",
+    owes:"Dwe",
+    cleaningTap:"Ap netwaye • Tape pou libere",
+    availTap:"Disponib • Tape pou check-in",
+    rateLbl:"Pri",
+    todayLbl:"Jodi a",
+    calShort:"Kal",
+    resShort:"rez.",
+    months:["janvye","fevriye","mas","avril","me","jen","jiyè","out","septanm","oktòb","novanm","desanm"],
+    weekdays:["Le","Ma","Mè","Je","Va","Sa","Di"],
+    paidLbl:"Peye",
+    settled:"A jou",
+    tapDayToBook:"Tape yon jou ki lib nan kalandriye a pou fè yon rezèvasyon.",
+    prevShort:"Ans.",
+    nextShort:"Swiv.",
+    roomBookingsOf:"Rezèvasyon pou",
+    bookTitle:"Nouvo Rezèvasyon",
+    checkInLbl:"Antre (Check-in)",
+    checkOutLbl:"Sòti (Check-out)",
+    rateNightLbl:"Pri nwit (RD$)",
+    depositTodayLbl:"Avans jodi a (RD$)",
+    methodLbl:"Mwayen peman",
+    methodCash:"Kach",
+    methodCard:"Kat / Transfè",
+    saveBookingBtn:"Anrejistre Rezèvasyon",
+    backToCal:"Tounen nan kalandriye",
+    errCheckoutAfter:"Dat sòti a dwe apre dat antre a.",
+    errNoPastDays:"Ou pa ka rezève nan dat ki pase.",
+    errRoomOccupied:"Chanm nan okipe nan dat sa a.",
+    errOverlap:"Gen yon rezèvasyon deja nan dat sa yo.",
+    nightsUnit:"nwit",
+    totalLbl:"Total",
+    pendingLbl:"Rès pou peye",
+    chargeCash:"Peye Kach",
+    chargeCard:"Peye Kat/Transfè",
+    deleteBooking:"Efase rezèvasyon",
+    modalityLbl:"Modalite",
+    byNight:"Pa Nwit",
+    byHour:"Pa Èdtan",
+    quantityLbl:"Kantite",
+    initialDeposit:"Avans (RD$)",
+    registerCheckIn:"Fè Check-in",
+    roomInCleaning:"Inite sa a ap netwaye.",
+    markAvailable:"Make Disponib",
+    paidDeposit:"Avans peye",
+    checkOutCash:"Check-out Kach",
+    checkOutCard:"Check-out Kat",
+    cashPaymentTitle:"Peman Kach",
+    receivedLbl:"Resevwa (RD$)",
+    changeLbl:"Monnen",
+    confirmPayment:"Konfime Peman",
+    configHotelsTitle:"Konfigire Otèl ak Apatman",
+    hotelNameLbl:"Non pwopriyete",
+    roomsRangeLbl:"Kantite inite",
+    editRoomNames:"Modifye nimewo/non",
+    saveChanges:"Anrejistre chanjman",
+    roomsOf:"Inite nan",
+    roomLbl:"Inite",
+    saveNames:"Anrejistre nimewo",
+    cuadreHoy:"Bilan Jodi a",
+    historial:"Istorik",
+    totalToday:"Total Jodi a",
+    copyCuadreBtn:"Kopiye Bilan",
+    closeDayBtn:"Fèmen Jounen an",
+    backupBtn:"Kopi (.json)",
+    restoreBtn:"Restawre",
+    movementsLbl:"Mouvman",
+    noMovsToday:"Pa gen mouvman poko.",
+    noClosings:"Pa gen fèmti anrejistre.",
+    cuadreCopied:"Bilan kopiye",
+    readyToPaste:"Pare pou kole nan WhatsApp oswa nòt.",
+    cashSummaryTitle:"Rezime Kès",
+    closedAt:"Fèmen a",
+    copySummary:"Kopiye Rezime",
+    deleteRecord:"Efase dosye",
+    restoreTitle:"Restawre Kopi",
+    pasteJson:"Kole kontni JSON kopi a isit la",
+    loadData:"Chaje Done",
+    invalidFormat:"Fòma JSON pa bon.",
+    notice:"Avi",
+    onlyAdminSave:"Se administratè a sèlman ki ka anrejistre paramèt yo.",
+    usersTitle:"Itilizatè ak PIN (6 chif)",
+    newUserTitle:"Kreye oswa mete itilizatè ajou",
+    saveUserBtn:"Anrejistre Itilizatè",
+    noUsers:"Pa gen itilizatè konfigire.",
+    roleLbl:"Wòl",
+    admin:"Administratè",
+    operator:"Operatè",
+    colmadero:"Boutikye",
+    roleDescColmadero:"Boutikye: aksè dirèk nan Boutik la sèlman.",
+    roleDescOperador:"Operatè: Boutik, Otèl ak Kès.",
+    roleDescAdmin:"Administratè: aksè konplè, itilizatè, pwodui, otèl ak kopi."
+  }
+};
+
 const STORAGE_KEY="hcm_local_state_v1";
 const SESSION_KEY="hcm_local_session_v1";
+const LANG_KEY="hcm_lang_v1";
+
+let currentLang=(()=>{
+  try{
+    const l=localStorage.getItem(LANG_KEY);
+    return l==="ht"?"ht":"es";
+  }catch{return "es"}
+})();
+let currentRole=null;
+let currentUserName="";
+let state=null;
+let currentView="colmado";
+let selectedCat="Todo";
+let sortMode="default";
+let cart=[];
+let cartExpanded=false;
+let libreBuffer="";
+let activeHotelIdx=0;
+let roomCalCtx=null;
+let cajaAreaFilter="ALL";
+
+const t=key=>TRANSLATIONS[currentLang]?.[key]??TRANSLATIONS.es[key]??key;
+const trRole=role=>role==="admin"?t("admin"):(role==="colmadero"?t("colmadero"):t("operator"));
+const trStatus=st=>st==="libre"?t("freeSingle"):(st==="ocupada"?t("occPlural"):t("cleanPlural"));
+const trMode=m=>m==="Hora"?t("byHour"):t("byNight");
+const trMethod=m=>m==="Efectivo"?t("methodCash"):t("methodCard");
+const unitShortLabel=h=>h?.isApartment?"Apt":"Hab.";
+
+function setLang(lang){
+  if(lang!=="es"&&lang!=="ht")return;
+  currentLang=lang;
+  document.documentElement.lang=lang;
+  try{localStorage.setItem(LANG_KEY,lang)}catch{}
+  document.querySelectorAll(".lang-opt").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===lang));
+  applyStaticTranslations();
+  if(state){
+    switchView(currentView);
+  }
+}
+
+function applyStaticTranslations(){
+  document.querySelectorAll(".lang-opt").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===currentLang));
+  const setText=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
+  const setPh=(id,val)=>{const el=document.getElementById(id);if(el)el.placeholder=val};
+  setText("loginSub",t("loginSub"));
+  setText("loginUserLbl",t("userLbl"));
+  setPh("loginUser",t("userPlaceholder"));
+  setText("loginPinLbl",t("pinLbl"));
+  setText("loginSubmit",t("enterBtn"));
+  setText("logoutBtn",t("logoutBtn"));
+  setPh("searchInput",t("searchPlaceholder"));
+  setText("libreBtn",t("libreBtn"));
+  setText("manageCatsBtn",t("catsBtn"));
+  setText("clearCartBtn",t("clearBtn"));
+  setText("cartCashBtn",t("cash"));
+  setText("cartCardBtn",t("cardTransf"));
+  setText("subTabHoy",t("cuadreHoy"));
+  setText("subTabHist",t("historial"));
+  setText("copyCuadreBtn",t("copyCuadreBtn"));
+  setText("closeDayBtn",t("closeDayBtn"));
+  setText("usersMgmtBtn",t("usersBtn"));
+  setText("backupBtn",t("backupBtn"));
+  setText("restoreBtn",t("restoreBtn"));
+  setText("navColmado",t("colmado"));
+  setText("navHoteles",t("hoteles"));
+  setText("navCaja",t("caja"));
+  const sortEl=document.getElementById("sortSelect");
+  if(sortEl){
+    const map={
+      default:t("sortDefault"),
+      name_asc:t("sortNameAsc"),
+      name_desc:t("sortNameDesc"),
+      price_asc:t("sortPriceAsc"),
+      price_desc:t("sortPriceDesc"),
+      avail_first:t("sortAvail")
+    };
+    Array.from(sortEl.options).forEach(opt=>{if(map[opt.value])opt.textContent=map[opt.value]});
+  }
+}
 
 const clone=v=>JSON.parse(JSON.stringify(v));
 const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -571,10 +979,11 @@ function mergeServerState(saved,prev){
   const base=saved&&typeof saved==="object"?saved:{};
   const fallbackCats=prev?.categories||DEFAULT_STATE.categories;
   const mergedCats=Array.isArray(base.categories)&&base.categories.length?base.categories:fallbackCats;
+  const mergedUsers=Array.isArray(base.users)&&base.users.length?base.users:clone(DEFAULT_STATE.users);
   return{
     products:Array.isArray(base.products)?base.products:(prev?.products||clone(DEFAULT_STATE.products)),
     categories:mergedCats,
-    users:Array.isArray(base.users)?base.users:(prev?.users||[]),
+    users:mergedUsers,
     hotels:syncHotelsWithDefaults(base.hotels),
     bookings:Array.isArray(base.bookings)?base.bookings:(prev?.bookings||[]),
     movements:Array.isArray(base.movements)?base.movements:(prev?.movements||[]),
@@ -588,7 +997,7 @@ const cleanState=v=>{
   return{
     products:Array.isArray(c.products)?c.products:clone(DEFAULT_STATE.products),
     categories:Array.isArray(c.categories)&&c.categories.length?c.categories:clone(DEFAULT_STATE.categories),
-    users:Array.isArray(c.users)?c.users:[],
+    users:Array.isArray(c.users)&&c.users.length?c.users:clone(DEFAULT_STATE.users),
     hotels:syncHotelsWithDefaults(c.hotels),
     bookings:Array.isArray(c.bookings)?c.bookings:[],
     movements:Array.isArray(c.movements)?c.movements:[],
@@ -638,7 +1047,6 @@ function resolveLoginUser(rawUser,pin){
   if(norm==="admin"||norm==="administrador")return{role:"admin",username:rawUser};
   if(norm==="operador"||norm==="operator"||norm==="empleado")return{role:"empleado",username:rawUser};
   if(norm==="colmadero"||norm==="boutikye")return{role:"colmadero",username:rawUser};
-  // Se l'utente inserisce un nome personalizzato con PIN a 6 cifre, lo abilita come Operador locale
   return{role:"empleado",username:rawUser};
 }
 
@@ -732,7 +1140,7 @@ function switchView(view){
   }
 }
 
-/* GESTIÓN DE USUARIOS (SOLO ADMIN) */
+/* GESTIÓN DE USUARIOS */
 function openUsersModal(){
   if(!isAdmin())return;
   const users=Array.isArray(state.users)?state.users:[];
@@ -781,7 +1189,7 @@ function deleteUser(idx){
   if(guardarDatos())openUsersModal();
 }
 
-/* COLMADO + DISPONIBILIDAD + ORDENAMIENTO */
+/* COLMADO */
 const getCategories=()=>{
   const saved=Array.isArray(state?.categories)&&state.categories.length?state.categories:[];
   const fromProds=(state?.products||[]).map(p=>p.cat).filter(Boolean);
@@ -879,7 +1287,7 @@ function renderCartBar(){
 }
 function openLibreModal(){
   libreBuffer="";
-  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("freeAmountTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><input type="text" id="libreDesc" class="input-box" placeholder="${escapeHtml(t("descPlaceholder"))}" style="margin-bottom:10px"><div style="background:#0d131a;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:right;font-size:28px;font-weight:900;color:var(--green-bright)" id="libreDisplay">RD$ 0</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,"C",0,"OK"].map(k=>`<button class="key-btn" type="button" style="${k==="OK"?"background:var(--green);color:var(--green-ink)":""}" onclick="pressLibreKey('${k}')">${k}</button>`).join("")}</div>`);
+  openModal(`<div class="modal-head"><div class="modal-title">${escapeHtml(t("freeAmountTitle"))}</div><button class="close-x" type="button" onclick="closeModal()">✕</button></div><input type="text" id="libreDesc" class="input-box" placeholder="${escapeHtml(t("descPlaceholder"))}" style="margin-bottom:10px"><div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:right;font-size:28px;font-weight:900;color:var(--green-bright)" id="libreDisplay">RD$ 0</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,"C",0,"OK"].map(k=>`<button class="key-btn" type="button" style="${k==="OK"?"background:var(--green);color:var(--green-ink)":""}" onclick="pressLibreKey('${k}')">${k}</button>`).join("")}</div>`);
 }
 function pressLibreKey(k){
   if(k==="C")libreBuffer="";
@@ -1312,8 +1720,7 @@ function buildCuadreText(dateLabel,res){
     Object.keys(rMap).forEach(rk=>lines.push(`   - Hab. ${rk}: ${fmt(rMap[rk])}`));
   });
   lines.push(`========================`,`Efectivo: ${fmt(res.efectivo)}`,`Tarj/Transf: ${fmt(res.tarjeta)}`,`*TOTAL GENERAL: ${fmt(res.total)}*`);
-  return lines.join("
-");
+  return lines.join("\n");
 }
 const copiarCuadreHoy=()=>copiarTexto(buildCuadreText(todayDateStr(),calcResumenMovs(state.movements)));
 const copiarResumenHistorial=idx=>copiarTexto(buildCuadreText(state.history[idx].date,calcResumenMovs(state.history[idx].movements||[])));
